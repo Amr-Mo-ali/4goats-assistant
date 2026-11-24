@@ -4,13 +4,19 @@ version = "0.1.0"
 description = "4goats documentation assistant: incremental, contract-driven implementation"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
-dependencies = ["fastapi>=0.115,<1", "pydantic>=2.14,<3", "uvicorn>=0.30,<1"]
+dependencies = [
+    "fastapi>=0.115,<1",
+    "psycopg[binary]>=3.3.8,<3.4",
+    "pydantic>=2.14,<3",
+    "uvicorn>=0.30,<1",
+]
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "httpx>=0.27,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
 
 [project.scripts]
 fourgoats-assistant = "fourgoats_assistant:main"
+fourgoats-catalog-schema = "fourgoats_assistant.postgres_schema:main"
 
 [build-system]
 requires = ["hatchling==1.31.0"]

@@ -22,6 +22,7 @@ from fourgoats_assistant.publication import (
     InvalidPublicationRecord,
     InvalidPublicationTime,
     PublicationAuthorization,
+    PublicationCatalog,
     PublicationDenied,
     PublicationError,
     PublicationRecord,
@@ -43,12 +44,12 @@ AUTHORIZATION = PublicationAuthorization(
 
 
 @pytest.fixture
-def catalog() -> InMemoryPublicationCatalog:
-    return InMemoryPublicationCatalog()
+def catalog(publication_catalog: PublicationCatalog) -> PublicationCatalog:
+    return publication_catalog
 
 
 @pytest.fixture
-def service(catalog: InMemoryPublicationCatalog) -> PublicationService:
+def service(catalog: PublicationCatalog) -> PublicationService:
     return PublicationService(catalog, AUTHORIZATION)
 
 
@@ -280,7 +281,7 @@ def test_withdrawal_is_idempotent_and_old_snapshots_remain_immutable(
     )
     assert withdrawn.state is PublicationState.WITHDRAWN
     assert withdrawn.publication_id == published.publication_id
-    assert withdrawn.artifact is published.artifact
+    assert withdrawn.artifact == published.artifact
     assert withdrawn.published_at == NOW and withdrawn.published_by == "publisher"
     assert withdrawn.withdrawn_by == "withdrawer" and withdrawn.withdrawn_at == LATER
     assert (
@@ -298,6 +299,15 @@ def test_withdrawal_is_idempotent_and_old_snapshots_remain_immutable(
     assert evaluate_eligibility(
         withdrawn.artifact.metadata, RequestContext(platform=Platform.IOS), now=LATER
     ).eligible
+
+
+def test_in_memory_withdrawal_retains_artifact_reference(artifact: DocumentArtifact) -> None:
+    service = PublicationService(InMemoryPublicationCatalog(), AUTHORIZATION)
+    published = service.publish(artifact, actor="publisher", now=NOW)
+    withdrawn = service.withdraw(
+        artifact.metadata.document_id, artifact.metadata.revision, actor="withdrawer", now=LATER
+    )
+    assert withdrawn.artifact is published.artifact
 
 
 def test_unknown_withdrawal_is_typed_not_found(service: PublicationService) -> None:
@@ -529,7 +539,7 @@ def test_concurrent_conflicting_publications_never_overwrite_winner(
 
 
 def test_compare_exchange_rejects_stale_expected_record_and_wrong_revision(
-    catalog: InMemoryPublicationCatalog, service: PublicationService, artifact: DocumentArtifact
+    catalog: PublicationCatalog, service: PublicationService, artifact: DocumentArtifact
 ) -> None:
     original = service.publish(artifact, actor="publisher", now=NOW)
     identity = original.revision_identity

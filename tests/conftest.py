@@ -1,14 +1,39 @@
 """Trusted, synthetic repository fixtures; never resolve source_ref as a path."""
 
 import json
+from collections.abc import Iterator
 from pathlib import Path
 from typing import cast
 
 import pytest
 
 from fourgoats_assistant.document_metadata import DocumentMetadata
+from fourgoats_assistant.publication import PublicationCatalog
+from fourgoats_assistant.publication_catalog import InMemoryPublicationCatalog
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"
+
+
+def pytest_addoption(parser: pytest.Parser) -> None:
+    parser.addoption(
+        "--postgres", action="store_true", help="Require the task-owned real PostgreSQL instance."
+    )
+
+
+def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool:
+    # The normal pure suite is separate; the explicit DB command fails instead of skipping.
+    return collection_path.name == "postgres" and not config.getoption("--postgres")
+
+
+@pytest.fixture
+def publication_catalog(request: pytest.FixtureRequest) -> Iterator[PublicationCatalog]:
+    if request.config.getoption("--postgres"):
+        from tests.postgres_support import isolated_catalog
+
+        with isolated_catalog() as catalog:
+            yield catalog
+    else:
+        yield InMemoryPublicationCatalog()
 
 
 @pytest.fixture

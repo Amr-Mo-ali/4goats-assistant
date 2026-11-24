@@ -1,4 +1,4 @@
-# مساعد 4goats — خطوة 03B: كتالوج النشر المرجعي
+# 4goats documentation assistant — Step 03C: PostgreSQL publication catalog
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -15,6 +15,18 @@
 وربط ثابت لكل `(document_id, revision)`، وإعادات آمنة دون overwrite أو إحياء بعد
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
+
+## Current milestone: Step 03C
+
+`PostgresPublicationCatalog` now implements the existing publication storage
+contract using Psycopg 3 and explicit PostgreSQL transactions. The publication
+service and document contracts remain unchanged. Schema initialization is explicit;
+no database connection occurs on import, and no publishing HTTP endpoint was added.
+
+See the [PostgreSQL adapter guide](docs/postgres-publication-catalog.md) for mapping,
+commit/rollback behavior, schema initialization, and the isolated verification
+harness. See [Step 03C verification](docs/verification-step03c.md) for actual results
+and the Docker-runtime limitation. Existing Arabic content below is preserved.
 
 ## قرارات هذه الخطوة
 
