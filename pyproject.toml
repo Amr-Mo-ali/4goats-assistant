@@ -1,0 +1,35 @@
+[project]
+name = "fourgoats-assistant"
+version = "0.1.0"
+description = "4goats documentation assistant: incremental, contract-driven implementation"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "httpx>=0.27,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+
+[project.scripts]
+fourgoats-assistant = "fourgoats_assistant:main"
+
+[build-system]
+requires = ["hatchling==1.31.0"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+extend-exclude = [".cache", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib"
+markers = ["http: requires a working local asyncio event loop"]
