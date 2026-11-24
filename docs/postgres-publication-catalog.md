@@ -1,5 +1,9 @@
 # Step 03C: PostgreSQL publication storage
 
+This guide records the Step 03C schema-v1 design. Step 04B retains its publication
+mapping and transaction semantics and adds schema v2 with an explicit v1 upgrade;
+see [current schema and chunk-ingestion operations](chunk-ingestion.md).
+
 `PostgresPublicationCatalog` implements the existing `PublicationCatalog` protocol.
 `PublicationService`, document metadata, artifacts, eligibility, and the in-memory
 adapter are unchanged. PostgreSQL coordinates storage operations; authorization,

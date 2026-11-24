@@ -16,17 +16,22 @@ from uuid import uuid4
 
 import psycopg
 
+from fourgoats_assistant.chunk_ingestion import ChunkIngestionService, SourceUnavailable
 from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_metadata import DocumentMetadata
+from fourgoats_assistant.document_chunking import ChunkingConfig
+from fourgoats_assistant.document_eligibility import RequestContext
+from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
 from fourgoats_assistant.postgres_catalog import (
     CatalogStorageError,
     PostgresPublicationCatalog,
 )
+from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
 from fourgoats_assistant.postgres_schema import initialize_schema
 from fourgoats_assistant.publication import (
     PublicationAuthorization,
     PublicationRecord,
     PublicationService,
+    RevisionIdentity,
 )
 
 IMAGE = "postgres:17.11-bookworm"
@@ -115,7 +120,7 @@ def _remove_owned_directory(owned: Path, cache: Path) -> None:
     shutil.rmtree(target)
 
 
-def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[PublicationRecord, ...]:
+def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[object, ...]:
     def connect() -> psycopg.Connection[tuple[object, ...]]:
         from fourgoats_assistant.postgres_catalog import connect_from_env
 
@@ -127,6 +132,9 @@ def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[Publ
         catalog,
         PublicationAuthorization(frozenset({"test-publisher"}), frozenset({"test-withdrawer"})),
     )
+    chunk_store = PostgresChunkSetCatalog(catalog)
+    ingestion = ChunkIngestionService(chunk_store)
+    config = ChunkingConfig(80, 20)
     with connect() as connection:
         for setting in ("fsync", "synchronous_commit", "full_page_writes"):
             row = connection.execute("SELECT current_setting(%s)", (setting,)).fetchone()
@@ -142,6 +150,7 @@ def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[Publ
         for revision in ("restart-published", "restart-withdrawn"):
             data = DocumentMetadata.model_validate(metadata.model_dump() | {"revision": revision})
             service.publish(build_document_artifact(data, source), actor="test-publisher", now=at)
+            ingestion.ingest(RevisionIdentity(metadata.document_id, revision), config, now=at)
         service.withdraw(
             metadata.document_id,
             "restart-withdrawn",
@@ -161,7 +170,30 @@ def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[Publ
         ):
             raise RuntimeError("restart withdrawal audit check failed")
         records.append(record)
-    return tuple(records)
+    published = RevisionIdentity(metadata.document_id, "restart-published")
+    withdrawn = RevisionIdentity(metadata.document_id, "restart-withdrawn")
+    receipt = ingestion.read_eligible_chunk_set(
+        published, config.configuration_id, RequestContext(platform=Platform.ANDROID), now=at
+    )
+    if receipt.ingested_at != at:
+        raise RuntimeError("restart ingestion audit check failed")
+    for chunk in receipt.chunk_set.chunks:
+        if source[chunk.start_byte : chunk.end_byte].decode("utf-8") != chunk.text:
+            raise RuntimeError("restart chunk lineage check failed")
+    try:
+        ingestion.read_eligible_chunk_set(
+            withdrawn, config.configuration_id, RequestContext(platform=Platform.ANDROID), now=at
+        )
+    except SourceUnavailable:
+        pass
+    else:
+        raise RuntimeError("withdrawn chunks became available after restart")
+    retained = catalog._run(
+        lambda connection: chunk_store._load(connection, withdrawn, config.configuration_id)
+    )
+    if retained is None or not retained.chunks:
+        raise RuntimeError("restart lost retained withdrawn chunks")
+    return (*records, receipt, retained)
 
 
 def main() -> int:
@@ -356,6 +388,10 @@ def main() -> int:
                     "and original audit fields."
                 )
                 print("Durability settings: fsync, synchronous_commit, full_page_writes are on.")
+                print(
+                    "Restart retained chunk sets and audit fields; "
+                    "withdrawn chunks remain unavailable."
+                )
                 result_code = 0
         except (
             OSError,

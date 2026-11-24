@@ -25,7 +25,7 @@ Row = tuple[object, ...]
 Connection = psycopg.Connection[Row]
 ConnectionFactory = Callable[[], Connection]
 T = TypeVar("T")
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 
 class CatalogStorageError(Exception):

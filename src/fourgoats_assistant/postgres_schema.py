@@ -1,8 +1,9 @@
-"""Explicit schema-v1 initialization; normal catalog operations never migrate."""
+"""Explicit schema-v2 initialization and v1 upgrade; application operations never migrate."""
 
 import argparse
 import hashlib
 
+import psycopg
 from psycopg import sql
 
 from fourgoats_assistant.postgres_catalog import (
@@ -14,11 +15,49 @@ from fourgoats_assistant.postgres_catalog import (
 )
 
 
+def _lock_schema(connection: Connection, catalog: PostgresPublicationCatalog) -> None:
+    key = int.from_bytes(hashlib.sha256(catalog.schema.encode()).digest()[:8], signed=True)
+    connection.execute("SELECT pg_advisory_xact_lock(%s)", (key,))
+
+
+def _create_chunk_tables(connection: Connection, catalog: PostgresPublicationCatalog) -> None:
+    connection.execute(
+        sql.SQL("""
+        CREATE TABLE {} (
+            ingestion_id text PRIMARY KEY CHECK (ingestion_id ~ '^[0-9a-f]{{64}}$'),
+            revision_key bytea NOT NULL REFERENCES {} (revision_key),
+            configuration_id text NOT NULL CHECK (configuration_id ~ '^[0-9a-f]{{64}}$'),
+            manifest bytea NOT NULL,
+            ingested_at timestamptz NOT NULL,
+            UNIQUE (revision_key, configuration_id)
+        )
+        """).format(
+            sql.Identifier(catalog.schema, "chunk_sets"),
+            sql.Identifier(catalog.schema, "publications"),
+        )
+    )
+    connection.execute(
+        sql.SQL("""
+        CREATE TABLE {} (
+            ingestion_id text NOT NULL REFERENCES {} (ingestion_id),
+            ordinal bigint NOT NULL CHECK (ordinal >= 0),
+            start_byte bigint NOT NULL CHECK (start_byte >= 0),
+            end_byte bigint NOT NULL CHECK (end_byte > start_byte),
+            chunk_id text NOT NULL CHECK (chunk_id ~ '^[0-9a-f]{{64}}$'),
+            text bytea NOT NULL,
+            PRIMARY KEY (ingestion_id, ordinal)
+        )
+        """).format(
+            sql.Identifier(catalog.schema, "document_chunks"),
+            sql.Identifier(catalog.schema, "chunk_sets"),
+        )
+    )
+
+
 def initialize_schema(catalog: PostgresPublicationCatalog) -> None:
     def initialize(connection: Connection) -> None:
         # Serialize initializers of this schema across connections/processes.
-        key = int.from_bytes(hashlib.sha256(catalog.schema.encode()).digest()[:8], signed=True)
-        connection.execute("SELECT pg_advisory_xact_lock(%s)", (key,))
+        _lock_schema(connection, catalog)
         exists = connection.execute(
             "SELECT EXISTS (SELECT 1 FROM pg_namespace WHERE nspname = %s)", (catalog.schema,)
         ).fetchone()
@@ -63,23 +102,61 @@ def initialize_schema(catalog: PostgresPublicationCatalog) -> None:
             )
         """).format(sql.Identifier(catalog.schema, "publications"))
         )
+        _create_chunk_tables(connection, catalog)
 
     catalog._run(initialize)
 
 
+def upgrade_schema(catalog: PostgresPublicationCatalog) -> None:
+    """Explicitly upgrade an existing v1 schema, or accept an already upgraded v2 schema."""
+
+    def upgrade(connection: Connection) -> None:
+        _lock_schema(connection, catalog)
+        try:
+            row = connection.execute(
+                sql.SQL("SELECT version FROM {} WHERE singleton").format(
+                    sql.Identifier(catalog.schema, "schema_version")
+                )
+            ).fetchone()
+        except (psycopg.errors.UndefinedTable, psycopg.errors.UndefinedColumn):
+            row = None
+        if row == (SCHEMA_VERSION,):
+            return
+        if row != (1,):
+            raise CatalogSchemaError()
+        _create_chunk_tables(connection, catalog)
+        connection.execute(
+            sql.SQL("UPDATE {} SET version=%s WHERE singleton").format(
+                sql.Identifier(catalog.schema, "schema_version")
+            ),
+            (SCHEMA_VERSION,),
+        )
+
+    catalog._run(upgrade)
+
+
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Explicitly initialize publication schema v1.")
+    parser = argparse.ArgumentParser(
+        description="Explicitly initialize or upgrade catalog schema v2."
+    )
     parser.add_argument("--schema", default="fourgoats_publications")
+    parser.add_argument(
+        "--upgrade", action="store_true", help="Explicitly upgrade existing v1 to v2."
+    )
     arguments = parser.parse_args()
     try:
-        initialize_schema(PostgresPublicationCatalog(schema=arguments.schema))
+        catalog = PostgresPublicationCatalog(schema=arguments.schema)
+        if arguments.upgrade:
+            upgrade_schema(catalog)
+        else:
+            initialize_schema(catalog)
     except CatalogSchemaError:
         print("Catalog schema is missing or incompatible; no migration was applied.")
         return 1
     except CatalogStorageError:
         print("Catalog schema initialization failed; inspect the database through trusted tooling.")
         return 1
-    print("Publication catalog schema v1 is ready.")
+    print("Publication catalog schema v2 is ready.")
     return 0
 
 

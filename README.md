@@ -1,4 +1,4 @@
-# 4goats documentation assistant — Step 04A: deterministic document chunking
+# 4goats documentation assistant — Step 04B: fenced chunk-set ingestion
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -16,7 +16,21 @@
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
 
-## Current milestone: Step 04A
+## Current milestone: Step 04B
+
+`ChunkIngestionService` reads authoritative publications, computes deterministic
+chunks outside the final transaction, and persists complete chunk sets under the
+publication row lock. Exact retries preserve original ingestion times. Guarded
+reads require current published state and request eligibility; retained withdrawn
+chunks remain unavailable. Configuration selection is explicit.
+
+Schema v2 adds chunk storage. Fresh initialization and the explicit v1 upgrade are
+administrative operations; application reads never migrate. See the
+[ingestion contract and walkthrough](docs/chunk-ingestion.md) and
+[Step 04B verification](docs/verification-step04b.md). No embeddings, generation,
+workers, authentication, or new HTTP endpoints are included.
+
+## Chunking checkpoint: Step 04A
 
 `chunk_document` transforms a validated artifact into immutable character-window
 chunks with exact source-byte offsets and deterministic identities. The baseline

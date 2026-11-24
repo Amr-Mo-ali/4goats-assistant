@@ -98,11 +98,11 @@ def test_schema_initialization_is_explicit_repeatable_and_versioned(
         check=False,
     )
     assert command_result.returncode == 0
-    assert command_result.stdout.strip() == "Publication catalog schema v1 is ready."
+    assert command_result.stdout.strip() == "Publication catalog schema v2 is ready."
 
     def incompatible(connection: psycopg.Connection[tuple[object, ...]]) -> None:
         connection.execute(
-            sql.SQL("UPDATE {} SET version=2").format(
+            sql.SQL("UPDATE {} SET version=3").format(
                 sql.Identifier(pg_catalog.schema, "schema_version")
             )
         )
