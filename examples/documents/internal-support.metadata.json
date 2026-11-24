@@ -1,0 +1,17 @@
+{
+  "schema_version": "1",
+  "document_id": "synthetic-internal-support",
+  "revision": "support-a",
+  "title": "SYNTHETIC fixture: internal support document",
+  "department": "synthetic-support",
+  "owner": "synthetic-support-owner",
+  "language": "ar",
+  "visibility": "internal",
+  "status": "approved",
+  "applicability": {
+    "kind": "version_independent",
+    "platforms": ["android", "ios", "website"]
+  },
+  "effective_from": "2026-01-01T00:00:00Z",
+  "source_ref": "synthetic:internal-support:support-a"
+}

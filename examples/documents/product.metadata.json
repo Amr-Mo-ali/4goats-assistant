@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "document_id": "synthetic-product-overview",
+  "revision": "rev-a",
+  "title": "SYNTHETIC fixture: product document",
+  "department": "synthetic-product",
+  "owner": "synthetic-product-owner",
+  "language": "ar",
+  "visibility": "public",
+  "status": "approved",
+  "applicability": {
+    "kind": "version_independent",
+    "platforms": ["android", "ios", "website"]
+  },
+  "effective_from": "2026-01-01T00:00:00Z",
+  "effective_until": null,
+  "source_ref": "synthetic:product-overview:rev-a"
+}

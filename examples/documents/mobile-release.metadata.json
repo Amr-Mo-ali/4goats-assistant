@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "document_id": "synthetic-mobile-release",
+  "revision": "review-b",
+  "title": "SYNTHETIC fixture: mobile release document",
+  "department": "synthetic-mobile",
+  "owner": "synthetic-mobile-owner",
+  "language": "ar",
+  "visibility": "public",
+  "status": "approved",
+  "applicability": {
+    "kind": "specific_releases",
+    "releases": [{"platform": "android", "version": "demo-1.0"}]
+  },
+  "effective_from": "2026-01-01T00:00:00Z",
+  "effective_until": "2027-01-01T00:00:00Z",
+  "source_ref": "synthetic:mobile-release:review-b"
+}
