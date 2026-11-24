@@ -1,4 +1,4 @@
-# 4goats documentation assistant — Step 03C: PostgreSQL publication catalog
+# 4goats documentation assistant — Step 04A: deterministic document chunking
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -16,7 +16,18 @@
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
 
-## Current milestone: Step 03C
+## Current milestone: Step 04A
+
+`chunk_document` transforms a validated artifact into immutable character-window
+chunks with exact source-byte offsets and deterministic identities. The baseline
+uses Unicode code points, treats Markdown as source text, and carries no publication
+authority. It adds no ingestion, embeddings, retrieval, or HTTP operations.
+
+See the [chunking contract and synthetic walkthrough](docs/document-chunking.md)
+and [Step 04A verification](docs/verification-step04a.md). Run the example with
+`uv run --locked --no-sync python examples/chunk_document.py`.
+
+## Storage checkpoint: Step 03C
 
 `PostgresPublicationCatalog` now implements the existing publication storage
 contract using Psycopg 3 and explicit PostgreSQL transactions. The publication
