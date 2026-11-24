@@ -1,4 +1,4 @@
-# 4goats documentation assistant — Step 04B: fenced chunk-set ingestion
+# 4goats documentation assistant — Step 05A: bounded lexical retrieval
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -16,7 +16,19 @@
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
 
-## Current milestone: Step 04B
+## Current milestone: Step 05A
+
+`LexicalRetrieval` scans an explicit trusted revision scope through guarded,
+budgeted chunk reads. A versioned Arabic/English analyzer and BM25 rank only
+eligible persisted passages, and selected source bindings are rechecked before
+return. Scores are lexical ranking weights, not answer confidence.
+
+See the [retrieval contract and limits](docs/lexical-retrieval.md),
+[synthetic evaluation results](docs/retrieval-evaluation-step05a.md), and
+[Step 05A verification](docs/verification-step05a.md). This is a controlled-corpus
+reference baseline with no LLM, embeddings, HTTP endpoint, or deployment.
+
+## Ingestion checkpoint: Step 04B
 
 `ChunkIngestionService` reads authoritative publications, computes deterministic
 chunks outside the final transaction, and persists complete chunk sets under the

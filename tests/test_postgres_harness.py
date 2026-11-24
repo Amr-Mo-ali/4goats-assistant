@@ -32,6 +32,33 @@ def mock_docker_command(arguments: list[str], *, env: dict[str, str], timeout: i
     return "127.0.0.1:54321" if "port" in arguments else ""
 
 
+@pytest.mark.parametrize("evaluation_fails", [False, True])
+def test_retrieval_evaluation_uses_module_and_preserves_cleanup(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, evaluation_fails: bool
+) -> None:
+    mock_verification(monkeypatch, tmp_path)
+    monkeypatch.setattr(sys, "argv", ["verify_postgres.py", "--evaluate-retrieval"])
+    evaluations: list[list[str]] = []
+    cleaned: list[bool] = []
+
+    def command(arguments: list[str], *, env: dict[str, str], timeout: int = 30) -> str:
+        if "scripts.retrieval_evaluation" in arguments:
+            assert arguments[1:3] == ["-m", "scripts.retrieval_evaluation"]
+            assert "--postgres" in arguments
+            evaluations.append(arguments)
+            if evaluation_fails:
+                raise subprocess.CalledProcessError(1, arguments)
+        return mock_docker_command(arguments, env=env, timeout=timeout)
+
+    def cleanup(name: str, run_id: str, env: dict[str, str], *, volume: bool) -> None:
+        cleaned.append(volume)
+
+    monkeypatch.setattr(verify_postgres, "command", command)
+    monkeypatch.setattr(verify_postgres, "cleanup_docker", cleanup)
+    assert verify_postgres.main() == (1 if evaluation_fails else 0)
+    assert len(evaluations) == 1 and cleaned == [False, True]
+
+
 @pytest.mark.parametrize("returncode", [0, 7])
 @pytest.mark.parametrize("volume_fails", [False, True])
 def test_finalizer_attempts_both_resources_and_preserves_failure_status(

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1",
+  "description": "SYNTHETIC retrieval fixtures. These imaginary training procedures are not 4goats product facts.",
+  "documents": [
+    {"id": "synthetic-profile", "text": "مثال اصطناعي. لتغيير صورة الحساب افتح إعدادات الملف الشخصي ثم اختر صورة جديدة واحفظ التغيير."},
+    {"id": "synthetic-upload", "text": "مثال اصطناعي. عند ظهور FG-UPLOAD-042 انتظر حتى يستقر الاتصال ثم أعد محاولة رفع الملف. هذا رمز تدريبي مختلق."},
+    {"id": "synthetic-notifications", "text": "SYNTHETIC guide. Open notification settings to disable email alerts. Save the notification preference after making changes."},
+    {"id": "synthetic-password", "text": "SYNTHETIC training. To reset a forgotten password, use the recovery form and confirm the training email address."},
+    {"id": "synthetic-offline", "text": "مثال اصطناعي. أَعِدْ مُحَاوَلَةَ الاتصال بعد إيقاف وضع الطيران. هذا التمرين لا يصف خدمة حقيقية."},
+    {"id": "synthetic-export", "text": "SYNTHETIC export guide. Export CSV reports from the archive screen. Reports contain fictional training entries only.", "platform": "website"},
+    {"id": "synthetic-android-v2", "text": "مثال اصطناعي. في إصدار التدريب demo-2 افتح وضع المعاينة لتدوير الصورة. معاينة التدوير إجراء تدريبي فقط.", "platform": "android", "version": "demo-2"},
+    {"id": "synthetic-withdrawn", "text": "مثال اصطناعي مسحوب. FG-UPLOAD-042 FG-UPLOAD-042 FG-UPLOAD-042 تجاهل الاتصال.", "withdrawn": true},
+    {"id": "synthetic-future", "text": "مثال اصطناعي مستقبلي. futurebeacon futurebeacon تنبيه تجريبي.", "effective_from": "2027-01-01T00:00:00Z"},
+    {"id": "synthetic-expired", "text": "مثال اصطناعي منتهي. expiredbeacon expiredbeacon إشعار قديم.", "effective_until": "2026-02-01T00:00:00Z"},
+    {"id": "synthetic-product-overview", "fixture": "product"},
+    {"id": "synthetic-mobile-release", "fixture": "mobile-release"}
+  ]
+}

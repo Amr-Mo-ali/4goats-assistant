@@ -1,0 +1,25 @@
+{
+  "schema_version": "1",
+  "now": "2026-06-01T00:00:00Z",
+  "label_policy": "Manually authored from synthetic source passages before ranking. Relevant revisions are those eligible in this request context; support quotes identify evidence independently of scores.",
+  "cases": [
+    {"id": "ar-direct", "query": "تغيير صورة الحساب", "relevant": [{"id": "synthetic-profile", "revision": "rev-a", "support": "لتغيير صورة الحساب افتح إعدادات الملف الشخصي"}]},
+    {"id": "ar-diacritics", "query": "اعد محاولة الاتصال", "relevant": [{"id": "synthetic-offline", "revision": "rev-a", "support": "أَعِدْ مُحَاوَلَةَ الاتصال بعد إيقاف وضع الطيران"}]},
+    {"id": "ar-tatweel", "query": "صــورة الحِساب", "relevant": [{"id": "synthetic-profile", "revision": "rev-a", "support": "لتغيير صورة الحساب"}]},
+    {"id": "english", "query": "DISABLE email ALERTS", "relevant": [{"id": "synthetic-notifications", "revision": "rev-a", "support": "disable email alerts"}]},
+    {"id": "mixed-code", "query": "ما FG-UPLOAD-042", "relevant": [{"id": "synthetic-upload", "revision": "rev-a", "support": "عند ظهور FG-UPLOAD-042 انتظر حتى يستقر الاتصال"}]},
+    {"id": "english-recovery", "query": "forgotten password recovery", "relevant": [{"id": "synthetic-password", "revision": "rev-a", "support": "To reset a forgotten password, use the recovery form"}]},
+    {"id": "weak-paraphrase", "query": "استبدال اللقطة الرمزية", "relevant": [{"id": "synthetic-profile", "revision": "rev-a", "support": "لتغيير صورة الحساب افتح إعدادات الملف الشخصي"}]},
+    {"id": "english-paraphrase", "query": "silence inbox pings", "relevant": [{"id": "synthetic-notifications", "revision": "rev-a", "support": "disable email alerts"}]},
+    {"id": "ambiguous-settings", "query": "settings إعدادات", "relevant": [{"id": "synthetic-profile", "revision": "rev-a", "support": "إعدادات الملف الشخصي"}, {"id": "synthetic-notifications", "revision": "rev-a", "support": "notification settings"}]},
+    {"id": "unsupported-invoice", "query": "training email invoice", "relevant": []},
+    {"id": "unsupported-quantum", "query": "quantum telescope", "relevant": []},
+    {"id": "wrong-platform", "query": "Export CSV reports", "platform": "android", "relevant": []},
+    {"id": "right-platform", "query": "Export CSV reports", "platform": "website", "relevant": [{"id": "synthetic-export", "revision": "rev-a", "support": "Export CSV reports from the archive screen"}]},
+    {"id": "wrong-version", "query": "معاينة التدوير", "platform": "android", "version": "demo-1", "relevant": []},
+    {"id": "right-version", "query": "معاينة التدوير", "platform": "android", "version": "demo-2", "relevant": [{"id": "synthetic-android-v2", "revision": "rev-a", "support": "معاينة التدوير إجراء تدريبي فقط"}]},
+    {"id": "future-denied", "query": "futurebeacon", "relevant": []},
+    {"id": "expired-denied", "query": "expiredbeacon", "relevant": []},
+    {"id": "withdrawn-denied", "query": "تجاهل الاتصال", "scope": ["synthetic-withdrawn"], "relevant": []}
+  ]
+}

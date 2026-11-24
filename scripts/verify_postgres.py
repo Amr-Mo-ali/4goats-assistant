@@ -201,6 +201,11 @@ def main() -> int:
     parser.add_argument(
         "--native-bin", type=Path, help="Use installed PostgreSQL 17.11 binaries instead of Docker."
     )
+    parser.add_argument(
+        "--evaluate-retrieval",
+        action="store_true",
+        help="Run synthetic persisted retrieval evaluation and write its report.",
+    )
     args = parser.parse_args()
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
@@ -374,6 +379,21 @@ def main() -> int:
             if result.returncode:
                 result_code = result.returncode
             else:
+                if args.evaluate_retrieval:
+                    stage = "synthetic retrieval evaluation"
+                    command(
+                        [
+                            sys.executable,
+                            "-m",
+                            "scripts.retrieval_evaluation",
+                            "--postgres",
+                            "--output",
+                            "docs/retrieval-evaluation-step05a.md",
+                        ],
+                        env=env,
+                        timeout=60,
+                    )
+                    print("Synthetic persisted retrieval evaluation completed; report written.")
                 stage = "restart persistence"
                 before_restart = probe_persistence(env, after_restart=False)
                 if args.native_bin is not None:

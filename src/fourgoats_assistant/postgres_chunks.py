@@ -15,9 +15,11 @@ from fourgoats_assistant.chunk_ingestion import (
     ChunkSetNotFound,
     IngestionReceipt,
     SourceChanged,
+    SourceNotFound,
     require_admissible,
     require_published,
 )
+from fourgoats_assistant.chunk_read_budget import ChunkReadBudget
 from fourgoats_assistant.document_chunking import (
     CHUNKER_ALGORITHM,
     CHUNKER_VERSION,
@@ -95,7 +97,9 @@ class _StoredSet:
     chunks: tuple[Row, ...]
 
 
-def _decode(stored: _StoredSet, source: PublicationRecord) -> IngestionReceipt:
+def _decode(
+    stored: _StoredSet, source: PublicationRecord, *, budget: ChunkReadBudget | None = None
+) -> IngestionReceipt:
     """Validate the complete deterministic output after releasing the publication lock."""
     try:
         ingestion_id, configuration_id, manifest, at = stored.header
@@ -110,6 +114,11 @@ def _decode(stored: _StoredSet, source: PublicationRecord) -> IngestionReceipt:
         if configuration[:2] != [CHUNKER_ALGORITHM, CHUNKER_VERSION]:
             raise UnsupportedStoredChunker()
         config = ChunkingConfig(cast(int, configuration[2]), cast(int, configuration[3]))
+        if budget is not None:
+            length = len(source.artifact.content.decode("utf-8"))
+            step = config.max_characters - config.overlap_characters
+            windows = 1 + (max(0, length - config.max_characters) + step - 1) // step
+            budget.reserve(window_characters=windows * min(length, config.max_characters))
         expected = ChunkSet(source, config)
         if (
             ingestion_id != expected.ingestion_id
@@ -139,6 +148,52 @@ class PostgresChunkSetCatalog:
 
     def get_source(self, identity: RevisionIdentity) -> PublicationRecord | None:
         return self.publications.get(identity)
+
+    def _reserve_source(
+        self, connection: Connection, identity: RevisionIdentity, budget: ChunkReadBudget
+    ) -> None:
+        key = hashlib.sha256(identity_bytes(identity)).digest()
+        row = connection.execute(
+            sql.SQL(
+                "SELECT octet_length(content), octet_length(identity)+octet_length(metadata)"
+                "+octet_length(publication_id)+octet_length(published_by)"
+                "+coalesce(octet_length(withdrawn_by),0) FROM {} "
+                "WHERE revision_key=%s FOR UPDATE"
+            ).format(sql.Identifier(self.publications.schema, "publications")),
+            (key,),
+        ).fetchone()
+        if row is None:
+            raise SourceNotFound()
+        budget.reserve(source_bytes=cast(int, row[0]), record_bytes=cast(int, row[1]))
+
+    def _reserve_set(
+        self,
+        connection: Connection,
+        identity: RevisionIdentity,
+        configuration_id: str,
+        budget: ChunkReadBudget,
+    ) -> None:
+        key = hashlib.sha256(identity_bytes(identity)).digest()
+        row = connection.execute(
+            sql.SQL(
+                "SELECT ingestion_id, octet_length(manifest) FROM {} "
+                "WHERE revision_key=%s AND configuration_id=%s"
+            ).format(self._sets),
+            (key, configuration_id),
+        ).fetchone()
+        if row is None:
+            return
+        budget.reserve(record_bytes=cast(int, row[1]))
+        sizes = connection.execute(
+            sql.SQL(
+                "SELECT count(*), coalesce(sum(size),0) FROM "
+                "(SELECT octet_length(text) AS size FROM {} WHERE ingestion_id=%s "
+                "ORDER BY ordinal LIMIT %s) AS bounded"
+            ).format(self._chunks),
+            (row[0], budget.max_chunks - budget.chunks + 1),
+        ).fetchone()
+        assert sizes is not None
+        budget.reserve(chunks=cast(int, sizes[0]), text_bytes=int(cast(int, sizes[1])))
 
     def _load(
         self, connection: Connection, identity: RevisionIdentity, configuration_id: str
@@ -206,19 +261,24 @@ class PostgresChunkSetCatalog:
         context: RequestContext,
         *,
         now: datetime,
+        budget: ChunkReadBudget | None = None,
     ) -> IngestionReceipt:
         instant = _audit_time(now)
 
         def read(connection: Connection) -> tuple[_StoredSet, PublicationRecord]:
             self.publications._check_version(connection)
+            if budget is not None:
+                self._reserve_source(connection, identity, budget)
             source = require_published(self.publications._read(connection, identity, lock=True))
             decision = evaluate_eligibility(source.artifact.metadata, context, now=instant)
             if not decision.eligible:
                 raise ChunkSetIneligible(decision.reason)
+            if budget is not None:
+                self._reserve_set(connection, identity, configuration_id, budget)
             stored = self._load(connection, identity, configuration_id)
             if stored is None:
                 raise ChunkSetNotFound()
             return stored, source
 
         stored, source = self.publications._run(read)
-        return _decode(stored, source)
+        return _decode(stored, source, budget=budget)
