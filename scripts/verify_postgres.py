@@ -206,6 +206,11 @@ def main() -> int:
         action="store_true",
         help="Run synthetic persisted retrieval evaluation and write its report.",
     )
+    parser.add_argument(
+        "--compare-semantic",
+        action="store_true",
+        help="Run the cached E5 comparison; requires semantic dependencies and pinned weights.",
+    )
     args = parser.parse_args()
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
@@ -394,6 +399,12 @@ def main() -> int:
                         timeout=60,
                     )
                     print("Synthetic persisted retrieval evaluation completed; report written.")
+                if args.compare_semantic:
+                    stage = "real local semantic comparison"
+                    command(
+                        [sys.executable, "-m", "scripts.semantic_comparison"], env=env, timeout=180
+                    )
+                    print("Real local semantic comparison completed; report written.")
                 stage = "restart persistence"
                 before_restart = probe_persistence(env, after_restart=False)
                 if args.native_bin is not None:

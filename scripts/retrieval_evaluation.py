@@ -3,10 +3,11 @@
 import argparse
 import hashlib
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import cast
+from typing import Protocol, cast
 
 from fourgoats_assistant.chunk_ingestion import (
     ChunkSet,
@@ -23,6 +24,7 @@ from fourgoats_assistant.lexical_retrieval import (
     GuardedChunkReader,
     LexicalRetrieval,
     RetrievalRequest,
+    RetrievalResult,
     RevisionScope,
 )
 from fourgoats_assistant.publication import PublicationRecord, PublicationState, RevisionIdentity
@@ -138,8 +140,18 @@ def revision_metrics(
     return len(hits) / len(set(relevant)), reciprocal
 
 
+class RetrievalOperation(Protocol):
+    def retrieve(self, request: RetrievalRequest) -> RetrievalResult: ...
+
+
 def evaluate(
-    reader: GuardedChunkReader, records: tuple[PublicationRecord, ...], *, k: int = 3
+    reader: GuardedChunkReader,
+    records: tuple[PublicationRecord, ...],
+    *,
+    k: int = 3,
+    retriever_factory: Callable[
+        [GuardedChunkReader, RevisionScope], RetrievalOperation
+    ] = LexicalRetrieval,
 ) -> tuple[CaseResult, ...]:
     labels = json.loads((DATA / "questions.json").read_bytes())
     by_id = {record.artifact.metadata.document_id: record for record in records}
@@ -160,7 +172,7 @@ def evaluate(
         context = RequestContext(
             platform=Platform(case.get("platform", "android")), version=case.get("version")
         )
-        result = LexicalRetrieval(reader, RevisionScope(revisions)).retrieve(
+        result = retriever_factory(reader, RevisionScope(revisions)).retrieve(
             RetrievalRequest(
                 case["query"],
                 context,

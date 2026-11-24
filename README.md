@@ -1,4 +1,4 @@
-# 4goats documentation assistant — Step 05A: bounded lexical retrieval
+# 4goats documentation assistant — Step 05B: local semantic experiment
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -16,7 +16,21 @@
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
 
-## Current milestone: Step 05A
+## Current milestone: Step 05B
+
+`DenseRetrieval` reuses the bounded publication/eligibility/recheck path with an
+explicitly loaded, revision-pinned `intfloat/multilingual-e5-small` CPU adapter.
+Original passages receive E5 role prefixes, actual tokenizer preflight, validated
+384-dimensional unit vectors, and exact cosine ranking. ML dependencies require
+the optional `semantic` group; ordinary application imports load no model.
+
+See the [semantic contract and commands](docs/semantic-retrieval.md),
+[real-model frozen comparison](docs/semantic-comparison-step05b.md), and
+[Step 05B verification](docs/verification-step05b.md). Both existing paraphrases
+improved, but direct/ambiguous cases regressed and unsupported hits increased.
+This synthetic experiment establishes no production quality or abstention rule.
+
+## Lexical checkpoint: Step 05A
 
 `LexicalRetrieval` scans an explicit trusted revision scope through guarded,
 budgeted chunk reads. A versioned Arabic/English analyzer and BM25 rank only

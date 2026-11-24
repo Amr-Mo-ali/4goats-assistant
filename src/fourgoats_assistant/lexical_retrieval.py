@@ -1,6 +1,7 @@
 """Bounded corpus scan with authority before ranking and selected-binding rechecks."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime
 from enum import StrEnum
@@ -121,6 +122,7 @@ class RetrievedPassage:
     ingested_at: datetime
     analyzer_version: str = ANALYZER_VERSION
     ranker_version: str = RANKER_VERSION
+    embedding_profile_id: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -129,6 +131,7 @@ class RetrievalResult:
     passages: tuple[RetrievedPassage, ...] = ()
     analyzer_version: str = ANALYZER_VERSION
     ranker_version: str = RANKER_VERSION
+    embedding_profile_id: str | None = None
 
 
 class GuardedChunkReader(Protocol):
@@ -146,91 +149,128 @@ class GuardedChunkReader(Protocol):
 _UNAVAILABLE = (SourceNotFound, SourceUnavailable, ChunkSetIneligible, ChunkSetNotFound)
 
 
+def _retrieve_guarded(
+    reader: GuardedChunkReader,
+    scope: RevisionScope,
+    request: RetrievalRequest,
+    score: Callable[[str, tuple[str, ...]], tuple[float, ...]],
+    *,
+    analyzer_version: str = ANALYZER_VERSION,
+    ranker_version: str = RANKER_VERSION,
+    embedding_profile_id: str | None = None,
+    positive_only: bool = True,
+) -> RetrievalResult:
+    """Shared bounded authority/reselection path for the two explicit reference rankers."""
+    limits = scope.limits
+    if len(request.query) > limits.max_query_characters or request.top_k > limits.max_top_k:
+        raise InvalidRetrievalInput()
+    budget = ChunkReadBudget(
+        limits.max_source_bytes,
+        limits.max_chunks,
+        limits.max_text_bytes,
+        limits.max_record_bytes,
+        limits.max_window_characters,
+    )
+    corpus: dict[RevisionIdentity, IngestionReceipt] = {}
+
+    def guarded(identity: RevisionIdentity) -> IngestionReceipt:
+        return reader.read_eligible_chunk_set(
+            identity, request.configuration_id, request.context, now=request.now, budget=budget
+        )
+
+    for identity in scope.revisions:
+        try:
+            corpus[identity] = guarded(identity)
+        except _UNAVAILABLE:
+            continue
+    # Each failed recheck permanently removes a revision; at most scope_size+1 rounds.
+    for _ in range(len(scope.revisions) + 1):
+        if not corpus:
+            return RetrievalResult(
+                RetrievalStatus.NO_ELIGIBLE_CORPUS,
+                (),
+                analyzer_version,
+                ranker_version,
+                embedding_profile_id,
+            )
+        candidates = [
+            (receipt, chunk) for receipt in corpus.values() for chunk in receipt.chunk_set.chunks
+        ]
+        scores = score(request.query, tuple(chunk.text for _, chunk in candidates))
+        ranked = sorted(
+            (
+                (score, receipt, chunk)
+                for score, (receipt, chunk) in zip(scores, candidates, strict=True)
+                if not positive_only or score > 0
+            ),
+            key=lambda item: (
+                -item[0],
+                item[2].document_id,
+                item[2].revision,
+                item[2].start_byte,
+                item[2].end_byte,
+                item[2].chunk_id,
+            ),
+        )[: request.top_k]
+        if not ranked:
+            return RetrievalResult(
+                RetrievalStatus.NO_LEXICAL_MATCHES,
+                (),
+                analyzer_version,
+                ranker_version,
+                embedding_profile_id,
+            )
+        invalid: set[RevisionIdentity] = set()
+        selected = {receipt.chunk_set.source.revision_identity: receipt for _, receipt, _ in ranked}
+        for identity, expected in selected.items():
+            try:
+                current = guarded(identity)
+            except _UNAVAILABLE:
+                invalid.add(identity)
+                continue
+            if current != expected:
+                invalid.add(identity)
+        if invalid:
+            for identity in invalid:
+                del corpus[identity]
+            continue
+        return RetrievalResult(
+            RetrievalStatus.MATCHES,
+            tuple(
+                RetrievedPassage(
+                    rank,
+                    score,
+                    chunk,
+                    receipt.chunk_set.source,
+                    receipt.chunk_set.ingestion_id,
+                    receipt.ingested_at,
+                    analyzer_version,
+                    ranker_version,
+                    embedding_profile_id,
+                )
+                for rank, (score, receipt, chunk) in enumerate(ranked, 1)
+            ),
+            analyzer_version,
+            ranker_version,
+            embedding_profile_id,
+        )
+    raise AssertionError("bounded retrieval did not converge")
+
+
 class LexicalRetrieval:
     def __init__(self, reader: GuardedChunkReader, scope: RevisionScope) -> None:
         self._reader, self.scope = reader, scope
 
     def retrieve(self, request: RetrievalRequest) -> RetrievalResult:
-        limits = self.scope.limits
-        if len(request.query) > limits.max_query_characters or request.top_k > limits.max_top_k:
+        if (
+            len(request.query) > self.scope.limits.max_query_characters
+            or request.top_k > self.scope.limits.max_top_k
+        ):
             raise InvalidRetrievalInput()
-        terms = analyze(request.query)
-        if not terms:
+        if not analyze(request.query):
             raise InvalidRetrievalInput()
-        budget = ChunkReadBudget(
-            limits.max_source_bytes,
-            limits.max_chunks,
-            limits.max_text_bytes,
-            limits.max_record_bytes,
-            limits.max_window_characters,
-        )
-        corpus: dict[RevisionIdentity, IngestionReceipt] = {}
 
-        def guarded(identity: RevisionIdentity) -> IngestionReceipt:
-            return self._reader.read_eligible_chunk_set(
-                identity, request.configuration_id, request.context, now=request.now, budget=budget
-            )
+        def score(query: str, passages: tuple[str, ...]) -> tuple[float, ...]:
+            return bm25_scores(analyze(query), tuple(analyze(text) for text in passages))
 
-        for identity in self.scope.revisions:
-            try:
-                corpus[identity] = guarded(identity)
-            except _UNAVAILABLE:
-                continue
-        # Each failed recheck permanently removes a revision; at most scope_size+1 rounds.
-        for _ in range(len(self.scope.revisions) + 1):
-            if not corpus:
-                return RetrievalResult(RetrievalStatus.NO_ELIGIBLE_CORPUS)
-            candidates = [
-                (receipt, chunk)
-                for receipt in corpus.values()
-                for chunk in receipt.chunk_set.chunks
-            ]
-            scores = bm25_scores(terms, tuple(analyze(chunk.text) for _, chunk in candidates))
-            ranked = sorted(
-                (
-                    (score, receipt, chunk)
-                    for score, (receipt, chunk) in zip(scores, candidates, strict=True)
-                    if score > 0
-                ),
-                key=lambda item: (
-                    -item[0],
-                    item[2].document_id,
-                    item[2].revision,
-                    item[2].start_byte,
-                    item[2].end_byte,
-                    item[2].chunk_id,
-                ),
-            )[: request.top_k]
-            if not ranked:
-                return RetrievalResult(RetrievalStatus.NO_LEXICAL_MATCHES)
-            invalid: set[RevisionIdentity] = set()
-            selected = {
-                receipt.chunk_set.source.revision_identity: receipt for _, receipt, _ in ranked
-            }
-            for identity, expected in selected.items():
-                try:
-                    current = guarded(identity)
-                except _UNAVAILABLE:
-                    invalid.add(identity)
-                    continue
-                if current != expected:
-                    invalid.add(identity)
-            if invalid:
-                for identity in invalid:
-                    del corpus[identity]
-                continue
-            return RetrievalResult(
-                RetrievalStatus.MATCHES,
-                tuple(
-                    RetrievedPassage(
-                        rank,
-                        score,
-                        chunk,
-                        receipt.chunk_set.source,
-                        receipt.chunk_set.ingestion_id,
-                        receipt.ingested_at,
-                    )
-                    for rank, (score, receipt, chunk) in enumerate(ranked, 1)
-                ),
-            )
-        raise AssertionError("bounded retrieval did not converge")
+        return _retrieve_guarded(self._reader, self.scope, request, score)
