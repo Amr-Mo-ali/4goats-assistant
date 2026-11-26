@@ -15,6 +15,7 @@ from fourgoats_assistant.answer_contracts import (
     GenerationMetadata,
     response_schema,
 )
+from fourgoats_assistant.telemetry import NO_TELEMETRY, Observation, Telemetry
 
 if TYPE_CHECKING:
     import httpx as httpx_types
@@ -113,8 +114,11 @@ class GroqGenerator:
         *,
         profile: GroqProfile = GroqProfile(),
         transport: "httpx_types.BaseTransport | None" = None,
+        telemetry: Telemetry = NO_TELEMETRY,
     ) -> None:
         self._api_key, self.profile, self._transport = api_key, profile, transport
+        self.telemetry = telemetry
+        telemetry.exclude_secret(api_key)
 
     def generate(self, context: EvidenceContext) -> GenerationDraft:
         key = self._api_key
@@ -135,7 +139,10 @@ class GroqGenerator:
             if not any(isinstance(item, _NoPayloadLogs) for item in logger.filters):
                 logger.addFilter(_NoPayloadLogs())
 
+        generation_observation: Observation | None = None
+
         def guard(request: "httpx_types.Request") -> None:
+            nonlocal generation_observation
             if str(request.url) != ENDPOINT or request.method != "POST":
                 raise GenerationProviderFailure()
             # Ignore SDK environment custom headers, proxies and redirects. Only the
@@ -150,6 +157,15 @@ class GroqGenerator:
                     "X-Stainless-Raw-Response": "true",
                 }
             )
+            # Start only for an actual SDK HTTP request, after credential/runtime checks.
+            generation_observation = self.telemetry.begin(
+                "generate-answer",
+                "generation",
+                provider="groq",
+                configured_model=self.profile.model,
+                cost_status="unknown",
+            )
+            generation_observation.model(self.profile.model)
 
         failure: type[AnswerError] | None = None
         draft: GenerationDraft | None = None
@@ -257,10 +273,21 @@ class GroqGenerator:
         except Exception:
             if failure is None:
                 failure = GenerationProviderFailure
-        if failure is not None and metadata is None:
-            metadata = GenerationMetadata(
-                self.profile.model, None, None, None, None, None, None, perf_counter() - started
-            )
+        except BaseException as cancellation:
+            if generation_observation is not None:
+                generation_observation.error(cancellation)
+            raise
+        finally:
+            if failure is not None and metadata is None:
+                metadata = GenerationMetadata(
+                    self.profile.model, None, None, None, None, None, None, perf_counter() - started
+                )
+            if generation_observation is not None:
+                if metadata is not None:
+                    generation_observation.generation(metadata)
+                if failure is not None:
+                    generation_observation.error(failure())
+                generation_observation.close()
         if failure is not None:
             raise failure(metadata)
         if draft is None:

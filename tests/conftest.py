@@ -16,6 +16,11 @@ EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"
 
 def pytest_addoption(parser: pytest.Parser) -> None:
     parser.addoption(
+        "--observability-tests",
+        action="store_true",
+        help="Require real optional tracing SDK tests.",
+    )
+    parser.addoption(
         "--generation-tests", action="store_true", help="Require optional SDK mock-transport tests."
     )
     parser.addoption(
@@ -25,8 +30,13 @@ def pytest_addoption(parser: pytest.Parser) -> None:
 
 def pytest_ignore_collect(collection_path: Path, config: pytest.Config) -> bool:
     # The normal pure suite is separate; the explicit DB command fails instead of skipping.
-    return (collection_path.name == "postgres" and not config.getoption("--postgres")) or (
-        collection_path.name == "generation" and not config.getoption("--generation-tests")
+    return (
+        (collection_path.name == "postgres" and not config.getoption("--postgres"))
+        or (collection_path.name == "generation" and not config.getoption("--generation-tests"))
+        or (
+            collection_path.name == "observability"
+            and not config.getoption("--observability-tests")
+        )
     )
 
 

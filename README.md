@@ -31,6 +31,19 @@ See the [grounded-answer contracts, CLI and limits](docs/grounded-answers.md),
 until a project credential is configured. Deterministic doubles and mock transport
 checks establish software behavior, not live semantic support or production quality.
 
+## Optional Langfuse observability
+
+The existing answer CLI and evaluation pipeline support opt-in Langfuse 5.2.0
+tracing through an injected boundary. Tracing is disabled by default and requires
+the optional `observability` dependency group. Enabled tracing records metadata
+only unless sanitized query/final-answer capture is explicitly selected. No source
+bodies, vectors, rejected drafts or model reasoning are recorded.
+
+See [configuration, trace hierarchy and lifecycle limits](docs/observability.md),
+[fresh verification results](docs/verification-observability.md), and the
+[live audit status](docs/langfuse-live-audit.md). Live delivery remains blocked by
+missing project configuration; in-memory SDK tests do not establish live delivery.
+
 ## Semantic checkpoint: Step 05B
 
 `DenseRetrieval` reuses the bounded publication/eligibility/recheck path with an

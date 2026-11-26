@@ -134,7 +134,7 @@ def test_full_synthetic_evaluation_runs_offline_with_a_labeled_provider_double(
             ["answer_evaluation", "--live", "--backend", "bm25", "--output", str(output)],
         )
         provider = ProviderDouble()
-        monkeypatch.setattr(answer_evaluation, "GroqGenerator", lambda key: provider)
+        monkeypatch.setattr(answer_evaluation, "GroqGenerator", lambda key, **kwargs: provider)
         monkeypatch.setattr(answer_evaluation, "project_groq_key", lambda **kwargs: "TEST_ONLY_KEY")
         assert answer_evaluation.main() == 0
         report = output.read_text(encoding="utf-8")

@@ -29,6 +29,7 @@ from fourgoats_assistant.search_analysis import (
     analyze,
     bm25_scores,
 )
+from fourgoats_assistant.telemetry import NO_TELEMETRY, Telemetry
 
 
 class InvalidRetrievalInput(Exception):
@@ -159,6 +160,7 @@ def _retrieve_guarded(
     ranker_version: str = RANKER_VERSION,
     embedding_profile_id: str | None = None,
     positive_only: bool = True,
+    telemetry: Telemetry = NO_TELEMETRY,
 ) -> RetrievalResult:
     """Shared bounded authority/reselection path for the two explicit reference rankers."""
     limits = scope.limits
@@ -184,8 +186,13 @@ def _retrieve_guarded(
         except _UNAVAILABLE:
             continue
     # Each failed recheck permanently removes a revision; at most scope_size+1 rounds.
-    for _ in range(len(scope.revisions) + 1):
+    for round_number in range(len(scope.revisions) + 1):
         if not corpus:
+            telemetry.annotate_current(
+                candidate_count=0,
+                ranking_round=round_number + 1,
+                scoped_revisions=len(scope.revisions),
+            )
             return RetrievalResult(
                 RetrievalStatus.NO_ELIGIBLE_CORPUS,
                 (),
@@ -196,6 +203,11 @@ def _retrieve_guarded(
         candidates = [
             (receipt, chunk) for receipt in corpus.values() for chunk in receipt.chunk_set.chunks
         ]
+        telemetry.annotate_current(
+            candidate_count=len(candidates),
+            ranking_round=round_number + 1,
+            scoped_revisions=len(scope.revisions),
+        )
         scores = score(request.query, tuple(chunk.text for _, chunk in candidates))
         ranked = sorted(
             (
@@ -258,8 +270,17 @@ def _retrieve_guarded(
 
 
 class LexicalRetrieval:
-    def __init__(self, reader: GuardedChunkReader, scope: RevisionScope) -> None:
+    backend_name = "bm25"
+
+    def __init__(
+        self,
+        reader: GuardedChunkReader,
+        scope: RevisionScope,
+        *,
+        telemetry: Telemetry = NO_TELEMETRY,
+    ) -> None:
         self._reader, self.scope = reader, scope
+        self.telemetry = telemetry
 
     def retrieve(self, request: RetrievalRequest) -> RetrievalResult:
         if (
@@ -273,4 +294,4 @@ class LexicalRetrieval:
         def score(query: str, passages: tuple[str, ...]) -> tuple[float, ...]:
             return bm25_scores(analyze(query), tuple(analyze(text) for text in passages))
 
-        return _retrieve_guarded(self._reader, self.scope, request, score)
+        return _retrieve_guarded(self._reader, self.scope, request, score, telemetry=self.telemetry)

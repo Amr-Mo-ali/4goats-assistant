@@ -26,6 +26,7 @@ from fourgoats_assistant.local_embeddings import EmbeddingError
 from fourgoats_assistant.postgres_catalog import CatalogStorageError, PostgresPublicationCatalog
 from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
 from fourgoats_assistant.publication import RevisionIdentity
+from fourgoats_assistant.telemetry import NO_TELEMETRY, Telemetry, create_telemetry
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -53,17 +54,23 @@ def compose_retriever(
     backend: str,
     reader: GuardedChunkReader,
     scope: RevisionScope,
+    *,
+    telemetry: Telemetry = NO_TELEMETRY,
 ) -> AnswerRetriever:
     if backend == "bm25":
-        return LexicalRetrieval(reader, scope)
+        return LexicalRetrieval(reader, scope, telemetry=telemetry)
     if backend == "e5":
         from fourgoats_assistant.local_embeddings import E5Embedder, SentenceTransformerRuntime
         from fourgoats_assistant.semantic_retrieval import DenseRetrieval
+        from fourgoats_assistant.tracing_composition import ObservedEmbedder
 
         return DenseRetrieval(
             reader,
             scope,
-            E5Embedder(SentenceTransformerRuntime(ROOT / ".cache/huggingface")),
+            ObservedEmbedder(
+                E5Embedder(SentenceTransformerRuntime(ROOT / ".cache/huggingface")), telemetry
+            ),
+            telemetry=telemetry,
         )
     raise InvalidAnswerInput()
 
@@ -87,6 +94,7 @@ def main() -> int:
     )
     args = parser.parse_args()
     failure: Exception | None = None
+    telemetry = NO_TELEMETRY
     try:
         if args.scope_file.stat().st_size > 16_000:
             raise InvalidAnswerInput()
@@ -97,8 +105,11 @@ def main() -> int:
         ):
             raise InvalidAnswerInput()
         scope = RevisionScope(tuple(RevisionIdentity(**item) for item in identities))
+        telemetry = create_telemetry(project_env=args.project_env)
+        if telemetry.status not in ("disabled", "ready"):
+            print("Tracing disabled: " + telemetry.status, file=sys.stderr)
         reader = PostgresChunkSetCatalog(PostgresPublicationCatalog(schema=args.schema))
-        retriever = compose_retriever(args.backend, reader, scope)
+        retriever = compose_retriever(args.backend, reader, scope, telemetry=telemetry)
         request = AnswerRequest(
             RetrievalRequest(
                 args.question,
@@ -112,7 +123,8 @@ def main() -> int:
         answer = GroundedAnswerService(
             retriever,
             reader,
-            GroqGenerator(project_groq_key(project_env=args.project_env)),
+            GroqGenerator(project_groq_key(project_env=args.project_env), telemetry=telemetry),
+            telemetry=telemetry,
         ).answer(request)
         print(render_answer(answer))
         return 0
@@ -128,6 +140,8 @@ def main() -> int:
         TypeError,
     ) as error:
         failure = error
+    finally:
+        telemetry.shutdown()
     # Do not print validation errors or arbitrary input-bearing exception messages.
     print("Answer attempt failed: " + (type(failure).__name__), file=sys.stderr)
     return 1

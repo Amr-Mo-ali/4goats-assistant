@@ -21,6 +21,7 @@ from fourgoats_assistant.local_embeddings import (
     cosine_scores,
     input_ids,
 )
+from fourgoats_assistant.telemetry import NO_TELEMETRY, Telemetry
 
 RANKER_VERSION = "exact-cosine/1"
 
@@ -33,12 +34,20 @@ class LocalEmbedder(Protocol):
 
 
 class DenseRetrieval:
+    backend_name = "e5"
+
     def __init__(
-        self, reader: GuardedChunkReader, scope: RevisionScope, embedder: LocalEmbedder
+        self,
+        reader: GuardedChunkReader,
+        scope: RevisionScope,
+        embedder: LocalEmbedder,
+        *,
+        telemetry: Telemetry = NO_TELEMETRY,
     ) -> None:
         self._reader, self.scope, self.embedder = reader, scope, embedder
         self.ranking_seconds = 0.0
         self.ranking_rounds = 0
+        self.telemetry = telemetry
 
     def retrieve(self, request: RetrievalRequest) -> RetrievalResult:
         work = EmbeddingWork(self.embedder.limits)
@@ -70,4 +79,5 @@ class DenseRetrieval:
             ranker_version=RANKER_VERSION,
             embedding_profile_id=self.embedder.profile.profile_id,
             positive_only=False,
+            telemetry=self.telemetry,
         )

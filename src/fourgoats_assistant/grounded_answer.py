@@ -31,6 +31,7 @@ from fourgoats_assistant.lexical_retrieval import (
     RetrievalRequest,
     RetrievalResult,
 )
+from fourgoats_assistant.telemetry import NO_TELEMETRY, Telemetry
 
 
 class AnswerRetriever(Protocol):
@@ -106,13 +107,31 @@ class GroundedAnswerService:
         *,
         limits: ContextLimits = DEFAULT_CONTEXT_LIMITS,
         read_limits: RetrievalLimits = DEFAULT_READ_LIMITS,
+        telemetry: Telemetry = NO_TELEMETRY,
     ) -> None:
         self.retriever, self.reader, self.generator = retriever, reader, generator
         self.limits, self.read_limits = limits, read_limits
+        self.telemetry = telemetry
 
     def answer(self, request: AnswerRequest) -> GroundedAnswer:
-        result = self.retriever.retrieve(request.retrieval)
-        context = build_context(request, result, self.limits)
+        with self.telemetry.observe(
+            "answer-question",
+            root=True,
+            backend=getattr(self.retriever, "backend_name", None),
+            configuration_id=request.retrieval.configuration_id,
+        ) as root:
+            root.query(request.retrieval.query)
+            answer = self._answer(request)
+            root.delivered(answer)
+            return answer
+
+    def _answer(self, request: AnswerRequest) -> GroundedAnswer:
+        with self.telemetry.observe("retrieve-context", "retriever") as retrieval:
+            result = self.retriever.retrieve(request.retrieval)
+            retrieval.annotate(selected_count=len(result.passages))
+        with self.telemetry.observe("prepare-context") as preparation:
+            context = build_context(request, result, self.limits)
+            preparation.annotate(selected_count=len(context.sources))
         if not context.sources:
             empty_response = StructuredAnswer(
                 outcome=AnswerOutcome.INSUFFICIENT, claims=(), clarification=""
@@ -126,13 +145,16 @@ class GroundedAnswerService:
             limits.max_record_bytes,
             limits.max_window_characters,
         )
-        recheck_context(context, self.reader, budget)
+        with self.telemetry.observe("recheck-authority", phase="before_generation"):
+            recheck_context(context, self.reader, budget)
         draft = self.generator.generate(context)  # exactly one call, no database lock spans it
         rejected: type[AnswerError] | None = None
         response: StructuredAnswer | None = None
         try:
-            response = validate_response(draft.content, context, self.limits)
-            recheck_context(context, self.reader, budget)
+            with self.telemetry.observe("validate-evidence"):
+                response = validate_response(draft.content, context, self.limits)
+            with self.telemetry.observe("recheck-authority", phase="after_generation"):
+                recheck_context(context, self.reader, budget)
         except AnswerError as error:
             rejected = type(error)
         except Exception as error:

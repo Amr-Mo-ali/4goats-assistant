@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import sys
 from dataclasses import asdict, replace
 from pathlib import Path
 from time import perf_counter
@@ -26,6 +27,7 @@ from fourgoats_assistant.local_embeddings import EmbeddingError
 from fourgoats_assistant.postgres_catalog import CatalogStorageError
 from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
 from fourgoats_assistant.publication import PublicationState
+from fourgoats_assistant.telemetry import Telemetry, create_telemetry
 from scripts.retrieval_evaluation import AT, CONFIG, DATA
 from scripts.semantic_comparison import frozen_inputs
 
@@ -75,6 +77,16 @@ def main() -> int:
         print(MissingGenerationCredentials.message)
         return 1
 
+    telemetry = create_telemetry(project_env=args.project_env)
+    if telemetry.status not in ("disabled", "ready"):
+        print("Tracing disabled: " + telemetry.status, file=sys.stderr)
+    try:
+        return evaluate_live(args, key, telemetry)
+    finally:
+        telemetry.shutdown()
+
+
+def evaluate_live(args: argparse.Namespace, key: str, telemetry: Telemetry) -> int:
     from tests.postgres_support import isolated_catalog
 
     records = frozen_inputs()
@@ -113,7 +125,7 @@ def main() -> int:
             "scope": ["synthetic-password"],
         },
     ]
-    provider = CappedGenerator(GroqGenerator(key), args.max_calls)
+    provider = CappedGenerator(GroqGenerator(key, telemetry=telemetry), args.max_calls)
     rows: list[dict[str, object]] = []
     failures = 0
     with isolated_catalog() as catalog:
@@ -156,9 +168,12 @@ def main() -> int:
                 else "ar-EG",
             )
             service = GroundedAnswerService(
-                compose_retriever(args.backend, reader, RevisionScope(revisions)),
+                compose_retriever(
+                    args.backend, reader, RevisionScope(revisions), telemetry=telemetry
+                ),
                 reader,
                 provider,
+                telemetry=telemetry,
             )
             row: dict[str, object] = {
                 "case": case["id"],
