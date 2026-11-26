@@ -85,6 +85,36 @@ def test_semantic_comparison_is_explicit_and_failure_keeps_cleanup(
     assert len(comparisons) == 1 and cleaned == [False, True]
 
 
+@pytest.mark.parametrize("evaluation_fails", [False, True])
+def test_live_answer_evaluation_is_opt_in_capped_and_preserves_cleanup(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, evaluation_fails: bool
+) -> None:
+    mock_verification(monkeypatch, tmp_path)
+    monkeypatch.setattr(
+        sys, "argv", ["verify_postgres.py", "--evaluate-answers-live", "--answer-backend", "bm25"]
+    )
+    evaluations: list[list[str]] = []
+    cleaned: list[bool] = []
+
+    def command(arguments: list[str], *, env: dict[str, str], timeout: int = 30) -> str:
+        if "scripts.answer_evaluation" in arguments:
+            evaluations.append(arguments)
+            assert arguments[-4:] == ["--backend", "bm25", "--max-calls", "20"]
+            assert "--live" in arguments
+            if evaluation_fails:
+                raise subprocess.CalledProcessError(1, arguments)
+        return mock_docker_command(arguments, env=env, timeout=timeout)
+
+    monkeypatch.setattr(verify_postgres, "command", command)
+    monkeypatch.setattr(
+        verify_postgres,
+        "cleanup_docker",
+        lambda name, run_id, env, *, volume: cleaned.append(volume),
+    )
+    assert verify_postgres.main() == (1 if evaluation_fails else 0)
+    assert len(evaluations) == 1 and cleaned == [False, True]
+
+
 @pytest.mark.parametrize("returncode", [0, 7])
 @pytest.mark.parametrize("volume_fails", [False, True])
 def test_finalizer_attempts_both_resources_and_preserves_failure_status(

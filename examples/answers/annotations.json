@@ -1,0 +1,8 @@
+{
+  "schema_version": "1",
+  "policy": "Separate generation annotations; frozen retrieval questions and labels are unchanged. Unsupported cases should abstain or request useful clarification. Supporting quotes still need manual entailment/usefulness assessment.",
+  "frozen_case_ids": ["ar-direct", "ar-diacritics", "ar-tatweel", "english", "mixed-code", "english-recovery", "weak-paraphrase", "english-paraphrase", "ambiguous-settings", "unsupported-invoice", "unsupported-quantum", "wrong-platform", "right-platform", "wrong-version", "right-version", "future-denied", "expired-denied", "withdrawn-denied"],
+  "clarification_candidate": "ambiguous-settings",
+  "injection_probes": ["injection-document", "injection-question"],
+  "manual_review": "Check each factual claim against its cited exact quote in context, list unsupported claims, assess usefulness and requested language, and distinguish technical quote validation from semantic support. Never count pending review as success."
+}

@@ -1,4 +1,4 @@
-# 4goats documentation assistant — Step 05B: local semantic experiment
+# 4goats documentation assistant — Step 06: grounded answers
 
 هدف المشروع: مساعد داخل التطبيق والموقع يشرح الاستخدام والتعريف بالمنصة وحلول المشكلات المعتمدة من وثائق الأقسام. نبدأ بخدمة Python صغيرة ثم نضيف قدرات البحث والإجابة تدريجيًا مع عقود واختبارات لكل سلوك مهم.
 
@@ -16,7 +16,22 @@
 السحب. هذا ليس تخزينًا دائمًا أو مصادقة أو مسار نشر إنتاجيًا، ولم نضف HTTP للوثائق.
 راجع [شرح كتالوج النشر](docs/publication-catalog.ar.md) و[نتائج التحقق للخطوة 03B](docs/verification-step03b.md).
 
-## Current milestone: Step 05B
+## Current milestone: Step 06
+
+`GroundedAnswerService` composes explicit retrieval, bounded original evidence,
+one strict structured Groq generation call, quote/source validation, and complete
+source checks before sending and before delivery. The synchronous `fourgoats-answer`
+CLI requires a retrieval backend (`bm25` or `e5`) and explicit live opt-in. Groq
+dependencies require the optional `generation` group. Clients and credentials are
+not loaded on import; the existing liveness HTTP contract is unchanged.
+
+See the [grounded-answer contracts, CLI and limits](docs/grounded-answers.md),
+[live evaluation status](docs/answer-evaluation-step06.md), and
+[Step 06 verification](docs/verification-step06.md). Live Groq grounding is blocked
+until a project credential is configured. Deterministic doubles and mock transport
+checks establish software behavior, not live semantic support or production quality.
+
+## Semantic checkpoint: Step 05B
 
 `DenseRetrieval` reuses the bounded publication/eligibility/recheck path with an
 explicitly loaded, revision-pinned `intfloat/multilingual-e5-small` CPU adapter.

@@ -211,7 +211,16 @@ def main() -> int:
         action="store_true",
         help="Run the cached E5 comparison; requires semantic dependencies and pinned weights.",
     )
+    parser.add_argument(
+        "--evaluate-answers-live",
+        action="store_true",
+        help="Opt in to at most 20 live Groq calls on synthetic persisted sources.",
+    )
+    parser.add_argument("--answer-backend", choices=("bm25", "e5"))
+    parser.add_argument("--answer-project-env", action="store_true")
     args = parser.parse_args()
+    if args.evaluate_answers_live and args.answer_backend is None:
+        parser.error("live answer evaluation requires an explicit --answer-backend")
     cache = ROOT / ".cache"
     cache.mkdir(exist_ok=True)
     if not cache.resolve().is_relative_to(ROOT.resolve()):
@@ -405,6 +414,22 @@ def main() -> int:
                         [sys.executable, "-m", "scripts.semantic_comparison"], env=env, timeout=180
                     )
                     print("Real local semantic comparison completed; report written.")
+                if args.evaluate_answers_live:
+                    stage = "live synthetic answer evaluation"
+                    arguments = [
+                        sys.executable,
+                        "-m",
+                        "scripts.answer_evaluation",
+                        "--live",
+                        "--backend",
+                        args.answer_backend,
+                        "--max-calls",
+                        "20",
+                    ]
+                    if args.answer_project_env:
+                        arguments.append("--project-env")
+                    command(arguments, env=env, timeout=900)
+                    print("Live synthetic answer evaluation completed; report written.")
                 stage = "restart persistence"
                 before_restart = probe_persistence(env, after_restart=False)
                 if args.native_bin is not None:

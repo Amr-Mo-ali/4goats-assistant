@@ -13,11 +13,16 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "httpx>=0.27,<1", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+generation = [
+    "groq==1.7.0",
+    "httpx>=0.27,<1",
+]
 semantic = ["sentence-transformers==5.1.1", "transformers==4.57.3", "torch==2.9.1"]
 
 [project.scripts]
 fourgoats-assistant = "fourgoats_assistant:main"
 fourgoats-catalog-schema = "fourgoats_assistant.postgres_schema:main"
+fourgoats-answer = "fourgoats_assistant.answer_cli:main"
 
 [build-system]
 requires = ["hatchling==1.31.0"]
