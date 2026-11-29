@@ -1,8 +1,8 @@
 import pytest
 from fastapi.testclient import TestClient
 
-from fourgoats_assistant.api import create_app
-from fourgoats_assistant.settings import Environment, Settings
+from fourgoats_assistant.bootstrap.settings import Environment, Settings
+from fourgoats_assistant.entrypoints.http import create_app
 
 
 @pytest.mark.http

@@ -31,6 +31,18 @@ See the [grounded-answer contracts, CLI and limits](docs/grounded-answers.md),
 until a project credential is configured. Deterministic doubles and mock transport
 checks establish software behavior, not live semantic support or production quality.
 
+## Architecture checkpoint: modular monolith
+
+The implementation now has explicit knowledge, retrieval and answering business
+modules. Each owns its public contracts/ports and private domain, application and
+adapter code. Knowledge retains publication and authoritative chunk storage in one
+transactional owner; retrieval and answering use its public guarded-read interface.
+Legacy imports remain same-object compatibility exports. Bootstrap owns dependency
+construction and HTTP/CLI entry points retain their existing commands and behavior.
+See the [ownership, migration and verification report](docs/architecture-refactor.md).
+Architecture import and cycle rules run in the normal pure suite and through
+`python scripts/check_architecture.py`.
+
 ## Optional Langfuse observability
 
 The existing answer CLI and evaluation pipeline support opt-in Langfuse 5.2.0

@@ -9,20 +9,28 @@ from threading import Event
 import pytest
 from psycopg import sql
 
-from fourgoats_assistant.answer_contracts import AnswerRequest, EvidenceChanged, EvidenceContext
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudgetExceeded
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.grounded_answer import GroundedAnswerService
-from fourgoats_assistant.lexical_retrieval import (
-    LexicalRetrieval,
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.modules.answering.contracts import (
+    AnswerRequest,
+    EvidenceChanged,
+    EvidenceContext,
+)
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge.api import PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkReadBudgetExceeded,
+    DocumentMetadata,
+)
+from fourgoats_assistant.modules.retrieval.api import LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import (
     RetrievalLimits,
     RetrievalRequest,
     RetrievalResult,
     RevisionScope,
 )
-from fourgoats_assistant.postgres_catalog import PostgresPublicationCatalog
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.publication import PublicationService
 from scripts.retrieval_evaluation import CONFIG
 from tests.answer_doubles import ProviderDouble, valid_content
 from tests.postgres.test_ingestion import AUTH, CONTEXT, LATER, NOW

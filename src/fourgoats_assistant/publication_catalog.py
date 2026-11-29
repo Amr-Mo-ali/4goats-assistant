@@ -1,33 +1,5 @@
-"""Thread-safe, single-instance in-memory reference storage; no persistence."""
+"""Compatibility exports; canonical implementation belongs to its business module."""
 
-from threading import Lock
-
-from fourgoats_assistant.publication import (
-    InvalidPublicationRecord,
-    PublicationRecord,
-    RevisionIdentity,
+from fourgoats_assistant.modules.knowledge._adapters.memory import (
+    InMemoryPublicationCatalog as InMemoryPublicationCatalog,
 )
-
-
-class InMemoryPublicationCatalog:
-    def __init__(self) -> None:
-        self._records: dict[RevisionIdentity, PublicationRecord] = {}
-        self._lock = Lock()
-
-    def get(self, identity: RevisionIdentity) -> PublicationRecord | None:
-        with self._lock:
-            return self._records.get(identity)
-
-    def compare_exchange(
-        self,
-        identity: RevisionIdentity,
-        expected: PublicationRecord | None,
-        replacement: PublicationRecord,
-    ) -> bool:
-        if replacement.revision_identity != identity:
-            raise InvalidPublicationRecord()
-        with self._lock:
-            if self._records.get(identity) != expected:
-                return False
-            self._records[identity] = replacement
-            return True

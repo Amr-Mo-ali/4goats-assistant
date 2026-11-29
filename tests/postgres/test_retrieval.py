@@ -7,31 +7,36 @@ import psycopg
 import pytest
 from psycopg import sql
 
-from fourgoats_assistant.chunk_ingestion import (
-    ChunkIngestionService,
-    IngestionReceipt,
-    SourceNotFound,
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
 )
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudget, ChunkReadBudgetExceeded
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.lexical_retrieval import (
-    LexicalRetrieval,
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import (
+    InvalidStoredChunkSet,
+    PostgresChunkSetCatalog,
+)
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService, PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkingConfig,
+    ChunkReadBudget,
+    ChunkReadBudgetExceeded,
+    DocumentMetadata,
+    IngestionReceipt,
+    PublicationRecord,
+    RequestContext,
+    RevisionIdentity,
+    SourceNotFound,
+    build_document_artifact,
+)
+from fourgoats_assistant.modules.retrieval.api import LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import (
     RetrievalLimits,
     RetrievalRequest,
     RetrievalResult,
     RetrievalStatus,
     RevisionScope,
 )
-from fourgoats_assistant.postgres_catalog import (
-    CatalogStorageError,
-    Connection,
-    PostgresPublicationCatalog,
-)
-from fourgoats_assistant.postgres_chunks import InvalidStoredChunkSet, PostgresChunkSetCatalog
-from fourgoats_assistant.publication import PublicationRecord, PublicationService, RevisionIdentity
 from scripts.retrieval_evaluation import CONFIG, ReferenceReader, corpus, evaluate
 from tests.postgres.test_ingestion import AUTH, CONTEXT, LATER, NOW
 
@@ -320,7 +325,7 @@ def test_persisted_evaluation_reproduces_reference_outcomes(
 ) -> None:
     from dataclasses import replace
 
-    from fourgoats_assistant.publication import PublicationState
+    from fourgoats_assistant.modules.knowledge.contracts import PublicationState
 
     records = corpus()
     for record in records:

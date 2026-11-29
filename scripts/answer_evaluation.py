@@ -7,27 +7,37 @@ from dataclasses import asdict, replace
 from pathlib import Path
 from time import perf_counter
 
-from fourgoats_assistant.answer_cli import compose_retriever, project_groq_key
-from fourgoats_assistant.answer_contracts import (
+from fourgoats_assistant.bootstrap.credentials import project_groq_key
+from fourgoats_assistant.bootstrap.retrieval import compose_retriever
+from fourgoats_assistant.bootstrap.telemetry import create_telemetry
+from fourgoats_assistant.modules.answering._adapters.groq import GroqGenerator
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.modules.answering.contracts import (
     AnswerError,
     AnswerRequest,
     EvidenceContext,
     GenerationDraft,
     GenerationMetadata,
+    MissingGenerationCredentials,
 )
-from fourgoats_assistant.chunk_ingestion import ChunkIngestionService
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudgetExceeded
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
-from fourgoats_assistant.groq_generation import GroqGenerator, MissingGenerationCredentials
-from fourgoats_assistant.grounded_answer import AnswerGenerator, GroundedAnswerService
-from fourgoats_assistant.lexical_retrieval import RetrievalRequest, RevisionScope
-from fourgoats_assistant.local_embeddings import EmbeddingError
-from fourgoats_assistant.postgres_catalog import CatalogStorageError
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.publication import PublicationState
-from fourgoats_assistant.telemetry import Telemetry, create_telemetry
+from fourgoats_assistant.modules.answering.ports import AnswerGenerator
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkReadBudgetExceeded,
+    DocumentMetadata,
+    Platform,
+    PublicationState,
+    RequestContext,
+    build_document_artifact,
+)
+from fourgoats_assistant.modules.retrieval.contracts import (
+    EmbeddingError,
+    RetrievalRequest,
+    RevisionScope,
+)
+from fourgoats_assistant.observability.contracts import Telemetry
 from scripts.retrieval_evaluation import AT, CONFIG, DATA
 from scripts.semantic_comparison import frozen_inputs
 

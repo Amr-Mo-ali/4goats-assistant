@@ -1,0 +1,115 @@
+{
+  "scripts/answer_evaluation.py": [
+    "fourgoats_assistant.modules.answering._adapters.groq",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "scripts/retrieval_evaluation.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "scripts/semantic_comparison.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "fourgoats_assistant.modules.retrieval._adapters.sentence_transformers"
+  ],
+  "scripts/verify_postgres.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "fourgoats_assistant.modules.knowledge._adapters.schema"
+  ],
+  "scripts/verify_tracing.py": [
+    "fourgoats_assistant.modules.answering._adapters.groq"
+  ],
+  "tests/conftest.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.memory"
+  ],
+  "tests/postgres_support.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.schema"
+  ],
+  "tests/test_answer_cli.py": [
+    "fourgoats_assistant.modules.answering._application.answer"
+  ],
+  "tests/test_chunk_ingestion.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/test_document_chunking.py": [
+    "fourgoats_assistant.modules.knowledge._domain.chunking"
+  ],
+  "tests/test_grounded_answer.py": [
+    "fourgoats_assistant.modules.answering._adapters.groq",
+    "fourgoats_assistant.modules.answering._application.answer",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/test_guarded_retrieval.py": [
+    "fourgoats_assistant.modules.retrieval._application.guarded"
+  ],
+  "tests/test_lexical_retrieval.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "fourgoats_assistant.modules.retrieval._domain.lexical"
+  ],
+  "tests/test_postgres_codec.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog"
+  ],
+  "tests/test_publication.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.memory"
+  ],
+  "tests/test_retrieval_contracts.py": [
+    "fourgoats_assistant.modules.retrieval._domain.lexical"
+  ],
+  "tests/test_semantic_retrieval.py": [
+    "fourgoats_assistant.modules.retrieval._adapters.sentence_transformers"
+  ],
+  "tests/generation/test_groq_generation.py": [
+    "fourgoats_assistant.modules.answering._adapters.groq"
+  ],
+  "tests/observability/test_langfuse_tracing.py": [
+    "fourgoats_assistant.modules.answering._adapters.groq",
+    "fourgoats_assistant.modules.retrieval._adapters.observed"
+  ],
+  "tests/postgres/conftest.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog"
+  ],
+  "tests/postgres/test_chunk_migration.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.schema"
+  ],
+  "tests/postgres/test_concurrency.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog"
+  ],
+  "tests/postgres/test_grounded_answer.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/postgres/test_ingestion.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/postgres/test_ingestion_concurrency.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/postgres/test_retrieval.py": [
+    "fourgoats_assistant.modules.knowledge._adapters._database",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  ],
+  "tests/postgres/test_semantic_retrieval.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "fourgoats_assistant.modules.retrieval._application.semantic"
+  ],
+  "tests/postgres/test_storage.py": [
+    "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "fourgoats_assistant.modules.knowledge._adapters.schema"
+  ]
+}

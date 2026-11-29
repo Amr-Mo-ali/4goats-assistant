@@ -9,20 +9,16 @@ from typing import cast
 import pytest
 from pydantic import ValidationError
 
-from fourgoats_assistant.document_artifact import (
+from fourgoats_assistant.modules.knowledge.contracts import (
     DEFAULT_MAX_CONTENT_BYTES,
     DocumentArtifact,
-    build_document_artifact,
-)
-from fourgoats_assistant.document_eligibility import (
-    EligibilityReason,
-    RequestContext,
-    evaluate_eligibility,
-)
-from fourgoats_assistant.document_metadata import (
     DocumentMetadata,
+    EligibilityReason,
     Platform,
+    RequestContext,
     SpecificReleases,
+    build_document_artifact,
+    evaluate_eligibility,
 )
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"

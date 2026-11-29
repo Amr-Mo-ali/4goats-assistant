@@ -16,22 +16,23 @@ from uuid import uuid4
 
 import psycopg
 
-from fourgoats_assistant.chunk_ingestion import ChunkIngestionService, SourceUnavailable
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
-from fourgoats_assistant.postgres_catalog import (
-    CatalogStorageError,
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
     PostgresPublicationCatalog,
 )
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.postgres_schema import initialize_schema
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge._adapters.schema import initialize_schema
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService, PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkingConfig,
+    DocumentMetadata,
+    Platform,
     PublicationAuthorization,
     PublicationRecord,
-    PublicationService,
+    RequestContext,
     RevisionIdentity,
+    SourceUnavailable,
+    build_document_artifact,
 )
 
 IMAGE = "postgres:17.11-bookworm"
@@ -122,7 +123,7 @@ def _remove_owned_directory(owned: Path, cache: Path) -> None:
 
 def probe_persistence(env: dict[str, str], *, after_restart: bool) -> tuple[object, ...]:
     def connect() -> psycopg.Connection[tuple[object, ...]]:
-        from fourgoats_assistant.postgres_catalog import connect_from_env
+        from fourgoats_assistant.modules.knowledge._adapters._database import connect_from_env
 
         return connect_from_env()
 

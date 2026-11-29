@@ -4,7 +4,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from fourgoats_assistant.document_metadata import DocumentMetadata
+from fourgoats_assistant.modules.knowledge.contracts import DocumentMetadata
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"
 

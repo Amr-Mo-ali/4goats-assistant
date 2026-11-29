@@ -12,25 +12,24 @@ from pathlib import Path
 from time import perf_counter
 from typing import cast
 
-from fourgoats_assistant.chunk_ingestion import ChunkIngestionService
-from fourgoats_assistant.document_chunking import _identity
-from fourgoats_assistant.lexical_retrieval import (
-    GuardedChunkReader,
-    RevisionScope,
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService
+from fourgoats_assistant.modules.knowledge.contracts import PublicationRecord, PublicationState
+from fourgoats_assistant.modules.knowledge.ports import GuardedChunkReader
+from fourgoats_assistant.modules.retrieval._adapters.sentence_transformers import (
+    SentenceTransformerRuntime,
 )
-from fourgoats_assistant.local_embeddings import (
+from fourgoats_assistant.modules.retrieval.api import DenseRetrieval, E5Embedder
+from fourgoats_assistant.modules.retrieval.contracts import (
     E5_PROFILE,
-    E5Embedder,
     EmbeddingError,
     EmbeddingProfileMismatch,
     EmbeddingTokenLimitExceeded,
     EmbeddingWork,
+    RevisionScope,
     Role,
-    SentenceTransformerRuntime,
 )
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.publication import PublicationRecord, PublicationState
-from fourgoats_assistant.semantic_retrieval import DenseRetrieval
+from fourgoats_assistant.shared.identity import deterministic_identity
 from scripts.retrieval_evaluation import (
     AT,
     CONFIG,
@@ -54,7 +53,7 @@ def frozen_inputs() -> tuple[PublicationRecord, ...]:
         if actual != expected:
             raise RuntimeError("frozen semantic evaluation definitions changed")
     records = corpus()
-    actual_source = _identity(
+    actual_source = deterministic_identity(
         [
             [r.artifact.metadata.model_dump(mode="json"), r.artifact.content_sha256, r.state.value]
             for r in records

@@ -10,8 +10,10 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from fourgoats_assistant import api, telemetry
-from fourgoats_assistant.settings import Environment, Settings
+from fourgoats_assistant.bootstrap import telemetry as telemetry
+from fourgoats_assistant.bootstrap.settings import Environment, Settings
+from fourgoats_assistant.entrypoints import http as api
+from fourgoats_assistant.observability.contracts import Telemetry, TracingConfig
 from tests.test_telemetry import BackendDouble
 
 
@@ -52,10 +54,10 @@ def test_http_telemetry_uses_effective_application_environment(
         monkeypatch.setenv("FOURGOATS_ENVIRONMENT", process_environment)
     monkeypatch.setattr(telemetry, "_CLAIMED_PROJECTS", set())
 
-    configurations: list[telemetry.TracingConfig] = []
+    configurations: list[TracingConfig] = []
 
     class Backend(BackendDouble):
-        def __init__(self, config: telemetry.TracingConfig, exporter: Any) -> None:
+        def __init__(self, config: TracingConfig, exporter: Any) -> None:
             super().__init__()
             configurations.append(config)
             with pytest.raises(RuntimeError, match="no running event loop"):
@@ -69,7 +71,7 @@ def test_http_telemetry_uses_effective_application_environment(
     real_import = importlib.import_module
 
     def import_boundary(name: str, package: str | None = None) -> Any:
-        if name == "fourgoats_assistant.langfuse_tracing":
+        if name == "fourgoats_assistant.observability._adapters.langfuse":
             assert enabled, "Disabled tracing must not load its adapter"
             return SimpleNamespace(LangfuseBackend=Backend)
         assert not name.startswith(("langfuse", "opentelemetry"))
@@ -149,7 +151,7 @@ def test_cancelled_startup_closes_observer_created_after_cancellation(
     monkeypatch: pytest.MonkeyPatch, cleanup_failure: bool
 ) -> None:
     started, release, closed = Event(), Event(), Event()
-    observers: list[telemetry.Telemetry] = []
+    observers: list[Telemetry] = []
 
     class Backend(BackendDouble):
         def shutdown(self) -> None:
@@ -158,10 +160,10 @@ def test_cancelled_startup_closes_observer_created_after_cancellation(
 
     backend = Backend("shutdown" if cleanup_failure else "")
 
-    def create(**kwargs: object) -> telemetry.Telemetry:
+    def create(**kwargs: object) -> Telemetry:
         started.set()
         assert release.wait(2)
-        observer = telemetry.Telemetry(backend=backend)
+        observer = Telemetry(backend=backend)
         observers.append(observer)
         return observer
 

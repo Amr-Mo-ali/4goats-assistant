@@ -1,10 +1,7 @@
 """Deterministic contract doubles, never evidence of real semantic quality or model execution."""
 
-from fourgoats_assistant.local_embeddings import (
-    E5Embedder,
-    EmbeddingModelIdentity,
-    EmbeddingProfile,
-)
+from fourgoats_assistant.modules.retrieval.api import E5Embedder
+from fourgoats_assistant.modules.retrieval.contracts import EmbeddingModelIdentity, EmbeddingProfile
 
 TEST_PROFILE = EmbeddingProfile(dimension=2)
 TEST_MODEL_IDENTITY = EmbeddingModelIdentity(

@@ -3,9 +3,10 @@ from pathlib import Path
 
 import pytest
 
-from fourgoats_assistant import answer_cli
-from fourgoats_assistant.answer_contracts import ContextLimits
-from fourgoats_assistant.grounded_answer import build_context
+from fourgoats_assistant.bootstrap import credentials
+from fourgoats_assistant.entrypoints import answer_cli as answer_cli
+from fourgoats_assistant.modules.answering._application.answer import build_context
+from fourgoats_assistant.modules.answering.contracts import ContextLimits
 from scripts import answer_evaluation
 from tests.answer_doubles import ProviderDouble
 from tests.test_grounded_answer import setup_answer
@@ -14,14 +15,14 @@ from tests.test_grounded_answer import setup_answer
 def test_credentials_are_explicit_project_only(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
-    monkeypatch.setattr(answer_cli, "ROOT", tmp_path)
+    monkeypatch.setattr(credentials, "ROOT", tmp_path)
     monkeypatch.delenv("FOURGOATS_GROQ_API_KEY", raising=False)
     monkeypatch.setenv("GROQ_API_KEY", "UNRELATED_GLOBAL_TEST_KEY")
     (tmp_path / ".env").write_text("GROQ_API_KEY=PROJECT_FILE_TEST_KEY\n", encoding="utf-8")
-    assert answer_cli.project_groq_key() is None
-    assert answer_cli.project_groq_key(project_env=True) == "PROJECT_FILE_TEST_KEY"
+    assert credentials.project_groq_key() is None
+    assert credentials.project_groq_key(project_env=True) == "PROJECT_FILE_TEST_KEY"
     monkeypatch.setenv("FOURGOATS_GROQ_API_KEY", "PROJECT_EXPLICIT_TEST_KEY")
-    assert answer_cli.project_groq_key() == "PROJECT_EXPLICIT_TEST_KEY"
+    assert credentials.project_groq_key() == "PROJECT_EXPLICIT_TEST_KEY"
 
 
 def test_cli_requires_backend_and_explicit_live_opt_in(monkeypatch: pytest.MonkeyPatch) -> None:

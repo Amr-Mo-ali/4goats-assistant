@@ -6,20 +6,23 @@ from threading import Barrier, Event
 import psycopg
 import pytest
 
-from fourgoats_assistant.chunk_ingestion import (
-    ChunkIngestionService,
-    ChunkSet,
-    IngestionReceipt,
-    SourceUnavailable,
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
 )
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.postgres_catalog import Connection, PostgresPublicationCatalog
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog, _StoredSet
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import (
+    PostgresChunkSetCatalog,
+    _StoredSet,
+)
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService, PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkSet,
+    DocumentMetadata,
+    IngestionReceipt,
     PublicationRecord,
-    PublicationService,
     PublicationState,
     RevisionIdentity,
+    SourceUnavailable,
 )
 from tests.postgres.test_ingestion import (
     AUTH,

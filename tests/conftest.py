@@ -7,9 +7,9 @@ from typing import cast
 
 import pytest
 
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.publication import PublicationCatalog
-from fourgoats_assistant.publication_catalog import InMemoryPublicationCatalog
+from fourgoats_assistant.modules.knowledge._adapters.memory import InMemoryPublicationCatalog
+from fourgoats_assistant.modules.knowledge.contracts import DocumentMetadata
+from fourgoats_assistant.modules.knowledge.ports import PublicationCatalog
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"
 

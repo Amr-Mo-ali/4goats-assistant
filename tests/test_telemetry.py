@@ -9,12 +9,12 @@ from typing import Any
 
 import pytest
 
-from fourgoats_assistant.grounded_answer import GroundedAnswerService
-from fourgoats_assistant.telemetry import (
+from fourgoats_assistant.bootstrap.telemetry import create_telemetry
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.observability.contracts import (
     Telemetry,
     TracingConfig,
     TracingConfigurationError,
-    create_telemetry,
     sanitize_text,
 )
 from tests.answer_doubles import ProviderDouble
@@ -127,7 +127,7 @@ def test_invalid_sampling_is_sanitized() -> None:
 def test_fastapi_owns_one_client_until_shutdown(monkeypatch: pytest.MonkeyPatch) -> None:
     from fastapi.testclient import TestClient
 
-    from fourgoats_assistant import api
+    from fourgoats_assistant.entrypoints import http as api
 
     backend = BackendDouble()
     telemetry = Telemetry(backend=backend)

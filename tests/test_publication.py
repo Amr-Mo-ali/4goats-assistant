@@ -9,30 +9,30 @@ from typing import cast
 import pytest
 from pydantic import ValidationError
 
-from fourgoats_assistant.document_artifact import DocumentArtifact, build_document_artifact
-from fourgoats_assistant.document_eligibility import (
-    EligibilityReason,
-    RequestContext,
-    evaluate_eligibility,
-)
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge._adapters.memory import InMemoryPublicationCatalog
+from fourgoats_assistant.modules.knowledge.api import PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
     ArtifactNotAdmissible,
+    DocumentArtifact,
+    DocumentMetadata,
+    EligibilityReason,
     InvalidPublicationConfiguration,
     InvalidPublicationRecord,
     InvalidPublicationTime,
+    Platform,
     PublicationAuthorization,
-    PublicationCatalog,
     PublicationDenied,
     PublicationError,
     PublicationRecord,
-    PublicationService,
     PublicationState,
+    RequestContext,
     RevisionConflict,
     RevisionIdentity,
     RevisionNotFound,
+    build_document_artifact,
+    evaluate_eligibility,
 )
-from fourgoats_assistant.publication_catalog import InMemoryPublicationCatalog
+from fourgoats_assistant.modules.knowledge.ports import PublicationCatalog
 
 NOW = datetime(2026, 6, 1, tzinfo=UTC)
 LATER = NOW + timedelta(hours=1)

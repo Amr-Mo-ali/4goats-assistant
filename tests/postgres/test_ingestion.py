@@ -6,37 +6,37 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from psycopg import sql
 
-from fourgoats_assistant.chunk_ingestion import (
-    ChunkIngestionService,
-    ChunkSet,
-    ChunkSetConflict,
-    ChunkSetIneligible,
-    ChunkSetNotFound,
-    SourceChanged,
-    SourceNotAdmissible,
-    SourceNotFound,
-    SourceUnavailable,
-)
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig, chunk_document
-from fourgoats_assistant.document_eligibility import EligibilityReason, RequestContext
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
-from fourgoats_assistant.postgres_catalog import (
-    CatalogStorageError,
-    Connection,
+from fourgoats_assistant.modules.knowledge._adapters._codecs import _json_bytes
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
     PostgresPublicationCatalog,
-    _json_bytes,
 )
-from fourgoats_assistant.postgres_chunks import (
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import (
     InvalidStoredChunkSet,
     PostgresChunkSetCatalog,
     UnsupportedStoredChunker,
 )
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService, PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkingConfig,
+    ChunkSet,
+    ChunkSetConflict,
+    ChunkSetIneligible,
+    ChunkSetNotFound,
+    DocumentMetadata,
+    EligibilityReason,
+    Platform,
     PublicationAuthorization,
     PublicationRecord,
-    PublicationService,
+    RequestContext,
     RevisionIdentity,
+    SourceChanged,
+    SourceNotAdmissible,
+    SourceNotFound,
+    SourceUnavailable,
+    build_document_artifact,
+    chunk_document,
 )
 from tests.postgres.test_storage import CommitAcknowledgementLost, CommitRejected
 

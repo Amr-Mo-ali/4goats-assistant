@@ -7,10 +7,15 @@ from typing import cast
 
 import pytest
 
-from fourgoats_assistant import document_chunking
-from fourgoats_assistant.document_artifact import DocumentArtifact, build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig, DocumentChunk, chunk_document
-from fourgoats_assistant.document_metadata import DocumentMetadata
+from fourgoats_assistant.modules.knowledge._domain import chunking as document_chunking
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkingConfig,
+    DocumentArtifact,
+    DocumentChunk,
+    DocumentMetadata,
+    build_document_artifact,
+    chunk_document,
+)
 
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"
 

@@ -11,16 +11,19 @@ from threading import Barrier, Event
 
 import pytest
 
-from fourgoats_assistant.document_artifact import DocumentArtifact, build_document_artifact
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.postgres_catalog import PostgresPublicationCatalog
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge.api import PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    DocumentArtifact,
+    DocumentMetadata,
     PublicationAuthorization,
     PublicationRecord,
-    PublicationService,
     PublicationState,
     RevisionConflict,
     RevisionIdentity,
+    build_document_artifact,
 )
 from tests.postgres_support import require_owned_database
 

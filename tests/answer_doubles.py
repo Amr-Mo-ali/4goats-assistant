@@ -3,7 +3,7 @@
 import json
 from collections.abc import Callable
 
-from fourgoats_assistant.answer_contracts import (
+from fourgoats_assistant.modules.answering.contracts import (
     EvidenceContext,
     GenerationDraft,
     GenerationMetadata,

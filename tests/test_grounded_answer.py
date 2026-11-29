@@ -7,35 +7,32 @@ from unittest.mock import MagicMock
 import pytest
 from pydantic import ValidationError
 
-from fourgoats_assistant.answer_contracts import (
+from fourgoats_assistant.modules.answering._adapters.groq import GroqGenerator
+from fourgoats_assistant.modules.answering._application.answer import build_context
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService, render_answer
+from fourgoats_assistant.modules.answering.contracts import (
     AnswerOutcome,
     AnswerRequest,
     ContextBudgetExceeded,
     ContextLimits,
     EvidenceChanged,
     EvidenceContext,
+    GenerationUnavailable,
     InvalidAnswerInput,
     InvalidGeneration,
+    MissingGenerationCredentials,
     validate_response,
 )
-from fourgoats_assistant.answer_rendering import render_answer
-from fourgoats_assistant.chunk_ingestion import SourceUnavailable
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudgetExceeded
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import Platform
-from fourgoats_assistant.groq_generation import (
-    GenerationUnavailable,
-    GroqGenerator,
-    MissingGenerationCredentials,
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import InvalidStoredChunkSet
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkReadBudgetExceeded,
+    Platform,
+    RequestContext,
+    SourceUnavailable,
 )
-from fourgoats_assistant.grounded_answer import GroundedAnswerService, build_context
-from fourgoats_assistant.lexical_retrieval import (
-    LexicalRetrieval,
-    RetrievalRequest,
-    RevisionScope,
-)
-from fourgoats_assistant.postgres_catalog import CatalogStorageError
-from fourgoats_assistant.postgres_chunks import InvalidStoredChunkSet
+from fourgoats_assistant.modules.retrieval.api import LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import RetrievalRequest, RevisionScope
 from scripts.retrieval_evaluation import AT, CONFIG, ReferenceReader, corpus
 from tests.answer_doubles import ProviderDouble, valid_content
 
@@ -131,7 +128,7 @@ def test_bad_drafts_are_rejected_without_content_or_validation_context(fault: st
     request, reader, retriever = setup_answer()
 
     def content(context: object) -> str:
-        from fourgoats_assistant.answer_contracts import EvidenceContext
+        from fourgoats_assistant.modules.answering.contracts import EvidenceContext
 
         assert isinstance(context, EvidenceContext)
         value = json.loads(valid_content(context))
@@ -220,7 +217,7 @@ def test_unavailable_source_prevents_sending_or_delivery(phase: str) -> None:
     changing = ChangingReader()
 
     def withdraw(context: object) -> str:
-        from fourgoats_assistant.answer_contracts import EvidenceContext
+        from fourgoats_assistant.modules.answering.contracts import EvidenceContext
 
         assert isinstance(context, EvidenceContext)
         changing.unavailable = True
@@ -312,8 +309,10 @@ def test_context_has_no_mutable_input_or_independently_forged_payload() -> None:
 
 
 def test_untrusted_document_instructions_remain_data_and_cannot_invent_source_ids() -> None:
-    from fourgoats_assistant.document_artifact import build_document_artifact
-    from fourgoats_assistant.document_metadata import DocumentMetadata
+    from fourgoats_assistant.modules.knowledge.contracts import (
+        DocumentMetadata,
+        build_document_artifact,
+    )
 
     record = corpus()[0]
     artifact = build_document_artifact(
@@ -365,7 +364,7 @@ def test_missing_optional_sdk_is_sanitized(monkeypatch: pytest.MonkeyPatch) -> N
 
 
 def test_explicit_dense_backend_preserves_answer_source_bindings() -> None:
-    from fourgoats_assistant.semantic_retrieval import DenseRetrieval
+    from fourgoats_assistant.modules.retrieval.api import DenseRetrieval
     from tests.semantic_doubles import TEST_PROFILE, test_embedder
 
     request, reader, _ = setup_answer()

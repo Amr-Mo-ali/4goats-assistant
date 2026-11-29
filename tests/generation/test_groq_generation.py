@@ -6,10 +6,13 @@ import logging
 import httpx
 import pytest
 
-from fourgoats_assistant.answer_contracts import InvalidGeneration
-from fourgoats_assistant.groq_generation import (
+from fourgoats_assistant.modules.answering._adapters.groq import (
     ENDPOINT,
     SYSTEM_PROMPT,
+    GroqGenerator,
+)
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.modules.answering.contracts import (
     GenerationContextRejected,
     GenerationProviderFailure,
     GenerationRateLimited,
@@ -17,9 +20,8 @@ from fourgoats_assistant.groq_generation import (
     GenerationTimeout,
     GenerationTruncated,
     GenerationUnauthorized,
-    GroqGenerator,
+    InvalidGeneration,
 )
-from fourgoats_assistant.grounded_answer import GroundedAnswerService
 from tests.test_grounded_answer import setup_answer
 
 

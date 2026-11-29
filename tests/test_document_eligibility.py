@@ -4,12 +4,13 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from fourgoats_assistant.document_eligibility import (
+from fourgoats_assistant.modules.knowledge.contracts import (
+    DocumentMetadata,
     EligibilityReason,
+    Platform,
     RequestContext,
     evaluate_eligibility,
 )
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
 
 NOW = datetime(2026, 6, 1, tzinfo=UTC)
 EXAMPLES = Path(__file__).resolve().parents[1] / "examples" / "documents"

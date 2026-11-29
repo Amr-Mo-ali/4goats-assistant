@@ -9,26 +9,31 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Protocol, cast
 
-from fourgoats_assistant.chunk_ingestion import (
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkingConfig,
+    ChunkReadBudget,
     ChunkSet,
     ChunkSetIneligible,
+    DocumentMetadata,
     IngestionReceipt,
+    Platform,
+    PublicationRecord,
+    PublicationState,
+    RequestContext,
+    RevisionIdentity,
+    build_document_artifact,
+    evaluate_eligibility,
     require_published,
 )
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudget
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig
-from fourgoats_assistant.document_eligibility import RequestContext, evaluate_eligibility
-from fourgoats_assistant.document_metadata import DocumentMetadata, Platform
-from fourgoats_assistant.lexical_retrieval import (
-    GuardedChunkReader,
-    LexicalRetrieval,
+from fourgoats_assistant.modules.knowledge.ports import GuardedChunkReader
+from fourgoats_assistant.modules.retrieval.api import LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import (
+    ANALYZER_VERSION,
+    RANKER_VERSION,
     RetrievalRequest,
     RetrievalResult,
     RevisionScope,
 )
-from fourgoats_assistant.publication import PublicationRecord, PublicationState, RevisionIdentity
-from fourgoats_assistant.search_analysis import ANALYZER_VERSION, RANKER_VERSION
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "examples" / "retrieval"
@@ -105,7 +110,7 @@ class ReferenceReader:
         now: datetime,
         budget: ChunkReadBudget | None = None,
     ) -> IngestionReceipt:
-        from fourgoats_assistant.chunk_ingestion import ChunkSetNotFound
+        from fourgoats_assistant.modules.knowledge.contracts import ChunkSetNotFound
 
         source = require_published(self.records.get(identity))
         decision = evaluate_eligibility(source.artifact.metadata, context, now=now)
@@ -206,9 +211,9 @@ def evaluate(
 def report(
     results: tuple[CaseResult, ...], records: tuple[PublicationRecord, ...], *, mode: str
 ) -> str:
-    from fourgoats_assistant.document_chunking import _identity
+    from fourgoats_assistant.shared.identity import deterministic_identity
 
-    corpus_id = _identity(
+    corpus_id = deterministic_identity(
         [
             [
                 record.artifact.metadata.model_dump(mode="json"),
@@ -302,8 +307,10 @@ def main() -> int:
     args = parser.parse_args()
     records = corpus()
     if args.postgres:
-        from fourgoats_assistant.chunk_ingestion import ChunkIngestionService
-        from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
+        from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import (
+            PostgresChunkSetCatalog,
+        )
+        from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService
         from tests.postgres_support import isolated_catalog
 
         with isolated_catalog() as catalog:

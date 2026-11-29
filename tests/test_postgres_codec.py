@@ -6,23 +6,25 @@ from unittest.mock import MagicMock
 import psycopg
 import pytest
 
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.postgres_catalog import (
-    CatalogIdentityCollision,
-    CatalogSchemaError,
-    CatalogStorageError,
-    Connection,
-    InvalidStoredPublication,
-    PostgresPublicationCatalog,
+from fourgoats_assistant.modules.knowledge._adapters._codecs import (
     _record_values,
     _rehydrate,
     identity_bytes,
 )
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogIdentityCollision,
+    CatalogSchemaError,
+    CatalogStorageError,
+    DocumentMetadata,
     InvalidPublicationRecord,
+    InvalidStoredPublication,
     PublicationRecord,
     RevisionIdentity,
+    build_document_artifact,
 )
 
 

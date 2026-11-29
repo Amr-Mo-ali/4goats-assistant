@@ -6,23 +6,28 @@ from threading import Event
 
 import pytest
 
-from fourgoats_assistant import semantic_retrieval
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudgetExceeded
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.lexical_retrieval import RetrievalLimits, RetrievalRequest, RevisionScope
-from fourgoats_assistant.local_embeddings import (
-    E5Embedder,
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge.api import PublicationService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkReadBudgetExceeded,
+    DocumentMetadata,
+)
+from fourgoats_assistant.modules.retrieval._application import semantic as semantic_retrieval
+from fourgoats_assistant.modules.retrieval.api import DenseRetrieval, E5Embedder
+from fourgoats_assistant.modules.retrieval.contracts import (
     EmbeddingBatch,
     EmbeddingBudgetExceeded,
     EmbeddingInferenceError,
     EmbeddingLimits,
     EmbeddingTokenLimitExceeded,
+    RetrievalLimits,
+    RetrievalRequest,
+    RevisionScope,
     cosine_scores,
 )
-from fourgoats_assistant.postgres_catalog import PostgresPublicationCatalog
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.publication import PublicationService
-from fourgoats_assistant.semantic_retrieval import DenseRetrieval
 from scripts.retrieval_evaluation import CONFIG
 from tests.postgres.test_ingestion import AUTH, CONTEXT, LATER, NOW
 from tests.postgres.test_retrieval import prepare

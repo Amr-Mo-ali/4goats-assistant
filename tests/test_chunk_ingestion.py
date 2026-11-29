@@ -6,19 +6,7 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from fourgoats_assistant.chunk_ingestion import (
-    ChunkIngestionService,
-    ChunkSet,
-    ChunkSetStorage,
-    IngestionReceipt,
-    SourceNotAdmissible,
-    SourceNotFound,
-    SourceUnavailable,
-)
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig, chunk_document
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.postgres_chunks import (
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import (
     InvalidStoredChunkSet,
     UnsupportedStoredChunker,
     _chunk_rows,
@@ -26,12 +14,23 @@ from fourgoats_assistant.postgres_chunks import (
     _manifest,
     _StoredSet,
 )
-from fourgoats_assistant.publication import (
+from fourgoats_assistant.modules.knowledge.api import ChunkIngestionService
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkingConfig,
+    ChunkSet,
+    DocumentMetadata,
+    IngestionReceipt,
     InvalidPublicationTime,
     PublicationRecord,
     PublicationState,
     RevisionIdentity,
+    SourceNotAdmissible,
+    SourceNotFound,
+    SourceUnavailable,
+    build_document_artifact,
+    chunk_document,
 )
+from fourgoats_assistant.modules.knowledge.ports import ChunkSetStorage
 
 NOW = datetime(2026, 6, 1, tzinfo=UTC)
 

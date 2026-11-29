@@ -7,11 +7,11 @@ from uuid import uuid4
 
 from psycopg import sql
 
-from fourgoats_assistant.postgres_catalog import (
-    Connection,
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
     PostgresPublicationCatalog,
 )
-from fourgoats_assistant.postgres_schema import initialize_schema
+from fourgoats_assistant.modules.knowledge._adapters.schema import initialize_schema
 
 
 def require_owned_database() -> None:

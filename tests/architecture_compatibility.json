@@ -1,0 +1,318 @@
+{
+  "fourgoats_assistant.answer_cli": {
+    "ROOT": "fourgoats_assistant.entrypoints.answer_cli",
+    "compose_retriever": "fourgoats_assistant.bootstrap.retrieval",
+    "main": "fourgoats_assistant.entrypoints.answer_cli",
+    "project_groq_key": "fourgoats_assistant.bootstrap.credentials"
+  },
+  "fourgoats_assistant.answer_contracts": {
+    "AnswerError": "fourgoats_assistant.modules.answering.contracts",
+    "AnswerOutcome": "fourgoats_assistant.modules.answering.contracts",
+    "AnswerRequest": "fourgoats_assistant.modules.answering.contracts",
+    "ClaimReference": "fourgoats_assistant.modules.answering.contracts",
+    "ContextBudgetExceeded": "fourgoats_assistant.modules.answering.contracts",
+    "ContextLimits": "fourgoats_assistant.modules.answering.contracts",
+    "EvidenceChanged": "fourgoats_assistant.modules.answering.contracts",
+    "EvidenceContext": "fourgoats_assistant.modules.answering.contracts",
+    "EvidenceSource": "fourgoats_assistant.modules.answering.contracts",
+    "FactualClaim": "fourgoats_assistant.modules.answering.contracts",
+    "FrozenResponse": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationDraft": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationMetadata": "fourgoats_assistant.modules.answering.contracts",
+    "GroundedAnswer": "fourgoats_assistant.modules.answering.contracts",
+    "InvalidAnswerInput": "fourgoats_assistant.modules.answering.contracts",
+    "InvalidGeneration": "fourgoats_assistant.modules.answering.contracts",
+    "StructuredAnswer": "fourgoats_assistant.modules.answering.contracts",
+    "response_schema": "fourgoats_assistant.modules.answering.contracts",
+    "validate_response": "fourgoats_assistant.modules.answering.contracts"
+  },
+  "fourgoats_assistant.answer_rendering": {
+    "plain": "fourgoats_assistant.modules.answering._application.rendering",
+    "render_answer": "fourgoats_assistant.modules.answering._application.rendering"
+  },
+  "fourgoats_assistant.api": {
+    "LivenessResponse": "fourgoats_assistant.entrypoints.http",
+    "create_app": "fourgoats_assistant.entrypoints.http"
+  },
+  "fourgoats_assistant.application.publication.service": {
+    "PublicationCatalog": "fourgoats_assistant.modules.knowledge.ports",
+    "PublicationService": "fourgoats_assistant.modules.knowledge._application.publication"
+  },
+  "fourgoats_assistant.application.retrieval.contracts": {
+    "GuardedChunkReader": "fourgoats_assistant.modules.knowledge.ports",
+    "InvalidRetrievalInput": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalLimits": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalRequest": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalResult": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalStatus": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievedPassage": "fourgoats_assistant.modules.retrieval.contracts",
+    "RevisionScope": "fourgoats_assistant.modules.retrieval.contracts"
+  },
+  "fourgoats_assistant.application.retrieval.guarded": {
+    "_UNAVAILABLE": "fourgoats_assistant.modules.retrieval._application.guarded",
+    "retrieve_guarded": "fourgoats_assistant.modules.retrieval._application.guarded"
+  },
+  "fourgoats_assistant.application.retrieval.provenance": {
+    "ANALYZER_VERSION": "fourgoats_assistant.modules.retrieval.provenance",
+    "RANKER_VERSION": "fourgoats_assistant.modules.retrieval.provenance"
+  },
+  "fourgoats_assistant.chunk_ingestion": {
+    "ChunkIngestionService": "fourgoats_assistant.modules.knowledge._application.ingestion",
+    "ChunkSet": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "ChunkSetConflict": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "ChunkSetIneligible": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "ChunkSetNotFound": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "ChunkSetStorage": "fourgoats_assistant.modules.knowledge.ports",
+    "IngestionError": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "IngestionReceipt": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "SourceChanged": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "SourceNotAdmissible": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "SourceNotFound": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "SourceUnavailable": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "require_admissible": "fourgoats_assistant.modules.knowledge._domain.ingestion",
+    "require_published": "fourgoats_assistant.modules.knowledge._domain.ingestion"
+  },
+  "fourgoats_assistant.chunk_read_budget": {
+    "ChunkReadBudget": "fourgoats_assistant.modules.knowledge._domain.read_budget",
+    "ChunkReadBudgetExceeded": "fourgoats_assistant.modules.knowledge._domain.read_budget"
+  },
+  "fourgoats_assistant.document_artifact": {
+    "DEFAULT_MAX_CONTENT_BYTES": "fourgoats_assistant.modules.knowledge._domain.documents.artifact",
+    "DocumentArtifact": "fourgoats_assistant.modules.knowledge._domain.documents.artifact",
+    "build_document_artifact": "fourgoats_assistant.modules.knowledge._domain.documents.artifact"
+  },
+  "fourgoats_assistant.document_chunking": {
+    "CHUNKER_ALGORITHM": "fourgoats_assistant.modules.knowledge._domain.chunking",
+    "CHUNKER_VERSION": "fourgoats_assistant.modules.knowledge._domain.chunking",
+    "ChunkingConfig": "fourgoats_assistant.modules.knowledge._domain.chunking",
+    "DocumentChunk": "fourgoats_assistant.modules.knowledge._domain.chunking",
+    "_identity": "fourgoats_assistant.modules.knowledge._domain.chunking",
+    "chunk_document": "fourgoats_assistant.modules.knowledge._domain.chunking"
+  },
+  "fourgoats_assistant.document_eligibility": {
+    "EligibilityDecision": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "EligibilityReason": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "RequestContext": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "evaluate_eligibility": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility"
+  },
+  "fourgoats_assistant.document_metadata": {
+    "ApplicationRelease": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "DocumentMetadata": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "LifecycleStatus": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "NonblankText": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Platform": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "SpecificReleases": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Timestamp": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "VersionIndependent": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Visibility": "fourgoats_assistant.modules.knowledge._domain.documents.metadata"
+  },
+  "fourgoats_assistant.domain.documents.artifact": {
+    "DEFAULT_MAX_CONTENT_BYTES": "fourgoats_assistant.modules.knowledge._domain.documents.artifact",
+    "DocumentArtifact": "fourgoats_assistant.modules.knowledge._domain.documents.artifact",
+    "build_document_artifact": "fourgoats_assistant.modules.knowledge._domain.documents.artifact"
+  },
+  "fourgoats_assistant.domain.documents.eligibility": {
+    "EligibilityDecision": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "EligibilityReason": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "RequestContext": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility",
+    "evaluate_eligibility": "fourgoats_assistant.modules.knowledge._domain.documents.eligibility"
+  },
+  "fourgoats_assistant.domain.documents.metadata": {
+    "ApplicationRelease": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "DocumentMetadata": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "LifecycleStatus": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "NonblankText": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Platform": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "SpecificReleases": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Timestamp": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "VersionIndependent": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "Visibility": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "_MetadataModel": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "_as_utc": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "_parse_timestamp": "fourgoats_assistant.modules.knowledge._domain.documents.metadata",
+    "_require_nonblank_text": "fourgoats_assistant.modules.knowledge._domain.documents.metadata"
+  },
+  "fourgoats_assistant.domain.identity": {
+    "deterministic_identity": "fourgoats_assistant.shared.identity"
+  },
+  "fourgoats_assistant.domain.publication": {
+    "ArtifactNotAdmissible": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationConfiguration": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationRecord": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationTime": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationAction": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationAuthorization": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationDenied": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationError": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationRecord": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationState": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionConflict": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionIdentity": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionNotFound": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "_identifier": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "normalize_publication_time": "fourgoats_assistant.modules.knowledge._domain.publication"
+  },
+  "fourgoats_assistant.groq_generation": {
+    "ENDPOINT": "fourgoats_assistant.modules.answering._adapters.groq",
+    "GenerationContextRejected": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationProviderFailure": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationRateLimited": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationRefused": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationTimeout": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationTruncated": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationUnauthorized": "fourgoats_assistant.modules.answering.contracts",
+    "GenerationUnavailable": "fourgoats_assistant.modules.answering.contracts",
+    "GroqGenerator": "fourgoats_assistant.modules.answering._adapters.groq",
+    "GroqProfile": "fourgoats_assistant.modules.answering._adapters.groq",
+    "MissingGenerationCredentials": "fourgoats_assistant.modules.answering.contracts",
+    "SYSTEM_PROMPT": "fourgoats_assistant.modules.answering._adapters.groq",
+    "_NoPayloadLogs": "fourgoats_assistant.modules.answering._adapters.groq",
+    "_metadata_text": "fourgoats_assistant.modules.answering._adapters.groq"
+  },
+  "fourgoats_assistant.grounded_answer": {
+    "AnswerGenerator": "fourgoats_assistant.modules.answering.ports",
+    "AnswerRetriever": "fourgoats_assistant.modules.retrieval.ports",
+    "DEFAULT_CONTEXT_LIMITS": "fourgoats_assistant.modules.answering._application.answer",
+    "DEFAULT_READ_LIMITS": "fourgoats_assistant.modules.answering._application.answer",
+    "GroundedAnswerService": "fourgoats_assistant.modules.answering._application.answer",
+    "build_context": "fourgoats_assistant.modules.answering._application.answer",
+    "recheck_context": "fourgoats_assistant.modules.answering._application.answer"
+  },
+  "fourgoats_assistant.langfuse_tracing": {
+    "ExportGuard": "fourgoats_assistant.observability._adapters.langfuse",
+    "LangfuseBackend": "fourgoats_assistant.observability._adapters.langfuse",
+    "LifecycleTask": "fourgoats_assistant.observability._adapters.langfuse",
+    "SafeTelemetryLog": "fourgoats_assistant.observability._adapters.langfuse"
+  },
+  "fourgoats_assistant.lexical_retrieval": {
+    "ANALYZER_VERSION": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "GuardedChunkReader": "fourgoats_assistant.modules.knowledge.ports",
+    "InvalidRetrievalInput": "fourgoats_assistant.modules.retrieval.contracts",
+    "LexicalRetrieval": "fourgoats_assistant.modules.retrieval._application.lexical",
+    "RANKER_VERSION": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "RetrievalLimits": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalRequest": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalResult": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievalStatus": "fourgoats_assistant.modules.retrieval.contracts",
+    "RetrievedPassage": "fourgoats_assistant.modules.retrieval.contracts",
+    "RevisionScope": "fourgoats_assistant.modules.retrieval.contracts"
+  },
+  "fourgoats_assistant.local_embeddings": {
+    "E5Embedder": "fourgoats_assistant.modules.retrieval._application.embeddings",
+    "E5_MODEL_IDENTITY": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "E5_PROFILE": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingBatch": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingBudgetExceeded": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingError": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingInferenceError": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingLimits": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingModelIdentity": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingModelUnavailable": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingProfile": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingProfileMismatch": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingRuntime": "fourgoats_assistant.modules.retrieval.ports",
+    "EmbeddingRuntimeUnavailable": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingTokenLimitExceeded": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "EmbeddingWork": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "InvalidEmbedding": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "MODEL_REVISION": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "Role": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "SentenceTransformerRuntime": "fourgoats_assistant.modules.retrieval._adapters.sentence_transformers",
+    "cosine_scores": "fourgoats_assistant.modules.retrieval._domain.embeddings",
+    "input_ids": "fourgoats_assistant.modules.retrieval._domain.embeddings"
+  },
+  "fourgoats_assistant.postgres_catalog": {
+    "CatalogIdentityCollision": "fourgoats_assistant.modules.knowledge.errors",
+    "CatalogSchemaError": "fourgoats_assistant.modules.knowledge.errors",
+    "CatalogStorageError": "fourgoats_assistant.modules.knowledge.errors",
+    "Connection": "fourgoats_assistant.modules.knowledge._adapters._database",
+    "ConnectionFactory": "fourgoats_assistant.modules.knowledge._adapters._database",
+    "InvalidStoredPublication": "fourgoats_assistant.modules.knowledge.errors",
+    "PostgresPublicationCatalog": "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "Row": "fourgoats_assistant.modules.knowledge._adapters._database",
+    "SCHEMA_VERSION": "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
+    "T": "fourgoats_assistant.modules.knowledge._adapters._database",
+    "_json_bytes": "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "_record_values": "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "_rehydrate": "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "_text": "fourgoats_assistant.modules.knowledge._adapters._codecs",
+    "connect_from_env": "fourgoats_assistant.modules.knowledge._adapters._database",
+    "identity_bytes": "fourgoats_assistant.modules.knowledge._adapters._codecs"
+  },
+  "fourgoats_assistant.postgres_chunks": {
+    "InvalidStoredChunkSet": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "PostgresChunkSetCatalog": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "UnsupportedStoredChunker": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "_StoredSet": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "_chunk_rows": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "_decode": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks",
+    "_manifest": "fourgoats_assistant.modules.knowledge._adapters.postgres_chunks"
+  },
+  "fourgoats_assistant.postgres_schema": {
+    "_create_chunk_tables": "fourgoats_assistant.modules.knowledge._adapters.schema",
+    "_lock_schema": "fourgoats_assistant.modules.knowledge._adapters.schema",
+    "initialize_schema": "fourgoats_assistant.modules.knowledge._adapters.schema",
+    "main": "fourgoats_assistant.entrypoints.schema",
+    "upgrade_schema": "fourgoats_assistant.modules.knowledge._adapters.schema"
+  },
+  "fourgoats_assistant.publication": {
+    "ArtifactNotAdmissible": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationConfiguration": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationRecord": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "InvalidPublicationTime": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationAction": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationAuthorization": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationCatalog": "fourgoats_assistant.modules.knowledge.ports",
+    "PublicationDenied": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationError": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationRecord": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "PublicationService": "fourgoats_assistant.modules.knowledge._application.publication",
+    "PublicationState": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionConflict": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionIdentity": "fourgoats_assistant.modules.knowledge._domain.publication",
+    "RevisionNotFound": "fourgoats_assistant.modules.knowledge._domain.publication"
+  },
+  "fourgoats_assistant.publication_catalog": {
+    "InMemoryPublicationCatalog": "fourgoats_assistant.modules.knowledge._adapters.memory"
+  },
+  "fourgoats_assistant.search_analysis": {
+    "ANALYZER_VERSION": "fourgoats_assistant.modules.retrieval.provenance",
+    "B": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "K1": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "RANKER_VERSION": "fourgoats_assistant.modules.retrieval.provenance",
+    "_FOLD": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "_WORDS": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "analyze": "fourgoats_assistant.modules.retrieval._domain.lexical",
+    "bm25_scores": "fourgoats_assistant.modules.retrieval._domain.lexical"
+  },
+  "fourgoats_assistant.semantic_retrieval": {
+    "DenseRetrieval": "fourgoats_assistant.modules.retrieval._application.semantic",
+    "LocalEmbedder": "fourgoats_assistant.modules.retrieval.ports",
+    "RANKER_VERSION": "fourgoats_assistant.modules.retrieval._application.semantic"
+  },
+  "fourgoats_assistant.settings": {
+    "Environment": "fourgoats_assistant.bootstrap.settings",
+    "Settings": "fourgoats_assistant.bootstrap.settings"
+  },
+  "fourgoats_assistant.telemetry": {
+    "ERRORS": "fourgoats_assistant.observability.policy",
+    "Kind": "fourgoats_assistant.observability.policy",
+    "METADATA": "fourgoats_assistant.observability.policy",
+    "NO_TELEMETRY": "fourgoats_assistant.observability.core",
+    "OPERATIONS": "fourgoats_assistant.observability.policy",
+    "Observation": "fourgoats_assistant.observability.core",
+    "Scalar": "fourgoats_assistant.observability.policy",
+    "Telemetry": "fourgoats_assistant.observability.core",
+    "TracingConfig": "fourgoats_assistant.observability.configuration",
+    "TracingConfigurationError": "fourgoats_assistant.observability.configuration",
+    "_CLAIMED_PROJECTS": "fourgoats_assistant.bootstrap.telemetry",
+    "_PROJECT_LOCK": "fourgoats_assistant.bootstrap.telemetry",
+    "clean_identifier": "fourgoats_assistant.observability.policy",
+    "create_telemetry": "fourgoats_assistant.bootstrap.telemetry",
+    "project_tracing_values": "fourgoats_assistant.bootstrap.telemetry",
+    "sanitize_text": "fourgoats_assistant.observability.policy"
+  },
+  "fourgoats_assistant.tracing_composition": {
+    "ObservedEmbedder": "fourgoats_assistant.modules.retrieval._adapters.observed"
+  }
+}

@@ -14,11 +14,16 @@ from uuid import uuid4
 import httpx
 import pytest
 
-from fourgoats_assistant.answer_contracts import EvidenceChanged, InvalidGeneration
-from fourgoats_assistant.groq_generation import GenerationTimeout, GroqGenerator
-from fourgoats_assistant.grounded_answer import GroundedAnswerService
-from fourgoats_assistant.publication import PublicationState
-from fourgoats_assistant.telemetry import Telemetry, TracingConfig, create_telemetry
+from fourgoats_assistant.bootstrap.telemetry import create_telemetry
+from fourgoats_assistant.modules.answering._adapters.groq import GroqGenerator
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.modules.answering.contracts import (
+    EvidenceChanged,
+    GenerationTimeout,
+    InvalidGeneration,
+)
+from fourgoats_assistant.modules.knowledge.contracts import PublicationState
+from fourgoats_assistant.observability.contracts import Telemetry, TracingConfig
 from tests.answer_doubles import ProviderDouble
 from tests.generation.test_groq_generation import response
 from tests.test_grounded_answer import setup_answer
@@ -172,8 +177,8 @@ def test_metadata_only_no_answer_has_no_generation_or_usage() -> None:
 
 
 def test_embedding_observations_are_nested_and_source_free() -> None:
-    from fourgoats_assistant.semantic_retrieval import DenseRetrieval
-    from fourgoats_assistant.tracing_composition import ObservedEmbedder
+    from fourgoats_assistant.modules.retrieval._adapters.observed import ObservedEmbedder
+    from fourgoats_assistant.modules.retrieval.api import DenseRetrieval
     from tests.semantic_doubles import TEST_PROFILE, test_embedder
 
     with runtime() as (telemetry, exporter):

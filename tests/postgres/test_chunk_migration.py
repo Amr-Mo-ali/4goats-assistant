@@ -11,18 +11,20 @@ from uuid import uuid4
 import pytest
 from psycopg import sql
 
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_metadata import DocumentMetadata
-from fourgoats_assistant.postgres_catalog import (
+from fourgoats_assistant.modules.knowledge._adapters._codecs import _record_values, identity_bytes
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge._adapters.schema import initialize_schema, upgrade_schema
+from fourgoats_assistant.modules.knowledge.contracts import (
     CatalogSchemaError,
     CatalogStorageError,
-    Connection,
-    PostgresPublicationCatalog,
-    _record_values,
-    identity_bytes,
+    DocumentMetadata,
+    PublicationRecord,
+    PublicationState,
+    build_document_artifact,
 )
-from fourgoats_assistant.postgres_schema import initialize_schema, upgrade_schema
-from fourgoats_assistant.publication import PublicationRecord, PublicationState
 from tests.postgres.test_ingestion import CONFIG, CONTEXT, LATER, NOW, counts, ingestion
 from tests.postgres_support import require_owned_database
 

@@ -6,27 +6,31 @@ from unittest.mock import MagicMock
 
 import pytest
 
-from fourgoats_assistant.chunk_ingestion import IngestionReceipt, SourceNotFound
-from fourgoats_assistant.chunk_read_budget import ChunkReadBudget, ChunkReadBudgetExceeded
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import Platform
-from fourgoats_assistant.lexical_retrieval import (
+from fourgoats_assistant.modules.knowledge._adapters._database import Connection
+from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
+    SCHEMA_VERSION,
+    PostgresPublicationCatalog,
+)
+from fourgoats_assistant.modules.knowledge._adapters.postgres_chunks import PostgresChunkSetCatalog
+from fourgoats_assistant.modules.knowledge.contracts import (
+    CatalogStorageError,
+    ChunkReadBudget,
+    ChunkReadBudgetExceeded,
+    IngestionReceipt,
+    Platform,
+    RequestContext,
+    RevisionIdentity,
+    SourceNotFound,
+)
+from fourgoats_assistant.modules.retrieval._domain.lexical import analyze, bm25_scores
+from fourgoats_assistant.modules.retrieval.api import LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import (
     InvalidRetrievalInput,
-    LexicalRetrieval,
     RetrievalLimits,
     RetrievalRequest,
     RetrievalStatus,
     RevisionScope,
 )
-from fourgoats_assistant.postgres_catalog import (
-    SCHEMA_VERSION,
-    CatalogStorageError,
-    Connection,
-    PostgresPublicationCatalog,
-)
-from fourgoats_assistant.postgres_chunks import PostgresChunkSetCatalog
-from fourgoats_assistant.publication import RevisionIdentity
-from fourgoats_assistant.search_analysis import analyze, bm25_scores
 from scripts.retrieval_evaluation import (
     AT,
     CONFIG,
@@ -110,8 +114,10 @@ def test_retrieval_determinism_lineage_scope_and_immutability() -> None:
 
 def test_ties_are_independent_of_scope_order() -> None:
     first = corpus()[0]
-    from fourgoats_assistant.document_artifact import build_document_artifact
-    from fourgoats_assistant.document_metadata import DocumentMetadata
+    from fourgoats_assistant.modules.knowledge.contracts import (
+        DocumentMetadata,
+        build_document_artifact,
+    )
 
     metadata = DocumentMetadata.model_validate(
         first.artifact.metadata.model_dump() | {"document_id": "aaa-tie"}

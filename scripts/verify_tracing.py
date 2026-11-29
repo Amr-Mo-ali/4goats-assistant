@@ -11,19 +11,18 @@ from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
-from fourgoats_assistant.answer_cli import compose_retriever, project_groq_key
-from fourgoats_assistant.answer_contracts import AnswerRequest
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import Platform
-from fourgoats_assistant.groq_generation import GroqGenerator
-from fourgoats_assistant.grounded_answer import GroundedAnswerService
-from fourgoats_assistant.lexical_retrieval import RetrievalRequest, RevisionScope
-from fourgoats_assistant.telemetry import (
+from fourgoats_assistant.bootstrap.credentials import project_groq_key
+from fourgoats_assistant.bootstrap.retrieval import compose_retriever
+from fourgoats_assistant.bootstrap.telemetry import create_telemetry, project_tracing_values
+from fourgoats_assistant.modules.answering._adapters.groq import GroqGenerator
+from fourgoats_assistant.modules.answering.api import GroundedAnswerService
+from fourgoats_assistant.modules.answering.contracts import AnswerRequest
+from fourgoats_assistant.modules.knowledge.contracts import Platform, RequestContext
+from fourgoats_assistant.modules.retrieval.contracts import RetrievalRequest, RevisionScope
+from fourgoats_assistant.observability.contracts import (
     OPERATIONS,
     TracingConfig,
     TracingConfigurationError,
-    create_telemetry,
-    project_tracing_values,
 )
 from scripts.retrieval_evaluation import AT, CONFIG, ReferenceReader, corpus
 

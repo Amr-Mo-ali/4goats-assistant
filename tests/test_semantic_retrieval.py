@@ -7,16 +7,13 @@ from typing import cast
 
 import pytest
 
-from fourgoats_assistant.document_eligibility import RequestContext
-from fourgoats_assistant.document_metadata import Platform
-from fourgoats_assistant.lexical_retrieval import (
-    LexicalRetrieval,
-    RetrievalRequest,
-    RevisionScope,
+from fourgoats_assistant.modules.knowledge.contracts import Platform, RequestContext
+from fourgoats_assistant.modules.retrieval._adapters.sentence_transformers import (
+    SentenceTransformerRuntime,
 )
-from fourgoats_assistant.local_embeddings import (
+from fourgoats_assistant.modules.retrieval.api import DenseRetrieval, E5Embedder, LexicalRetrieval
+from fourgoats_assistant.modules.retrieval.contracts import (
     E5_PROFILE,
-    E5Embedder,
     EmbeddingBatch,
     EmbeddingBudgetExceeded,
     EmbeddingInferenceError,
@@ -28,12 +25,12 @@ from fourgoats_assistant.local_embeddings import (
     EmbeddingTokenLimitExceeded,
     EmbeddingWork,
     InvalidEmbedding,
+    RetrievalRequest,
+    RevisionScope,
     Role,
-    SentenceTransformerRuntime,
     cosine_scores,
     input_ids,
 )
-from fourgoats_assistant.semantic_retrieval import DenseRetrieval
 from scripts.retrieval_evaluation import AT, CONFIG, ReferenceReader, corpus
 from tests.semantic_doubles import TEST_MODEL_IDENTITY, TEST_PROFILE, TestRuntime, test_embedder
 

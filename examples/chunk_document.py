@@ -2,9 +2,12 @@
 
 from pathlib import Path
 
-from fourgoats_assistant.document_artifact import build_document_artifact
-from fourgoats_assistant.document_chunking import ChunkingConfig, chunk_document
-from fourgoats_assistant.document_metadata import DocumentMetadata
+from fourgoats_assistant.modules.knowledge.contracts import (
+    ChunkingConfig,
+    DocumentMetadata,
+    build_document_artifact,
+    chunk_document,
+)
 
 
 def main() -> None:
