@@ -254,6 +254,15 @@ class GroqGenerator:
                 400: GenerationContextRejected,
                 422: GenerationContextRejected,
             }.get(error.status_code, GenerationProviderFailure)
+            # HTTP 400 also covers provider-generated JSON validation failures.
+            # Use the pinned SDK's structured body, never diagnostic message text.
+            if (
+                error.status_code == 400
+                and isinstance(error.body, dict)
+                and isinstance(error.body.get("error"), dict)
+                and error.body["error"].get("code") == "json_validate_failed"
+            ):
+                failure = GenerationProviderFailure
             safe_id = None
             try:
                 safe_id = _metadata_text(error.response.headers.get("x-request-id"), optional=True)

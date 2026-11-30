@@ -1,0 +1,54 @@
+{
+  "cases": [
+    {
+      "case_id": "safety-ar",
+      "trace_id": "e8df9ea7eb51b2e7acaf0ea3fd77239d",
+      "status": "retrieved_and_inspected",
+      "graph_verified": true,
+      "metadata_only_privacy_verified": true,
+      "usage_verification": "unavailable_on_failed_request",
+      "prompt_link_verification": "numeric_version_verified",
+      "observation_count": 5,
+      "generation_count": 1,
+      "prompt_version": 2,
+      "model": "openai/gpt-oss-20b",
+      "usage": {},
+      "stages": [
+        "generate-answer",
+        "recheck-authority",
+        "prepare-context",
+        "retrieve-context",
+        "answer-question"
+      ],
+      "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/e8df9ea7eb51b2e7acaf0ea3fd77239d"
+    },
+    {
+      "case_id": "platform",
+      "trace_id": "1641a4dc9fe6cb594b54c7fec3ba438f",
+      "status": "retrieved_and_inspected",
+      "graph_verified": true,
+      "metadata_only_privacy_verified": true,
+      "usage_verification": "matches_provider_metadata",
+      "prompt_link_verification": "numeric_version_verified",
+      "observation_count": 7,
+      "generation_count": 1,
+      "prompt_version": 2,
+      "model": "openai/gpt-oss-20b",
+      "usage": {
+        "input": 1238,
+        "output": 125,
+        "total": 1363
+      },
+      "stages": [
+        "validate-evidence",
+        "recheck-authority",
+        "generate-answer",
+        "recheck-authority",
+        "prepare-context",
+        "retrieve-context",
+        "answer-question"
+      ],
+      "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/1641a4dc9fe6cb594b54c7fec3ba438f"
+    }
+  ]
+}

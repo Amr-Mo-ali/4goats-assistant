@@ -1,0 +1,9 @@
+{
+  "offline_container_mapper": "GenerationProviderFailure",
+  "requests_mocked": 1,
+  "external_network": "disabled",
+  "credentials_without_opt_in": "process_only",
+  "wheel_project_root": "/opt/venv/lib/python3.12",
+  "project_env_file_present": false,
+  "adapter_sha256": "1e1dd3fa782779e3a4c68534bb029c1d42d590a69e1f45808c3908ab15a6c78e"
+}

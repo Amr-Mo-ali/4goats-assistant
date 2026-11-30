@@ -1,0 +1,45 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "response_format_type": "json_schema",
+  "strict_field_present": true,
+  "strict_value": true,
+  "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+  "root_is_object": true,
+  "object_checks": [
+    {
+      "path": "$",
+      "property_count": 3,
+      "all_properties_required": true,
+      "additional_properties_false": true
+    },
+    {
+      "path": "$/$defs/ClaimReference",
+      "property_count": 2,
+      "all_properties_required": true,
+      "additional_properties_false": true
+    },
+    {
+      "path": "$/$defs/FactualClaim",
+      "property_count": 2,
+      "all_properties_required": true,
+      "additional_properties_false": true
+    }
+  ],
+  "all_references_resolve_locally": true,
+  "stream": false,
+  "tools_present": false,
+  "tool_choice_none": true,
+  "number_of_completions": 1,
+  "max_completion_tokens": 1024,
+  "reasoning_included": false,
+  "message_count": 2,
+  "result": "passed",
+  "transport": "official SDK with MockTransport",
+  "live_provider_or_export_requests": 0,
+  "mock_requests": 1,
+  "automatic_retries": 0,
+  "error_class": "GenerationProviderFailure",
+  "sanitized_metadata_retained": true,
+  "empty_exception_chains": true,
+  "transport_closed": true
+}

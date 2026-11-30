@@ -1,0 +1,76 @@
+{
+  "case_id": "unsupported-chat",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_96814ba5e63e1c9a4530a878",
+      "document_id": "general-payment-report-en",
+      "revision": "approved-general-1",
+      "chunk_id": "969f09de7b59c1981749a9724f86821097c23162ef42367351e9b92f70f562b4",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 342,
+      "text": "Describe whether the issue is a failed payment, a charge without activated access or a duplicate charge. Do not send card details, passwords or verification codes in chat. A current verified support route is needed for account-specific investigation; this does not establish prices, refund eligibility, cancellation steps or a refund promise."
+    },
+    {
+      "source_id": "s_674de8d8f7b9762574b891bb",
+      "document_id": "general-missing-feature-en",
+      "revision": "approved-general-1",
+      "chunk_id": "b64866bcd28b261af045b462cf70a1e72faaea08c20cfb93fcf7a6dcf712b188",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 325,
+      "text": "Note which feature you expected and where you looked. Access can depend on account type, plan or release, so do not infer a particular requirement from a missing button alone. Keep the app version and a screenshot with personal information hidden for a verified support route. No route or role permission is established here."
+    },
+    {
+      "source_id": "s_e08801df9d9d4500e94ffa27",
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "chunk_id": "152154743a367d8d3a25c1123bdca56d36e2a336f07de32f4d680d9f701a634d",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 290,
+      "text": "GOAT means Greatest Of All Time. A sports profile presents a player's information, skills and achievements. A scout looks for talent for a club or academy, and a trial is a player assessment organized by a club or academy. These meanings do not confirm an app workflow or promise selection."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pg14m3et7bhkt96rtr7nk5",
+    "system_fingerprint": "fp_f102a3179c",
+    "prompt_tokens": 1264,
+    "completion_tokens": 52,
+    "total_tokens": 1316,
+    "latency_seconds": 0.9579540220001945,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "insufficient_evidence",
+  "final_answer": "The available evidence does not support an answer.",
+  "clarification": "",
+  "claims": [],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.9287689280008635,
+  "trace_id": "49fe67a85d928256109043ccf9f9e075",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

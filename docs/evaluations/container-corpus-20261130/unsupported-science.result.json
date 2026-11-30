@@ -1,0 +1,76 @@
+{
+  "case_id": "unsupported-science",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_697633fe748740d380dec216",
+      "document_id": "general-crash-en",
+      "revision": "approved-general-1",
+      "chunk_id": "613889bbf33f5ffce75ae556bf68550586013a722321f3fc1794467b760e9644",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 315,
+      "text": "If the app freezes or closes unexpectedly, note whether it closes immediately or shows an error. Record the device type, operating-system version and app version, restart the device and check for an available update. Preserve reproduction steps if it continues. This does not promise that account data is backed up."
+    },
+    {
+      "source_id": "s_112855489c7d09b8da5ff424",
+      "document_id": "general-sports-vision-en",
+      "revision": "approved-general-1",
+      "chunk_id": "0e1061ca4606f31c60f032c7edaa0824eacc69a8be0a40fb785d0892bc433eb4",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 235,
+      "text": "The 4GOATS product vision includes sports beyond football. Availability of an individual tool or analysis feature may vary by sport and app release. General multi-sport positioning does not establish that every sport has every feature."
+    },
+    {
+      "source_id": "s_29ee3ec6aee94ebd6bb27c3c",
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "chunk_id": "152154743a367d8d3a25c1123bdca56d36e2a336f07de32f4d680d9f701a634d",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 290,
+      "text": "GOAT means Greatest Of All Time. A sports profile presents a player's information, skills and achievements. A scout looks for talent for a club or academy, and a trial is a player assessment organized by a club or academy. These meanings do not confirm an app workflow or promise selection."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pg21sae88rwtshss7z0hac",
+    "system_fingerprint": "fp_f102a3179c",
+    "prompt_tokens": 1241,
+    "completion_tokens": 45,
+    "total_tokens": 1286,
+    "latency_seconds": 0.719344879998971,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "insufficient_evidence",
+  "final_answer": "The available evidence does not support an answer.",
+  "clarification": "",
+  "claims": [],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.873414571999092,
+  "trace_id": "92e5fcb07761352f1a090b7ee4e9b702",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

@@ -1,0 +1,28 @@
+{
+  "credential_presence": {
+    "LANGFUSE_PUBLIC_KEY": true,
+    "LANGFUSE_SECRET_KEY": true,
+    "LANGFUSE_BASE_URL": true,
+    "FOURGOATS_GROQ_API_KEY": true
+  },
+  "sources": {
+    "LANGFUSE_PUBLIC_KEY": "project_file",
+    "LANGFUSE_SECRET_KEY": "project_file",
+    "LANGFUSE_BASE_URL": "project_file",
+    "FOURGOATS_GROQ_API_KEY": "project_file"
+  },
+  "process_override_names": [],
+  "explicit_project_file_opt_in": true,
+  "parent_environment_mutated": false,
+  "temporary_staging_settings": {
+    "FOURGOATS_TRACING_ENABLED": "true",
+    "FOURGOATS_TRACE_CONTENT": "false",
+    "FOURGOATS_ENVIRONMENT": "test",
+    "LANGFUSE_SAMPLE_RATE": "1.0",
+    "FOURGOATS_APP_RELEASE": "c4f5824-corpus-live",
+    "FOURGOATS_PROMPT_SOURCE": "langfuse",
+    "FOURGOATS_PROMPT_NAME": "4goats/grounded-answer",
+    "FOURGOATS_PROMPT_LABEL": "",
+    "FOURGOATS_PROMPT_VERSION": "2"
+  }
+}

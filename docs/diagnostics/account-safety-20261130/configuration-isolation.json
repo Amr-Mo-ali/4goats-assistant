@@ -1,0 +1,17 @@
+{
+  "host_credentials_module": "E:\\4goats-assistant-setup\\src\\fourgoats_assistant\\bootstrap\\credentials.py",
+  "host_tracing_module": "E:\\4goats-assistant-setup\\src\\fourgoats_assistant\\bootstrap\\telemetry.py",
+  "credentials_root": "E:\\4goats-assistant-setup",
+  "tracing_root": "E:\\4goats-assistant-setup",
+  "probe_working_directory": "E:\\4goats-assistant",
+  "actual_project_file_reads": [
+    "E:\\4goats-assistant-setup\\.env",
+    "E:\\4goats-assistant-setup\\.env"
+  ],
+  "effective_source": "explicit_setup_project_file_opt_in",
+  "process_credential_override_names": [],
+  "original_env_read_for_credentials": false,
+  "observed_original_env_change_previous_run": true,
+  "demonstrated_original_env_write_by_evaluation": false,
+  "writer_attribution": "unknown; hashes/timestamps do not identify writer"
+}

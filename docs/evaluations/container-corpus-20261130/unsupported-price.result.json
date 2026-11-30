@@ -1,0 +1,76 @@
+{
+  "case_id": "unsupported-price",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_0113b9e0987def5902984d0e",
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "chunk_id": "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 250,
+      "text": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery. This general description does not confirm a particular screen, subscription entitlement or current release feature."
+    },
+    {
+      "source_id": "s_e2b2df9587e75082ce6e6252",
+      "document_id": "general-notifications-en",
+      "revision": "approved-general-1",
+      "chunk_id": "a811addb6e0759577c13259568c60e47c9adbf182303dfe16cc175ccc0a984fd",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 262,
+      "text": "Identify the missing notification and affected device. Check notification permissions and connectivity using settings actually available on that platform. Exact categories and app settings depend on the current release; no menu path or account change is implied."
+    },
+    {
+      "source_id": "s_b4af993f8da715d7c3c9f75d",
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "chunk_id": "7325aa92b5305ba58d726a37cf6fe8a1e539cc94c1744f395359f72e758d05d6",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 302,
+      "text": "Describe what you were trying to do and the error observed. Check connectivity, close and reopen the app, and check for an available update. Retry once only when safe; avoid repeated payments or uploads. Do not clear app data, uninstall or reset the account as a first step where data loss is possible."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pfz9y9ecnva7gkst5a51cx",
+    "system_fingerprint": "fp_5979a0e1b7",
+    "prompt_tokens": 1231,
+    "completion_tokens": 45,
+    "total_tokens": 1276,
+    "latency_seconds": 0.7595132370006468,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "insufficient_evidence",
+  "final_answer": "The available evidence does not support an answer.",
+  "clarification": "",
+  "claims": [],
+  "application_exit_code": 0,
+  "elapsed_seconds": 4.002947716999188,
+  "trace_id": "85d2c8b3f2bc218d89a0b6d119905fa4",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

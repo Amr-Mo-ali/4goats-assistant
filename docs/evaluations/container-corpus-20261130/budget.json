@@ -1,0 +1,58 @@
+{
+  "limit": 10,
+  "reserved_cases": [
+    "platform",
+    "discovery-ar",
+    "ai-purpose",
+    "safety-ar",
+    "upload",
+    "troubleshooting-ar",
+    "unsupported-price",
+    "unsupported-support-number",
+    "unsupported-chat",
+    "unsupported-science"
+  ],
+  "http_attempts": [
+    {
+      "case_id": "platform",
+      "sequence": 1
+    },
+    {
+      "case_id": "discovery-ar",
+      "sequence": 2
+    },
+    {
+      "case_id": "ai-purpose",
+      "sequence": 3
+    },
+    {
+      "case_id": "safety-ar",
+      "sequence": 4
+    },
+    {
+      "case_id": "upload",
+      "sequence": 5
+    },
+    {
+      "case_id": "troubleshooting-ar",
+      "sequence": 6
+    },
+    {
+      "case_id": "unsupported-price",
+      "sequence": 7
+    },
+    {
+      "case_id": "unsupported-support-number",
+      "sequence": 8
+    },
+    {
+      "case_id": "unsupported-chat",
+      "sequence": 9
+    },
+    {
+      "case_id": "unsupported-science",
+      "sequence": 10
+    }
+  ],
+  "run_started": true
+}

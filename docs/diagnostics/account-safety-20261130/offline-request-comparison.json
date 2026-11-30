@@ -1,0 +1,186 @@
+{
+  "method": "Reconstruction from frozen question/evidence IDs and committed candidate v2; no provider call, no payload retained; serialized request bytes are approximate until actual HTTP capture. Model token counts cannot be inferred from byte length.",
+  "request_constants": {
+    "model": "openai/gpt-oss-20b",
+    "max_completion_tokens": 1024,
+    "temperature": 0,
+    "reasoning_effort": "low",
+    "include_reasoning": false,
+    "stream": false,
+    "n": 1,
+    "tool_choice": "none"
+  },
+  "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+  "cases": [
+    {
+      "case_id": "platform",
+      "original_outcome": "answered",
+      "question_utf8_bytes": 36,
+      "evidence_utf8_bytes": 814,
+      "application_context_utf8_bytes": 1184,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 4937,
+      "reconstructed_request_json_utf8_bytes": 6306,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "discovery-ar",
+      "original_outcome": "answered",
+      "question_utf8_bytes": 92,
+      "evidence_utf8_bytes": 1300,
+      "application_context_utf8_bytes": 1805,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5558,
+      "reconstructed_request_json_utf8_bytes": 6927,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "ai-purpose",
+      "original_outcome": "answered",
+      "question_utf8_bytes": 73,
+      "evidence_utf8_bytes": 879,
+      "application_context_utf8_bytes": 1283,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5036,
+      "reconstructed_request_json_utf8_bytes": 6405,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "safety-ar",
+      "original_outcome": "failed",
+      "question_utf8_bytes": 82,
+      "evidence_utf8_bytes": 1382,
+      "application_context_utf8_bytes": 1850,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5603,
+      "reconstructed_request_json_utf8_bytes": 6972,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "upload",
+      "original_outcome": "answered",
+      "question_utf8_bytes": 57,
+      "evidence_utf8_bytes": 981,
+      "application_context_utf8_bytes": 1417,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5170,
+      "reconstructed_request_json_utf8_bytes": 6539,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "troubleshooting-ar",
+      "original_outcome": "answered",
+      "question_utf8_bytes": 90,
+      "evidence_utf8_bytes": 1490,
+      "application_context_utf8_bytes": 1971,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5724,
+      "reconstructed_request_json_utf8_bytes": 7093,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "unsupported-price",
+      "original_outcome": "insufficient_evidence",
+      "question_utf8_bytes": 44,
+      "evidence_utf8_bytes": 814,
+      "application_context_utf8_bytes": 1197,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 4950,
+      "reconstructed_request_json_utf8_bytes": 6319,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "unsupported-support-number",
+      "original_outcome": "insufficient_evidence",
+      "question_utf8_bytes": 68,
+      "evidence_utf8_bytes": 936,
+      "application_context_utf8_bytes": 1372,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5125,
+      "reconstructed_request_json_utf8_bytes": 6494,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "unsupported-chat",
+      "original_outcome": "insufficient_evidence",
+      "question_utf8_bytes": 38,
+      "evidence_utf8_bytes": 957,
+      "application_context_utf8_bytes": 1335,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 5088,
+      "reconstructed_request_json_utf8_bytes": 6457,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    },
+    {
+      "case_id": "unsupported-science",
+      "original_outcome": "insufficient_evidence",
+      "question_utf8_bytes": 57,
+      "evidence_utf8_bytes": 840,
+      "application_context_utf8_bytes": 1238,
+      "context_limit_bytes": 24000,
+      "within_application_context_limit": true,
+      "compiled_message_utf8_bytes": 4991,
+      "reconstructed_request_json_utf8_bytes": 6360,
+      "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+      "message_roles": [
+        "system",
+        "user"
+      ],
+      "prompt_digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de"
+    }
+  ]
+}

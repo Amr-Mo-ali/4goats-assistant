@@ -1,0 +1,96 @@
+{
+  "case_id": "platform",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_59255c980f5a1eb188b8386e",
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "chunk_id": "cd40a551db5f50716dc5fe2a235e9dc3cd0347ac1456add07283de29e1a8512a",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 262,
+      "text_sha256": "e7893a357aeb659a54839b1d65c702b0204e43664465fe3a88353caa631c0260",
+      "text_utf8_bytes": 262
+    },
+    {
+      "source_id": "s_e88c6e2e7fada0f617aa0f12",
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "chunk_id": "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 250,
+      "text_sha256": "8e4eaedce008c4f6c9082337a244bb0d9841496e3793f839f250fe29704fe8a2",
+      "text_utf8_bytes": 250
+    },
+    {
+      "source_id": "s_3baa884321cbfaa65b0a7899",
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "chunk_id": "7325aa92b5305ba58d726a37cf6fe8a1e539cc94c1744f395359f72e758d05d6",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 302,
+      "text_sha256": "1d48d3e24d8769ec597941b7579858f7f8a1238272c6eb51217223f241255644",
+      "text_utf8_bytes": 302
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pjt8dbeagtacfzg0dd00dh",
+    "system_fingerprint": "fp_5979a0e1b7",
+    "prompt_tokens": 1238,
+    "completion_tokens": 125,
+    "total_tokens": 1363,
+    "latency_seconds": 0.7679696600007446,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "answered",
+  "final_answer": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery. [1]\n\n[1] general-platform-en/approved-general-1 [0,250) chunk=06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+  "clarification": "",
+  "claims": [
+    {
+      "text": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery.",
+      "references": [
+        {
+          "document_id": "general-platform-en",
+          "revision": "approved-general-1",
+          "chunk_id": "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+          "quote": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery.",
+          "quote_start_byte": 0,
+          "quote_end_byte": 134,
+          "chunk_start_byte": 0,
+          "chunk_end_byte": 250
+        }
+      ]
+    }
+  ],
+  "application_exit_code": 0,
+  "elapsed_seconds": 4.096059321000212,
+  "trace_id": "1641a4dc9fe6cb594b54c7fec3ba438f",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1,
+  "diagnostic_evidence_retention": "IDs/offsets/hash/size only; full text used in memory for trace privacy audit, then omitted from this diagnostic artifact"
+}

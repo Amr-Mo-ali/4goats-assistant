@@ -1,0 +1,32 @@
+{
+  "fresh_commands": [
+    {
+      "command": ".venv/Scripts/python.exe -m pytest tests/test_live_corpus_evaluation.py -q -p no:cacheprovider --basetemp .cache/container-live-evaluation/final-offline --tb=short",
+      "result": "10 passed in 0.44s"
+    },
+    {
+      "command": ".venv/Scripts/ruff.exe check .",
+      "result": "passed"
+    },
+    {
+      "command": ".venv/Scripts/ruff.exe format --check .",
+      "result": "223 files already formatted"
+    },
+    {
+      "command": ".venv/Scripts/mypy.exe src",
+      "result": "passed; 121 source files"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/check_architecture.py",
+      "result": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "result": "passed; tracked candidate content unchanged"
+    }
+  ],
+  "live_execution": "One frozen batch via accepted answer_cli.main in the integration image; maximum ten attempts; no second run authorized or performed",
+  "new_tooling": "Evaluation-only script plus offline tests. Post-run additive trace audit helper did not change any generation inputs.",
+  "reused_evidence": "693 pure tests,128 Docker PostgreSQL checks and prior SDK/mock evidence from unchanged accepted application code; not rerun",
+  "budget_closed": true
+}

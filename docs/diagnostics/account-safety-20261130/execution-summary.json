@@ -1,0 +1,11 @@
+{
+  "completed_case_ids": [
+    "safety-ar",
+    "platform"
+  ],
+  "charged_attempts": 2,
+  "actual_http_attempts": 2,
+  "limit": 2,
+  "retries": 0,
+  "reruns": 0
+}

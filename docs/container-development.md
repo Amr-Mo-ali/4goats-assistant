@@ -175,6 +175,7 @@ same reviewed exact-revision scopes. The schema service has no scope mount and
 must not be used as the answering example. From the setup checkout in PowerShell:
 
 ```powershell
+$answerImage = "fourgoats-assistant:setup-integrations" # Or an explicitly versioned integration tag.
 $pgpassPath = (Resolve-Path .local/containers/pgpass).Path.Replace('\', '/')
 $scopePath = (Resolve-Path docs/source-intake).Path.Replace('\', '/')
 $answer = @(
@@ -193,10 +194,14 @@ $answer = @(
   "--env", "FOURGOATS_PROMPT_SOURCE=bundled",
   "--env", "FOURGOATS_TRACING_ENABLED=false",
   "--env", "FOURGOATS_GROQ_API_KEY",
-  "fourgoats-assistant:setup-integrations"
+  $answerImage
 )
 docker @answer fourgoats-answer --help
 ```
+
+To select a newly built checkpoint image, set answerImage to
+`fourgoats-assistant:integration-COMMIT12` on the first line before constructing
+the array. This explicit one-shot choice does not alter Compose or the default tag.
 
 Help makes no provider request. Before a later live invocation, the operator must
 explicitly supply this project's key in the process variable

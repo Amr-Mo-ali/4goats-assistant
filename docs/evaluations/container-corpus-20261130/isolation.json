@@ -1,0 +1,39 @@
+{
+  "frozen_manifest_sha256_unchanged": true,
+  "persistent_bindings_and_audit_before_after_equal": true,
+  "persistent_published_records": 38,
+  "additional_held_or_internal_records": 0,
+  "same_database_container": true,
+  "database_status": "true healthy {}",
+  "volume": "fourgoats-setup-dev_pgdata",
+  "evaluation_client_containers_remaining": 0,
+  "setup_project_env_unchanged": true,
+  "protected_files_changed_since_snapshot": [
+    "E:\\4goats-assistant\\.env"
+  ],
+  "protected_file_mutations_performed_by_this_task": false,
+  "application_code_and_normal_defaults_changed": false,
+  "checkouts": [
+    {
+      "checkout": "E:\\4goats-assistant-setup",
+      "branch": "codex/managed-prompts-and-corpus",
+      "head": "c4f5824b02e0b6bd69e42a61c278d6cd5b05cc86",
+      "index_changes": [],
+      "tracked_content_changes": []
+    },
+    {
+      "checkout": "E:\\4goats-assistant",
+      "branch": "main",
+      "head": "170f4b3cd29a64b4bcb648637baa6b1d34b063b0",
+      "index_changes": [],
+      "tracked_content_changes": []
+    },
+    {
+      "checkout": "E:\\4goats-assistant-architecture",
+      "branch": "codex/architecture-isolation",
+      "head": "170f4b3cd29a64b4bcb648637baa6b1d34b063b0",
+      "index_changes": [],
+      "tracked_content_changes": []
+    }
+  ]
+}

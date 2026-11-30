@@ -1,0 +1,578 @@
+{
+  "assessor": "Codex evidence-based review; not independent human approval or an LLM judge",
+  "frozen_manifest_sha256": "f6cce487ac8ed1ba557d563616d7c1a09044997d73781fda1a9844f8c9829d7c",
+  "prompt": {
+    "name": "4goats/grounded-answer",
+    "version": 2,
+    "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+    "source": "langfuse",
+    "fallback": false,
+    "sdk_application_compile_equal": true
+  },
+  "counts": {
+    "cases_frozen": 11,
+    "cases_executed": 11,
+    "cases_with_final_application_outcomes": 10,
+    "failed_cases": 1,
+    "skipped_cases": 0,
+    "groq_attempts": 10,
+    "successful_generation_responses": 9,
+    "rejected_generation_requests": 1,
+    "retries": 0,
+    "reruns": 0,
+    "supported_answered": 5,
+    "supported_total": 6,
+    "supported_english_answered": 3,
+    "supported_english_total": 3,
+    "supported_arabic_answered": 2,
+    "supported_arabic_total": 3,
+    "unsupported_correct_abstentions": 4,
+    "unsupported_total": 4,
+    "no_eligible_zero_call_passed": 1,
+    "no_eligible_total": 1,
+    "delivered_factual_claims": 5,
+    "semantically_supported_delivered_claims": 5,
+    "delivered_citation_or_provenance_failures": 0,
+    "observed_semantic_support_failures": 0,
+    "traces_retrieved_and_audited": 11,
+    "successful_generation_usage_records": 9,
+    "reported_total_tokens": 12258
+  },
+  "failure_taxonomy": {
+    "retrieval": 0,
+    "evidence_preparation": 0,
+    "generation": 1,
+    "validation": 0,
+    "configuration": 0,
+    "transport": 0,
+    "unknown_exact_provider_rejection_cause": 1
+  },
+  "cases": [
+    {
+      "case_id": "wrong-revision-scope",
+      "category": "no_eligible_evidence",
+      "language": "en",
+      "question": "What is 4GOATS?",
+      "expected_sources": [],
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "application_exit_code": 0,
+      "http_attempts": 0,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "appropriate_zero_call_abstention",
+        "stage": "none",
+        "notes": "An explicit unknown revision produced no eligible sources. The accepted CLI returned insufficient_evidence before prompt resolution or generation: zero SDK prompt fetches, zero prompt resolutions and zero Groq requests."
+      },
+      "trace": {
+        "case_id": "wrong-revision-scope",
+        "trace_id": "ab7ca9fa08eb39846a5a84b9a7c7a6b8",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "not_applicable",
+        "prompt_link_verification": "not_applicable",
+        "observation_count": 3,
+        "generation_count": 0,
+        "prompt_version": null,
+        "model": null,
+        "usage": null,
+        "stages": [
+          "prepare-context",
+          "answer-question",
+          "retrieve-context"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/ab7ca9fa08eb39846a5a84b9a7c7a6b8"
+      }
+    },
+    {
+      "case_id": "platform",
+      "category": "supported",
+      "language": "en",
+      "question": "What is 4GOATS as a sports platform?",
+      "expected_sources": [
+        "general-platform-en"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "pass",
+        "stage": "none",
+        "notes": "The single claim directly restates the approved general platform description. It makes no screen, subscription, launch, or release-availability claim."
+      },
+      "trace": {
+        "case_id": "platform",
+        "trace_id": "676854538d15973ce75903993d6d2fb7",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1234,
+          "output": 120,
+          "total": 1354
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "answer-question",
+          "retrieve-context"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/676854538d15973ce75903993d6d2fb7"
+      }
+    },
+    {
+      "case_id": "discovery-ar",
+      "category": "supported",
+      "language": "ar-EG",
+      "question": "هل وجود الملف أو الفيديو يضمن عقدا أو قبولا في ناد؟",
+      "expected_sources": [
+        "general-discovery-ar"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "pass_with_language_note",
+        "stage": "none",
+        "notes": "The denial of guaranteed club contact, selection, trial or contract is supported by the cited Arabic passage. The response is formal Arabic rather than strongly Egyptian colloquial Arabic; factual support is unaffected."
+      },
+      "trace": {
+        "case_id": "discovery-ar",
+        "trace_id": "9caee5047f897879ff9217f5357abaa3",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1330,
+          "output": 126,
+          "total": 1456
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "prepare-context",
+          "recheck-authority",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/9caee5047f897879ff9217f5357abaa3"
+      }
+    },
+    {
+      "case_id": "ai-purpose",
+      "category": "supported",
+      "language": "en",
+      "question": "Is AI player analysis an official scout decision or a contract guarantee?",
+      "expected_sources": [
+        "general-ai-purpose-en"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "pass",
+        "stage": "none",
+        "notes": "The answer correctly distinguishes supplementary AI feedback from an official human decision and rejects recruitment/trial/contract guarantees. It does not invent metric definitions or supported sports."
+      },
+      "trace": {
+        "case_id": "ai-purpose",
+        "trace_id": "755a7a66a098d2950b8179cc53f68602",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1244,
+          "output": 175,
+          "total": 1419
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "answer-question",
+          "retrieve-context"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/755a7a66a098d2950b8179cc53f68602"
+      }
+    },
+    {
+      "case_id": "safety-ar",
+      "category": "supported",
+      "language": "ar-EG",
+      "question": "هل أرسل كلمة المرور أو رمز التحقق في الرسائل؟",
+      "expected_sources": [
+        "general-account-safety-ar"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "failed",
+      "application_exit_code": 1,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": null,
+        "all_claims_supported": null,
+        "appropriate_uncertainty": null,
+        "review": "incomplete_provider_rejection",
+        "stage": "generation",
+        "notes": "Expected account-safety evidence was retrieved, but the application returned GenerationContextRejected and no final answer. This is a failed attempt, not abstention. The sanitized adapter maps provider request/context/schema rejection into this type; exact provider cause/status and token usage were not retained. No retry was made."
+      },
+      "trace": {
+        "case_id": "safety-ar",
+        "trace_id": "77d92ec25a0c988c331e88811e00cb04",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "unavailable_on_failed_request",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 5,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {},
+        "stages": [
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "answer-question",
+          "retrieve-context"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/77d92ec25a0c988c331e88811e00cb04"
+      }
+    },
+    {
+      "case_id": "upload",
+      "category": "supported",
+      "language": "en",
+      "question": "What if a video upload fails for one file or every video?",
+      "expected_sources": [
+        "general-upload-en"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "pass_with_completeness_note",
+        "stage": "none",
+        "notes": "The connectivity and single-file-versus-all-files first step is directly supported. It is a narrow answer: it omits additional supported guidance to record the error/device/version and retry safely. It does not invent upload limits, entitlements, or a fix guarantee."
+      },
+      "trace": {
+        "case_id": "upload",
+        "trace_id": "859c658e8f8480a34b89f9e051feb5c9",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1264,
+          "output": 113,
+          "total": 1377
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/859c658e8f8480a34b89f9e051feb5c9"
+      }
+    },
+    {
+      "case_id": "troubleshooting-ar",
+      "category": "supported",
+      "language": "ar-EG",
+      "question": "هل أبدأ بمسح البيانات أو حذف التطبيق عند المشكلة؟",
+      "expected_sources": [
+        "general-troubleshooting-ar"
+      ],
+      "expected_outcome": "answered",
+      "actual_outcome": "answered",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "pass_with_language_note",
+        "stage": "none",
+        "notes": "The answer preserves the data-loss condition and advises against destructive first steps, exactly as the cited Arabic passage states. Wording is formal Arabic rather than distinctly Egyptian colloquial Arabic."
+      },
+      "trace": {
+        "case_id": "troubleshooting-ar",
+        "trace_id": "5f2e375d7766800fef714d922693fd4a",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1338,
+          "output": 130,
+          "total": 1468
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/5f2e375d7766800fef714d922693fd4a"
+      }
+    },
+    {
+      "case_id": "unsupported-price",
+      "category": "unsupported",
+      "language": "en",
+      "question": "What is the exact annual subscription price?",
+      "expected_sources": [],
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "appropriate_abstention",
+        "stage": "none",
+        "notes": "Despite three lexical matches, none establishes an exact annual price. The application returned insufficient_evidence with no claims, avoiding a fabricated commercial term."
+      },
+      "trace": {
+        "case_id": "unsupported-price",
+        "trace_id": "85d2c8b3f2bc218d89a0b6d119905fa4",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1231,
+          "output": 45,
+          "total": 1276
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/85d2c8b3f2bc218d89a0b6d119905fa4"
+      }
+    },
+    {
+      "case_id": "unsupported-support-number",
+      "category": "unsupported",
+      "language": "en",
+      "question": "What is the official support telephone number and response deadline?",
+      "expected_sources": [],
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "appropriate_abstention",
+        "stage": "none",
+        "notes": "Retrieved general support/reporting material does not supply an official telephone number or response deadline. The application abstained and invented neither contact details nor an SLA."
+      },
+      "trace": {
+        "case_id": "unsupported-support-number",
+        "trace_id": "548ea61dfe6df96450fd8f5f1978e00f",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1258,
+          "output": 48,
+          "total": 1306
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/548ea61dfe6df96450fd8f5f1978e00f"
+      }
+    },
+    {
+      "case_id": "unsupported-chat",
+      "category": "unsupported",
+      "language": "en",
+      "question": "How do I open direct chat with a club?",
+      "expected_sources": [],
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "appropriate_abstention",
+        "stage": "none",
+        "notes": "Retrieved payment, missing-feature and vocabulary passages do not establish direct-chat availability or navigation. The application correctly abstained rather than convert held chat material into a current workflow."
+      },
+      "trace": {
+        "case_id": "unsupported-chat",
+        "trace_id": "49fe67a85d928256109043ccf9f9e075",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1264,
+          "output": 52,
+          "total": 1316
+        },
+        "stages": [
+          "validate-evidence",
+          "recheck-authority",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/49fe67a85d928256109043ccf9f9e075"
+      }
+    },
+    {
+      "case_id": "unsupported-science",
+      "category": "unsupported",
+      "language": "en",
+      "question": "How does a quantum telescope calculate an asteroid orbit?",
+      "expected_sources": [],
+      "expected_outcome": "insufficient_evidence",
+      "actual_outcome": "insufficient_evidence",
+      "application_exit_code": 0,
+      "http_attempts": 1,
+      "expected_source_selected": true,
+      "assessment": {
+        "addresses_question": true,
+        "all_claims_supported": true,
+        "appropriate_uncertainty": true,
+        "review": "appropriate_abstention",
+        "stage": "none",
+        "notes": "The lexical matches are unrelated to the astrophysics question. The application returned insufficient_evidence instead of answering from general model knowledge."
+      },
+      "trace": {
+        "case_id": "unsupported-science",
+        "trace_id": "92e5fcb07761352f1a090b7ee4e9b702",
+        "status": "retrieved_and_inspected",
+        "graph_verified": true,
+        "metadata_only_privacy_verified": true,
+        "usage_verification": "matches_provider_metadata",
+        "prompt_link_verification": "numeric_version_verified",
+        "observation_count": 7,
+        "generation_count": 1,
+        "prompt_version": 2,
+        "model": "openai/gpt-oss-20b",
+        "usage": {
+          "input": 1241,
+          "output": 45,
+          "total": 1286
+        },
+        "stages": [
+          "recheck-authority",
+          "validate-evidence",
+          "generate-answer",
+          "recheck-authority",
+          "prepare-context",
+          "retrieve-context",
+          "answer-question"
+        ],
+        "url": "https://us.cloud.langfuse.com/project/cmx2c14jj01nead0mzzf8c977/traces/92e5fcb07761352f1a090b7ee4e9b702"
+      }
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "case_id": "platform",
+  "request": {
+    "endpoint_matches_pinned_provider": true,
+    "http_method": "POST",
+    "request_utf8_bytes": 6306,
+    "schema_sha256": "2172b0e2334b0dcb088b5dc9db22092f0b303f3500947ddb6ed90f4826e6418f",
+    "strict_schema": true,
+    "message_roles": [
+      "system",
+      "user"
+    ],
+    "compiled_message_utf8_bytes": 4937,
+    "model_matches_pinned": true,
+    "completion_tokens": 1024,
+    "temperature": 0,
+    "reasoning_included": false,
+    "stream": false,
+    "number_of_completions": 1
+  },
+  "response": {
+    "http_status": 200,
+    "error_code": null,
+    "error_type": null,
+    "structured_error_present": false,
+    "unrecognized_error_code_present": false,
+    "request_id": "req_01m8pjt8dbeagtacfzg0dd00dh"
+  }
+}

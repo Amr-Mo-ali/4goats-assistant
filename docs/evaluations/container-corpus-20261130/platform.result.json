@@ -1,0 +1,92 @@
+{
+  "case_id": "platform",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_46df9dffc7dbed2344c7bc8f",
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "chunk_id": "cd40a551db5f50716dc5fe2a235e9dc3cd0347ac1456add07283de29e1a8512a",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 262,
+      "text": "A 4GOATS player profile is intended to organize sporting information, media and relevant performance content as a digital sports CV. Profile sharing and QR availability require current product confirmation. A profile does not guarantee recruitment or a contract."
+    },
+    {
+      "source_id": "s_bc1757e9620875238792c23a",
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "chunk_id": "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 250,
+      "text": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery. This general description does not confirm a particular screen, subscription entitlement or current release feature."
+    },
+    {
+      "source_id": "s_c410a613050d1c84a606d315",
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "chunk_id": "7325aa92b5305ba58d726a37cf6fe8a1e539cc94c1744f395359f72e758d05d6",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 302,
+      "text": "Describe what you were trying to do and the error observed. Check connectivity, close and reopen the app, and check for an available update. Retry once only when safe; avoid repeated payments or uploads. Do not clear app data, uninstall or reset the account as a first step where data loss is possible."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pfst6jenprddgjq83m6czx",
+    "system_fingerprint": "fp_c5a89987dc",
+    "prompt_tokens": 1234,
+    "completion_tokens": 120,
+    "total_tokens": 1354,
+    "latency_seconds": 0.669415256999855,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "answered",
+  "final_answer": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery. [1]\n\n[1] general-platform-en/approved-general-1 [0,250) chunk=06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+  "clarification": "",
+  "claims": [
+    {
+      "text": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery.",
+      "references": [
+        {
+          "document_id": "general-platform-en",
+          "revision": "approved-general-1",
+          "chunk_id": "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7",
+          "quote": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery.",
+          "quote_start_byte": 0,
+          "quote_end_byte": 134,
+          "chunk_start_byte": 0,
+          "chunk_end_byte": 250
+        }
+      ]
+    }
+  ],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.897219952999876,
+  "trace_id": "676854538d15973ce75903993d6d2fb7",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

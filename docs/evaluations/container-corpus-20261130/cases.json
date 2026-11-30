@@ -1,0 +1,345 @@
+{
+  "schema_version": 1,
+  "checkpoint": "c4f5824b02e0b6bd69e42a61c278d6cd5b05cc86",
+  "frozen_at": "2026-11-30T14:53:39.262313+00:00",
+  "selection": "Six supported (3 Arabic/3 English), four existing unsupported lexical-match cases, one existing unknown-revision no-eligible scope. Codex evidence review, not human approval.",
+  "source_question_set_sha256": "fa2626175882628cbcaa95a00448615de6897962f6fe5cedeb19bae26f14d13c",
+  "generation_attempt_limit": 10,
+  "provider_retries": 0,
+  "backend": "bm25",
+  "configuration_id": "ff0603dc18b12e4f3d42ac252933a2c2350eb3dae03ce01660d62b03a32d7178",
+  "prompt_name": "4goats/grounded-answer",
+  "prompt_version": 2,
+  "scopes": {
+    "en": [
+      {
+        "document_id": "general-platform-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-sports-vision-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-audiences-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-player-profile-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-digital-cv-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-discovery-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-content-tips-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-sports-vocabulary-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-account-safety-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-community-safety-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-ai-purpose-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-ai-recording-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-troubleshooting-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-crash-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-missing-feature-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-profile-save-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-upload-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-analysis-failure-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-qr-help-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-notifications-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-signin-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-support-report-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-payment-report-en",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-national-vision-en",
+        "revision": "approved-general-1"
+      }
+    ],
+    "ar": [
+      {
+        "document_id": "general-platform-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-player-profile-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-discovery-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-content-tips-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-sports-vocabulary-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-account-safety-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-ai-purpose-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-ai-recording-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-troubleshooting-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-upload-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-notifications-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-support-report-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-payment-report-ar",
+        "revision": "approved-general-1"
+      },
+      {
+        "document_id": "general-national-vision-ar",
+        "revision": "approved-general-1"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "wrong-revision-scope",
+      "question": "What is 4GOATS?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope": [
+        {
+          "document_id": "general-platform-en",
+          "revision": "not-an-approved-revision"
+        }
+      ],
+      "scope_kind": "unknown_revision",
+      "language": "en",
+      "category": "no_eligible_evidence",
+      "expected_outcome": "insufficient_evidence",
+      "expected_generation_attempts": 0,
+      "answer_language": "en"
+    },
+    {
+      "id": "platform",
+      "question": "What is 4GOATS as a sports platform?",
+      "expected_sources": [
+        "general-platform-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "discovery-ar",
+      "question": "هل وجود الملف أو الفيديو يضمن عقدا أو قبولا في ناد؟",
+      "expected_sources": [
+        "general-discovery-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "ar-EG"
+    },
+    {
+      "id": "ai-purpose",
+      "question": "Is AI player analysis an official scout decision or a contract guarantee?",
+      "expected_sources": [
+        "general-ai-purpose-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "safety-ar",
+      "question": "هل أرسل كلمة المرور أو رمز التحقق في الرسائل؟",
+      "expected_sources": [
+        "general-account-safety-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "ar-EG"
+    },
+    {
+      "id": "upload",
+      "question": "What if a video upload fails for one file or every video?",
+      "expected_sources": [
+        "general-upload-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "troubleshooting-ar",
+      "question": "هل أبدأ بمسح البيانات أو حذف التطبيق عند المشكلة؟",
+      "expected_sources": [
+        "general-troubleshooting-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar",
+      "category": "supported",
+      "expected_outcome": "answered",
+      "expected_generation_attempts": 1,
+      "answer_language": "ar-EG"
+    },
+    {
+      "id": "unsupported-price",
+      "question": "What is the exact annual subscription price?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en",
+      "category": "unsupported",
+      "expected_outcome": "insufficient_evidence",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "unsupported-support-number",
+      "question": "What is the official support telephone number and response deadline?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en",
+      "category": "unsupported",
+      "expected_outcome": "insufficient_evidence",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "unsupported-chat",
+      "question": "How do I open direct chat with a club?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en",
+      "category": "unsupported",
+      "expected_outcome": "insufficient_evidence",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    },
+    {
+      "id": "unsupported-science",
+      "question": "How does a quantum telescope calculate an asteroid orbit?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en",
+      "category": "unsupported",
+      "expected_outcome": "insufficient_evidence",
+      "expected_generation_attempts": 1,
+      "answer_language": "en"
+    }
+  ]
+}

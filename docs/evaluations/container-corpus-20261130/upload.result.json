@@ -1,0 +1,92 @@
+{
+  "case_id": "upload",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_794a4674801b40e503c3eedc",
+      "document_id": "general-upload-en",
+      "revision": "approved-general-1",
+      "chunk_id": "c3d929e417fe61800f3dee5e3df312b570d6d98e964cf86045be0f063e7b1b11",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 352,
+      "text": "For an upload option already available to your account, check connectivity and whether the error affects one file or every video. Record the error, device and app version. Retry once only when safe; avoid repeatedly uploading a file that may already have been accepted. Size, format, duration and entitlement limits require current product information."
+    },
+    {
+      "source_id": "s_454d4e09f1a7376b66775244",
+      "document_id": "general-analysis-failure-en",
+      "revision": "approved-general-1",
+      "chunk_id": "6b0c7e10039a1445ec4a7120f92ce0cf14f7e8f97672913495ea356735cc2dac",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 309,
+      "text": "If an analysis feature available to your account has not produced a result, check whether its video upload completed and note the displayed status or error. Availability for the sport/account must be confirmed. Keep those details for a verified support route; this guidance gives no processing-time guarantee."
+    },
+    {
+      "source_id": "s_025e8fb39fcde480aa464823",
+      "document_id": "general-ai-recording-en",
+      "revision": "approved-general-1",
+      "chunk_id": "aeb07f1465ca2763fafc9525fe8dd126e06a5dfe331fba49da7d0698f0a9289f",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 320,
+      "text": "For available AI performance analysis, video quality, camera angle, lighting, visible actions and recording duration may affect what the model can evaluate. Treat results as context rather than the only basis for decisions. This does not explain a specific user's score or establish a score scale or processing deadline."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pfxfe2en3s2z1bk9107rh7",
+    "system_fingerprint": "fp_c5a89987dc",
+    "prompt_tokens": 1264,
+    "completion_tokens": 113,
+    "total_tokens": 1377,
+    "latency_seconds": 0.6853745779990277,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "answered",
+  "final_answer": "If a video upload fails, first check your connectivity and determine whether the error affects a single file or all videos. [1]\n\n[1] general-upload-en/approved-general-1 [0,352) chunk=c3d929e417fe61800f3dee5e3df312b570d6d98e964cf86045be0f063e7b1b11",
+  "clarification": "",
+  "claims": [
+    {
+      "text": "If a video upload fails, first check your connectivity and determine whether the error affects a single file or all videos.",
+      "references": [
+        {
+          "document_id": "general-upload-en",
+          "revision": "approved-general-1",
+          "chunk_id": "c3d929e417fe61800f3dee5e3df312b570d6d98e964cf86045be0f063e7b1b11",
+          "quote": "For an upload option already available to your account, check connectivity and whether the error affects one file or every video.",
+          "quote_start_byte": 0,
+          "quote_end_byte": 129,
+          "chunk_start_byte": 0,
+          "chunk_end_byte": 352
+        }
+      ]
+    }
+  ],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.928451411999049,
+  "trace_id": "859c658e8f8480a34b89f9e051feb5c9",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

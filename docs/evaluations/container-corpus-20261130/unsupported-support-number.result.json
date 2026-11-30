@@ -1,0 +1,76 @@
+{
+  "case_id": "unsupported-support-number",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_14f762ffc0ce85fa461210e3",
+      "document_id": "general-support-report-en",
+      "revision": "approved-general-1",
+      "chunk_id": "30e1a09eddef0b50bcf5c300f299e3dc6cab4648e436350863e27322ba657d05",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 314,
+      "text": "For a support route you have independently verified, prepare a concise problem description, reproduction steps, app version, device and operating system. A screenshot may help after personal information is hidden. This does not establish a contact address, working hours, response deadline or completed escalation."
+    },
+    {
+      "source_id": "s_26fc89c8763e973ab4242ae0",
+      "document_id": "general-ai-recording-en",
+      "revision": "approved-general-1",
+      "chunk_id": "aeb07f1465ca2763fafc9525fe8dd126e06a5dfe331fba49da7d0698f0a9289f",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 320,
+      "text": "For available AI performance analysis, video quality, camera angle, lighting, visible actions and recording duration may affect what the model can evaluate. Treat results as context rather than the only basis for decisions. This does not explain a specific user's score or establish a score scale or processing deadline."
+    },
+    {
+      "source_id": "s_7031d278cdbf70d226f40223",
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "chunk_id": "7325aa92b5305ba58d726a37cf6fe8a1e539cc94c1744f395359f72e758d05d6",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 302,
+      "text": "Describe what you were trying to do and the error observed. Check connectivity, close and reopen the app, and check for an available update. Retry once only when safe; avoid repeated payments or uploads. Do not clear app data, uninstall or reset the account as a first step where data loss is possible."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pg07asem88b1cy61vr25xp",
+    "system_fingerprint": "fp_aef561cf8e",
+    "prompt_tokens": 1258,
+    "completion_tokens": 48,
+    "total_tokens": 1306,
+    "latency_seconds": 0.8761215390004509,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "insufficient_evidence",
+  "final_answer": "The available evidence does not support an answer.",
+  "clarification": "",
+  "claims": [],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.8969059419996483,
+  "trace_id": "548ea61dfe6df96450fd8f5f1978e00f",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

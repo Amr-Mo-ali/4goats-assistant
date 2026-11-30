@@ -1,0 +1,542 @@
+{
+  "target_category": "local_development_intake",
+  "database": "fourgoats_intake",
+  "schema": "fourgoats_publications",
+  "owner": "Amr Mohamed",
+  "actor": "local-intake-publisher",
+  "configuration_id": "ff0603dc18b12e4f3d42ac252933a2c2350eb3dae03ce01660d62b03a32d7178",
+  "documents": [
+    {
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "content_sha256": "8e4eaedce008c4f6c9082337a244bb0d9841496e3793f839f250fe29704fe8a2",
+      "publication_id": "f0ea6563-2b60-406f-bfd6-0bc1d28d1d18",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "e17a044cda23df5b9d8f0199104fe885eecab42857998dc9a857d802eb29dea9",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "06ab4d662bc6fe80dcec24449969ee9c6ee9dec0433bd4c5eb55dafba036a6e7"
+      ]
+    },
+    {
+      "document_id": "general-platform-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "79e5f87706b65e2a0f1f2d38dcf4a4ae58279c16b21490cf3a9b1c0ee8e44d66",
+      "publication_id": "b292b860-51c1-4bd5-b4f0-8cc38c46d0a3",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "ea283bd6e1b285876f344ef3ba03946482f25608e435c4714575e5734f4f7835",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "c3962128755b8bb831aa99936488a88f4ad5f4d76df77cd5e8ca3b74a39c9537"
+      ]
+    },
+    {
+      "document_id": "general-sports-vision-en",
+      "revision": "approved-general-1",
+      "content_sha256": "9fd66e161dec1eb2140a290f13ae7aec97592c822aec81eed9ea9d6609bc6886",
+      "publication_id": "7a981efe-ec43-4be5-909b-af451b0ed5c9",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "09e29fb51461cca6480179ca0dac828bb20e3274e6fab837c3bd58fc09f760ea",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "0e1061ca4606f31c60f032c7edaa0824eacc69a8be0a40fb785d0892bc433eb4"
+      ]
+    },
+    {
+      "document_id": "general-audiences-en",
+      "revision": "approved-general-1",
+      "content_sha256": "04db761969df590025f3943ab98f7e1457b82fe46eafa2690803b94d733a680c",
+      "publication_id": "991411f9-8612-4435-9c36-238e7c7fbb61",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "fc7e845cbf4dbc71359a6bc17aff06eadd762b361934984973f460af764c89d1",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "de92b824830876eb8a579ee94d8fafe32fd03ad6db72c6ab50bb49b81dde3d40"
+      ]
+    },
+    {
+      "document_id": "general-player-profile-en",
+      "revision": "approved-general-1",
+      "content_sha256": "77623dbcbc44e2d54e6610c76f25c2f5fc3865b807930f61bbec6da9c3fa1bad",
+      "publication_id": "ca9dffa3-3404-4c97-8f75-b7d6d30fb98d",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "5c48d17c213bf3f2063000995f9146d1231650d472c488c4d345f4a437701c7e",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "fa1b2cfc6a5e7c45dd03240e7377860be08f28acbe096cc0302cc735a85b7aee"
+      ]
+    },
+    {
+      "document_id": "general-player-profile-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "d1105add17068149a967a604218e654bef59e26b601e2489d86f45fb727ae963",
+      "publication_id": "aac4d905-ecc0-48e4-9fec-04c27a05c97e",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "a2928b13e0326840aeefa8d0cd501fb174e0788081199318dd02adb827a7ca32",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "0bd98d1a03ccfdf53e6d52f82e8347b892eeff03bbc4e6d6dbf636d86816499a"
+      ]
+    },
+    {
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "content_sha256": "e7893a357aeb659a54839b1d65c702b0204e43664465fe3a88353caa631c0260",
+      "publication_id": "afa23d82-44e6-49ea-9815-5438458cac52",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "030d8df7dcde1c14a0162e1f604b59fca9e4715bc404dd7e4e4fc24d13f4dca9",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "cd40a551db5f50716dc5fe2a235e9dc3cd0347ac1456add07283de29e1a8512a"
+      ]
+    },
+    {
+      "document_id": "general-discovery-en",
+      "revision": "approved-general-1",
+      "content_sha256": "4b8898e400e8195faa7267cf36dfb489a49617915d79f7b6c3c4d61ae8cd1823",
+      "publication_id": "8e82d36a-9057-498b-87f3-df081136c382",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "d013a105589eaea7acf8591351dc2f57baf9b3e40aaf831229aa8b1da0fb1672",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "18f615b4ddd52f9de5c62faefe9b2cbef7a7347f2d6d038e649d525a8c70955d"
+      ]
+    },
+    {
+      "document_id": "general-discovery-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c17ce5cec71861eb7f2177e5ac96c9f8c74cc46fe40071fe7f18122e4229d37a",
+      "publication_id": "83706f12-32cc-413c-aab3-5778eb7222f6",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "d28c3b41ccc993f3ae4468d8fe7159288af1452bf23e05963fb1982d00657cfe",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "957b8210ed80279ac6221752b805bacc14d38236d7257c5948921dc7eecf6952"
+      ]
+    },
+    {
+      "document_id": "general-content-tips-en",
+      "revision": "approved-general-1",
+      "content_sha256": "503957917c4f4fcc9bf52d98cf3ced20d2922f5b90843477cc45cf1c6270fe8b",
+      "publication_id": "e3c09b1c-ad84-4d31-86eb-d09e57757485",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "474f348b82c7bc8c344ae1d7a6906f3377b371555e413937123d31e9450692aa",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "4a96991340571257beb518aa53a1abb9c9d347c74fd336692afbfcc65a3b7ac1"
+      ]
+    },
+    {
+      "document_id": "general-content-tips-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "1dd27df3912fe3f2fdbc478d0d2ffacc0ec60c4233e43744c039425160e168e2",
+      "publication_id": "99374cd1-c28f-40de-89e2-c5dac96ab645",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "d57c0fbb9651743189acb9990011694b29e15fb4cf3aab3ad70df32b01350322",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "4d6c72c3e1779b191a22fe68521b78b9ac863f5e667e16ef94e3970b87ca8436"
+      ]
+    },
+    {
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d9587fe3e06278986bbf40643bea9aa53294fc13f032dc148a7ceb32353fdcb5",
+      "publication_id": "c853580d-81ac-4254-b357-dd1349a45330",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "f630db5b6b266f3721e629f4da341c9cec5ccebfce5ee1a31adf2cae9a40a1ff",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "152154743a367d8d3a25c1123bdca56d36e2a336f07de32f4d680d9f701a634d"
+      ]
+    },
+    {
+      "document_id": "general-sports-vocabulary-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "55756a1a2765d221852207eb74d6b498f9a82e6406a40051717310f11753abf1",
+      "publication_id": "f93ba3f3-6d61-44a6-9b5d-3d5e1e454712",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "91c61a3aa978528750aa9a813ec5d5708bf0fc94b44d5582c91d47e03afebac1",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "82c9e6df3e96c9ef931fdaf00f530103fc0dae66b926e8c6e7a7417272f47f88"
+      ]
+    },
+    {
+      "document_id": "general-account-safety-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6d1c068a350e3295aedf476cf984b759aea6e27fca713e94903195c3630e5e9d",
+      "publication_id": "c7274aff-3b4b-4410-95f1-8ee1c95907cf",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "420353839e25b06142cd8d185478813a1990d6f3e70d0e398a0537c4ed658638",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "d4432845c0c9e4f597f87687725c077ea71e0b6b28809c1d89e442a88de38e4f"
+      ]
+    },
+    {
+      "document_id": "general-account-safety-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c8ee030c2cb1f75ca9ca78effeb50ce10936d14f8d7dce793eb56891536ea2d2",
+      "publication_id": "295aa4f9-7c14-4369-91a4-d2206082c1c3",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "8c64d568f057c7d244de41af96198378fcc17d959b104f26ececd58e5120f57e",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "6c290f79f1d8852524b79295ff60f2147eeb85345a64dae255ba96ae7dead945"
+      ]
+    },
+    {
+      "document_id": "general-community-safety-en",
+      "revision": "approved-general-1",
+      "content_sha256": "8651bd1257e071cd67cebc203bbc6aae50bef20715a48fffa34209f8da941bb6",
+      "publication_id": "83514fa1-7fe6-4239-88fc-dd4145577503",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "5d543d255e8a23dcc7eebf08cf625ce415c639d2481c188f4089baa55511150b",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "b128aa7ebb82182a92a83da92c37110e454d1b71b19ca71bc943e042535a98e2"
+      ]
+    },
+    {
+      "document_id": "general-ai-purpose-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6495ae9dbcff697b6ab25ebcce825259c482ad72599efcafd9ea094aaf0a48b1",
+      "publication_id": "82626cf3-1f23-4aa4-a0b7-222a191fb20a",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "8b810ab4b3a9a680bf377de0c40387c80ce439bcf4a6bc1b6a050463863a72db",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "4215423feddf5a9fa14afa7e9643cd5ab7a52547a9c33d0136cb4172d9bd2f5b"
+      ]
+    },
+    {
+      "document_id": "general-ai-purpose-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "1b9f9543c4d900136947e599cac3d32e0b3945f97bd9760d4acc67d11124cf38",
+      "publication_id": "30cc4e49-a799-4b9e-a7a5-9bd4b3de2e99",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "f4dd7dc9b0e2e8904a445f0de843c05affe58384436767ef3c8ac9551b25a913",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "f4a2f7603922555181ca330645bad6218bbfd8ee1b63922791e8461ea1597a19"
+      ]
+    },
+    {
+      "document_id": "general-ai-recording-en",
+      "revision": "approved-general-1",
+      "content_sha256": "1d3737c1f5e73deec548d6f91c03a7dac064a157b5533108245063e80a8a0e33",
+      "publication_id": "5967eedb-935f-46ed-9532-5e3cfaece347",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "a2eeb501f38b88b4a63218458bc88c8db2ad298eb3fa97d45e1c22a9e6766470",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "aeb07f1465ca2763fafc9525fe8dd126e06a5dfe331fba49da7d0698f0a9289f"
+      ]
+    },
+    {
+      "document_id": "general-ai-recording-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "7eb9fc6c5a29a54b90e0f9e9836b4448f18025693e2e3dde2af23e011173dfdb",
+      "publication_id": "59f30c73-b215-4061-ba77-2310a150ab9a",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "fc9f5d7bc4271dcb834b9cde6a90aa3f9ad601a4d0d9cff2e591aa18097cb176",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "7971037f4d35092825da2d53ced8e362834bc07c912552aa6485c92774e8e147"
+      ]
+    },
+    {
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "content_sha256": "1d48d3e24d8769ec597941b7579858f7f8a1238272c6eb51217223f241255644",
+      "publication_id": "8612703d-36ae-40d7-8ec9-69203e2a0bb8",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "8b6ecc3a6cf355ada8346f6b6fafdfe5d9b65640ee72264cc9e4e17d5a63f430",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "7325aa92b5305ba58d726a37cf6fe8a1e539cc94c1744f395359f72e758d05d6"
+      ]
+    },
+    {
+      "document_id": "general-troubleshooting-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "2da184dd82bab8ce65ed16c06ecb3439f92998df94d84f93d3cb42e20fdf084c",
+      "publication_id": "a41bc697-7858-4b56-ad36-4accce72fd56",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "cff09f9c49906cd4799d68867ff936adaeeb50b5341b307af3a830cb9dc6e38e",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "3502ab5bbca194f64edd2a521432681e281ae81f379df5105e199172e32ebfcb"
+      ]
+    },
+    {
+      "document_id": "general-crash-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d510a0018dcf3e9bfd69ff462d807b798b1f8a3e62a6c56e83cd72f0bd8dc013",
+      "publication_id": "f1640344-2ed4-4c54-82be-8aa642764664",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "cee10f800e1bc16fbeffab88aa6dbab69cf4a2de82cf2d807ad396f42970062f",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "613889bbf33f5ffce75ae556bf68550586013a722321f3fc1794467b760e9644"
+      ]
+    },
+    {
+      "document_id": "general-missing-feature-en",
+      "revision": "approved-general-1",
+      "content_sha256": "bc459e991b9490c8d03f30e7d68dacd5c3c1a4a35690dbab85201d6f6cd362f7",
+      "publication_id": "dde16abc-eb11-45b9-adff-890a26d56299",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "a7970cb3b63fe903ebf23f26a47f25acde4ffab1b73b4cef262182cecf02f5ab",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "b64866bcd28b261af045b462cf70a1e72faaea08c20cfb93fcf7a6dcf712b188"
+      ]
+    },
+    {
+      "document_id": "general-profile-save-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6bfad4ddc220b18b7769869e3983fe1204fcb9c4275a62da767e93997fbc441e",
+      "publication_id": "803a0c5f-b361-4c6c-82be-6efc5d21f4f9",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "1f9420f2d245c02f1c181d409588c3b1ae0eef29244b3ab0017046562c89d710",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "92bb311830b948f7de5fa8fc1d1f4ef381779e383457e65cd860d532993ed473"
+      ]
+    },
+    {
+      "document_id": "general-upload-en",
+      "revision": "approved-general-1",
+      "content_sha256": "cf967a11b0b7d9d9612c393a8424988a414dc68c13e38602964f3e4b2f774d26",
+      "publication_id": "3ca48aba-b5eb-4565-b955-f7a3ee60d194",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "7385902f678e6e67ec7973cd8f022026dc14fc5326962aabf3ad8c70458ade28",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "c3d929e417fe61800f3dee5e3df312b570d6d98e964cf86045be0f063e7b1b11"
+      ]
+    },
+    {
+      "document_id": "general-upload-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "f739486a8e81411d69c3b3d8575d3fd252928e93d401cf7ec182821eca130940",
+      "publication_id": "07ba5334-127b-4ea3-bb37-724452abee7d",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "480d9f5e4b9f36b8b9b6342015c72784c8987e30b7922691b97bf038a0a0368e",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "df8bd54d12c6f0cd81f70b6b984df1aca12631fefc22fe87ddd9ead609cdf5e9"
+      ]
+    },
+    {
+      "document_id": "general-analysis-failure-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d739a9c4bd55d151655037613632488a0362e812d51cc89248830a1df1b089c6",
+      "publication_id": "bcbb318c-95e2-4884-81ed-e4da86936cab",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "0eb83a5d18986be9f4e93f9b6e381e30c28b4200c3b95dd34e9ff24085983036",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "6b0c7e10039a1445ec4a7120f92ce0cf14f7e8f97672913495ea356735cc2dac"
+      ]
+    },
+    {
+      "document_id": "general-qr-help-en",
+      "revision": "approved-general-1",
+      "content_sha256": "9424e5a2f0b3ad394332beffd231276694c0ea535525a4e32fea17ada22baed4",
+      "publication_id": "0634d066-d80d-4553-8baa-fabe6a942c54",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "a7fd4ceba496d641c5d906f679c984a54dc54a6f1d8889c5c9443779a9cc1ad6",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "1187085ec3814b523e4ff245493d12a7aae90896508c345f1ae1a7238a7324e1"
+      ]
+    },
+    {
+      "document_id": "general-notifications-en",
+      "revision": "approved-general-1",
+      "content_sha256": "90a1f956a2890e3de03db9701d1081072b35dd2f9ee019774b7ea29974a56bcb",
+      "publication_id": "6f175a78-45e3-4cc4-9dd1-ac67c2618cd3",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "07d2369cd91fb89a304bb29769709703208959aa6a386df9dd905c53697e2c44",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "a811addb6e0759577c13259568c60e47c9adbf182303dfe16cc175ccc0a984fd"
+      ]
+    },
+    {
+      "document_id": "general-notifications-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "9451422baa112b19018cbf8eadaabac57bb178cd65881840988ca4c5c47093f9",
+      "publication_id": "69246933-02f5-4332-8167-0d8856dc7bc4",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "b04cab54aaec937b781bd3663b8624b75369e468a4e68f58924e4bd05fbddeb6",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "749f866d41b3e02016766d06f17a88a30816c7e3589814a538e04f8e7b86e049"
+      ]
+    },
+    {
+      "document_id": "general-signin-en",
+      "revision": "approved-general-1",
+      "content_sha256": "ef060811111e786d89431122b515624537434aaf6711212bc97b71cbf745d5b6",
+      "publication_id": "6a87fa6d-604a-4245-b11d-cd0ef44525bf",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "b8029c575474d8ab525202a5911d4e1547f1776c83ea4463f1309af6010a0fe1",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "97288b37879791446a9b31358d7659ffe62555c58893d91d977eeadce9ed4b0d"
+      ]
+    },
+    {
+      "document_id": "general-support-report-en",
+      "revision": "approved-general-1",
+      "content_sha256": "61a73d53030ea8f32e905762e0eba250bccc0481e5130ca5abc6e12e78b30247",
+      "publication_id": "094f676a-609e-4c71-8b3f-7e2548fba174",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "16e4975632465ef9beb268536a6e13d26a059f7e5e2341224e92bf4d14f75b72",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "30e1a09eddef0b50bcf5c300f299e3dc6cab4648e436350863e27322ba657d05"
+      ]
+    },
+    {
+      "document_id": "general-support-report-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "3ea03400d2a0229e94433313db8e32aa15a0a00bd8c3636680649591bf775cc2",
+      "publication_id": "6eb75163-e2fa-4cac-a43d-a43c4712df45",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "b09def951e30e3248e2763e7a328260e97210038494d061565cf06215b843363",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "79ac79dbc596240be4cd2f73ba137baf0b6ea17b881bd5eda21e51c7bc9756d8"
+      ]
+    },
+    {
+      "document_id": "general-payment-report-en",
+      "revision": "approved-general-1",
+      "content_sha256": "83bb974d3eaacc73d3f2c501a9d9dd1fbf9a0fbfc4bb74737c745f2e897fe05e",
+      "publication_id": "0340dcf0-f9bc-4946-aa53-87a3ad7fa31b",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "391f9c46febeba2e32020233b31e92d3dd92ac55ca4c15d78ec767289164c98d",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "969f09de7b59c1981749a9724f86821097c23162ef42367351e9b92f70f562b4"
+      ]
+    },
+    {
+      "document_id": "general-payment-report-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "63b50e46de53a0f03f7f9b407ecde858c52eb7b0455dc9667e374a052674d78c",
+      "publication_id": "4fa4f499-9869-42b0-a7f5-c65ecfe39294",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "ingestion_id": "851ff87cb2d52507a6102a3db30a91a3c7567ad2a33e3a2c879c3a53cf363d89",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "708319750abf144c57a2d6b991a164dae2d1e5572a33a85ecec9f4036af1970c"
+      ]
+    },
+    {
+      "document_id": "general-national-vision-en",
+      "revision": "approved-general-1",
+      "content_sha256": "b9695b6d2707840ddb00a4b8b48ff83ccfaf29db7b8e529d0861ac949066df50",
+      "publication_id": "1de07e1a-c64a-46a3-a8f1-fd2a81cfccd0",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:43:41.996407+00:00",
+      "ingestion_id": "50d0d6c4b92f99b4b8f700d6a2f8bd1885d8883e11ad7b6b7bd97f2fe43b5f63",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "7e2d14e86ed5ab49510e22548cd582ac1ea4e6f0ec0fe0d8b160eb759d3113eb"
+      ]
+    },
+    {
+      "document_id": "general-national-vision-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c31d429b9b1c7057132a84a0f89f564bfca6c8ef8ffa35b4de32c5a1e6fcacce",
+      "publication_id": "86bd9974-a1e0-4f92-8b56-ce240a977ab1",
+      "published_by": "local-intake-publisher",
+      "published_at": "2026-11-30T12:49:12.221532+00:00",
+      "effective_from": "2026-11-30T11:43:41.996407+00:00",
+      "ingestion_id": "57a277e6ac2ba1cb5b4a357e7f148ffed12c9dcf668e7e7d6347cfedc00ac648",
+      "ingested_at": "2026-11-30T12:49:12.221532+00:00",
+      "chunk_ids": [
+        "ed08fdbdd7fb23c3211b76f05218b0c4056cf9f5559d3758d463051e7ad0ee11"
+      ]
+    }
+  ]
+}

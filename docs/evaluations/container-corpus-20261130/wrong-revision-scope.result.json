@@ -1,0 +1,21 @@
+{
+  "case_id": "wrong-revision-scope",
+  "prompt_get_calls": 0,
+  "prompt_resolutions": 0,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [],
+  "outcome": "insufficient_evidence",
+  "final_answer": "The available evidence does not support an answer.",
+  "clarification": "",
+  "claims": [],
+  "generation": null,
+  "application_exit_code": 0,
+  "elapsed_seconds": 1.734412784999222,
+  "trace_id": "ab7ca9fa08eb39846a5a84b9a7c7a6b8",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 0,
+  "charged_attempts": 0
+}

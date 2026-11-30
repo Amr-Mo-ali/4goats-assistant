@@ -110,3 +110,66 @@ def test_evaluation_report_serializes_exact_prompt_provenance(
     report = output.read_text(encoding="utf-8")
     assert '"source": "bundled"' in report
     assert answer.generation.prompt.digest in report
+
+
+def test_structured_provider_failure_keeps_cli_exit_one_without_abstention(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+
+    import httpx
+
+    from fourgoats_assistant.bootstrap import answering
+    from fourgoats_assistant.observability.contracts import NO_TELEMETRY
+
+    request, reader, retriever = setup_answer()
+    scope = tmp_path / "scope.json"
+    scope.write_text('[{"document_id":"synthetic","revision":"revision"}]', encoding="utf8")
+    calls = []
+
+    def respond(http_request):
+        calls.append(1)
+        return httpx.Response(
+            400,
+            json={"error": {"code": "json_validate_failed", "message": "SYNTHETIC_PRIVATE"}},
+            headers={"x-request-id": "req-cli-failure"},
+        )
+
+    def compose(*args, **kwargs):
+        service = answering.compose_answer_service(*args, **kwargs)
+        service.generator._transport = httpx.MockTransport(respond)
+        return service
+
+    monkeypatch.setenv("FOURGOATS_GROQ_API_KEY", "SYNTHETIC_CLI_KEY")
+    monkeypatch.setattr(answer_cli, "create_telemetry", lambda **kwargs: NO_TELEMETRY)
+    monkeypatch.setattr(
+        answer_cli, "compose_answer_dependencies", lambda *a, **k: (retriever, reader)
+    )
+    monkeypatch.setattr(answer_cli, "compose_answer_service", compose)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        [
+            "fourgoats-answer",
+            "--backend",
+            "bm25",
+            "--live",
+            "--scope-file",
+            str(scope),
+            "--configuration-id",
+            request.retrieval.configuration_id,
+            "--question",
+            request.retrieval.query,
+            "--platform",
+            request.retrieval.context.platform.value,
+            "--language",
+            "en",
+            "--at",
+            request.retrieval.now.isoformat(),
+        ],
+    )
+    assert answer_cli.main() == 1
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert captured.err == "Answer attempt failed: GenerationProviderFailure\n"
+    assert calls == [1]
+    assert "insufficient" not in captured.err and "SYNTHETIC_PRIVATE" not in captured.err

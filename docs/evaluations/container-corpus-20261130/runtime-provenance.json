@@ -1,0 +1,13 @@
+{
+  "checkpoint": "c4f5824b02e0b6bd69e42a61c278d6cd5b05cc86",
+  "image_id": "sha256:4e279510a523b820c674df5f44f0d42ed03e635c9abe7fe1662412358f988642",
+  "accepted_image_id_match": true,
+  "application_sources_match": 121,
+  "locked_distributions_match": 39,
+  "python": "3.12.13",
+  "uid": 10001,
+  "no_ml_runtime": true,
+  "database_container_id_before": "20c242bb0659f8f8f3c292f8ee4741bc4ed0ab7dabb1b19bde0de26ddec437ee",
+  "manifest_sha256": "f6cce487ac8ed1ba557d563616d7c1a09044997d73781fda1a9844f8c9829d7c",
+  "generation_entrypoint": "accepted entrypoints.answer_cli.main under integration image"
+}

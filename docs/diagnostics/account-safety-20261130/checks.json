@@ -1,0 +1,15 @@
+{
+  "new_live_attempts": 2,
+  "retries": 0,
+  "reruns": 0,
+  "remaining_budget": 0,
+  "mapping_red": "1 failed,5 passed,18 deselected",
+  "mapping_green": "6 passed,18 deselected",
+  "affected_sdk_mock_and_application_tests": "116 passed in 4.16s",
+  "ruff": "passed",
+  "format": "225 files already formatted",
+  "mypy": "passed,121 source files",
+  "architecture": "passed",
+  "offline_container_mock": "passed; no network",
+  "original_evaluation_files_unchanged": 47
+}

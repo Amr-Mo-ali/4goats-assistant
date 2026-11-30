@@ -1,0 +1,92 @@
+{
+  "case_id": "discovery-ar",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_75d0be4469d73f9eb4ad07a8",
+      "document_id": "general-discovery-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "957b8210ed80279ac6221752b805bacc14d38236d7257c5948921dc7eecf6952",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 366,
+      "text": "عرض ملفك ومحتواك الرياضي يساعد المهتمين على التعرف عليك، لكن وجود الملف أو الفيديو لا يضمن تواصل نادٍ أو اختيارك أو الحصول على تجربة أو عقد. قرار الاختيار يرجع للأكاديميات والأندية والكشافين المعنيين."
+    },
+    {
+      "source_id": "s_f40dad5c237586e41f46dfb5",
+      "document_id": "general-ai-purpose-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "f4a2f7603922555181ca330645bad6218bbfd8ee1b63922791e8461ea1597a19",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 455,
+      "text": "عندما تكون ميزة تحليل اللاعب متاحة، تكون ملاحظاتها عن الأداء تغذية راجعة مساندة من المحتوى المدعوم، وليست قراراً رسمياً من نادٍ أو مدرب أو كشاف أو اتحاد. لا تضمن تجربة أو اختياراً أو عقداً، وتحتاج الرياضات المدعومة وتعريفات المقاييس إلى تأكيد منفصل."
+    },
+    {
+      "source_id": "s_7fad44b28b4e30d21e8c7458",
+      "document_id": "general-sports-vocabulary-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "82c9e6df3e96c9ef931fdaf00f530103fc0dae66b926e8c6e7a7417272f47f88",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 479,
+      "text": "GOAT اختصار لعبارة Greatest Of All Time، أي الأفضل على مر التاريخ. الملف الرياضي يعرض بيانات اللاعب ومهاراته وإنجازاته. الكشاف يبحث عن المواهب لصالح نادٍ أو أكاديمية، والتجربة اختبار لتقييم لاعبين جدد. هذه معاني مصطلحات وليست تأكيداً لخطوات داخل التطبيق أو وعداً بالاختيار."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pftq39e96rzcsbc5zbmybc",
+    "system_fingerprint": "fp_487ff4efc6",
+    "prompt_tokens": 1330,
+    "completion_tokens": 126,
+    "total_tokens": 1456,
+    "latency_seconds": 0.8224476380000851,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "answered",
+  "final_answer": "وجود الملف أو الفيديو لا يضمن تواصل نادٍ أو اختيارك أو الحصول على تجربة أو عقد. [1]\n\n[1] general-discovery-ar/approved-general-1 [0,366) chunk=957b8210ed80279ac6221752b805bacc14d38236d7257c5948921dc7eecf6952",
+  "clarification": "",
+  "claims": [
+    {
+      "text": "وجود الملف أو الفيديو لا يضمن تواصل نادٍ أو اختيارك أو الحصول على تجربة أو عقد.",
+      "references": [
+        {
+          "document_id": "general-discovery-ar",
+          "revision": "approved-general-1",
+          "chunk_id": "957b8210ed80279ac6221752b805bacc14d38236d7257c5948921dc7eecf6952",
+          "quote": "عرض ملفك ومحتواك الرياضي يساعد المهتمين على التعرف عليك، لكن وجود الملف أو الفيديو لا يضمن تواصل نادٍ أو اختيارك أو الحصول على تجربة أو عقد.",
+          "quote_start_byte": 0,
+          "quote_end_byte": 254,
+          "chunk_start_byte": 0,
+          "chunk_end_byte": 366
+        }
+      ]
+    }
+  ],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.974820188999729,
+  "trace_id": "9caee5047f897879ff9217f5357abaa3",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

@@ -1,0 +1,78 @@
+{
+  "case_id": "safety-ar",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_0f536e618d14e35e36fdc457",
+      "document_id": "general-account-safety-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "6c290f79f1d8852524b79295ff60f2147eeb85345a64dae255ba96ae7dead945",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 428,
+      "text_sha256": "c8ee030c2cb1f75ca9ca78effeb50ce10936d14f8d7dce793eb56891536ea2d2",
+      "text_utf8_bytes": 428
+    },
+    {
+      "source_id": "s_85e38e5485b0ca6bbfd0d080",
+      "document_id": "general-payment-report-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "708319750abf144c57a2d6b991a164dae2d1e5572a33a85ecec9f4036af1970c",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 486,
+      "text_sha256": "63b50e46de53a0f03f7f9b407ecde858c52eb7b0455dc9667e374a052674d78c",
+      "text_utf8_bytes": 486
+    },
+    {
+      "source_id": "s_6b2c8098b618dbcb8c8d0075",
+      "document_id": "general-support-report-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "79ac79dbc596240be4cd2f73ba137baf0b6ea17b881bd5eda21e51c7bc9756d8",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 468,
+      "text_sha256": "3ea03400d2a0229e94433313db8e32aa15a0a00bd8c3636680649591bf775cc2",
+      "text_utf8_bytes": 468
+    }
+  ],
+  "failure_class": "GenerationContextRejected",
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": null,
+    "request_id": "req_01m8pjs40aew1r2ngm3qw69tps",
+    "system_fingerprint": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "latency_seconds": 0.8244987819998641,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "application_exit_code": 1,
+  "elapsed_seconds": 4.247765604000961,
+  "trace_id": "e8df9ea7eb51b2e7acaf0ea3fd77239d",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "outcome": "failed",
+  "http_attempts": 1,
+  "charged_attempts": 1,
+  "diagnostic_evidence_retention": "IDs/offsets/hash/size only; full text used in memory for trace privacy audit, then omitted from this diagnostic artifact"
+}

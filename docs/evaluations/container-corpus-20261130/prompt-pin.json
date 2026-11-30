@@ -1,0 +1,8 @@
+{
+  "name": "4goats/grounded-answer",
+  "version": 2,
+  "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+  "source": "langfuse",
+  "fallback": false,
+  "sdk_application_compile_equal": true
+}

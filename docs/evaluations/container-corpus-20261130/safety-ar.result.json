@@ -1,0 +1,74 @@
+{
+  "case_id": "safety-ar",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_43d95d8be5dac9d44d62007a",
+      "document_id": "general-account-safety-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "6c290f79f1d8852524b79295ff60f2147eeb85345a64dae255ba96ae7dead945",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 428,
+      "text": "لا ترسل كلمة المرور أو رمز التحقق أو بيانات بطاقتك في الرسائل. توضح إرشادات الأمان المقدمة أن 4GOATS لا تطلب هذه البيانات عبر الرسائل. احذر أي جهة تطلب مالاً مقابل ضمان القبول في نادٍ أو الحصول على عقد، وتحقق من وسيلة الإبلاغ قبل استخدامها."
+    },
+    {
+      "source_id": "s_ec2d6b3c8cc3ef29e173658a",
+      "document_id": "general-payment-report-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "708319750abf144c57a2d6b991a164dae2d1e5572a33a85ecec9f4036af1970c",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 486,
+      "text": "وضح إن كانت المشكلة فشل دفع أو خصماً دون تفعيل الوصول أو خصماً مكرراً. لا ترسل بيانات البطاقة أو كلمة المرور أو رموز التحقق في المحادثة. التحقيق في حالة الحساب يحتاج وسيلة دعم حالية موثوقة؛ لا يحدد هذا الوصف أسعاراً أو استحقاق استرجاع أو خطوات إلغاء، ولا يعد برد المال."
+    },
+    {
+      "source_id": "s_bf416bbca0499c8c2ae2ea51",
+      "document_id": "general-support-report-ar",
+      "revision": "approved-general-1",
+      "chunk_id": "79ac79dbc596240be4cd2f73ba137baf0b6ea17b881bd5eda21e51c7bc9756d8",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 468,
+      "text": "عند استخدام وسيلة دعم تحققت منها، جهز وصفاً مختصراً للمشكلة وخطوات تكرارها وإصدار التطبيق ونوع الجهاز ونظام التشغيل. قد تفيد لقطة شاشة بعد إخفاء المعلومات الشخصية. لا تحدد هذه الإرشادات عنوان تواصل أو ساعات عمل أو مهلة للرد، ولا تعني أن بلاغاً أُرسل بالفعل."
+    }
+  ],
+  "failure_class": "GenerationContextRejected",
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": null,
+    "request_id": "req_01m8pfwhwte82v5v5c7b5df49a",
+    "system_fingerprint": null,
+    "prompt_tokens": null,
+    "completion_tokens": null,
+    "total_tokens": null,
+    "latency_seconds": 0.6651386690009531,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "application_exit_code": 1,
+  "elapsed_seconds": 3.9902278459994704,
+  "trace_id": "77d92ec25a0c988c331e88811e00cb04",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "outcome": "failed",
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

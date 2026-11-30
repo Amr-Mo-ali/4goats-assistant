@@ -1,0 +1,92 @@
+{
+  "case_id": "ai-purpose",
+  "prompt_get_calls": 1,
+  "prompt_resolutions": 1,
+  "force_flush_results": [
+    true
+  ],
+  "selected_evidence": [
+    {
+      "source_id": "s_07f4802e9eea13ace44f734d",
+      "document_id": "general-ai-purpose-en",
+      "revision": "approved-general-1",
+      "chunk_id": "4215423feddf5a9fa14afa7e9643cd5ab7a52547a9c33d0136cb4172d9bd2f5b",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 327,
+      "text": "Where AI player analysis is available, its performance observations are supplementary feedback from supported content. They are not an official club, coach, scout or federation decision and do not guarantee recruitment, a trial or a contract. Current sport coverage and individual metric definitions need separate confirmation."
+    },
+    {
+      "source_id": "s_58847daaabd4b5dd1a87e8e3",
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "chunk_id": "152154743a367d8d3a25c1123bdca56d36e2a336f07de32f4d680d9f701a634d",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 290,
+      "text": "GOAT means Greatest Of All Time. A sports profile presents a player's information, skills and achievements. A scout looks for talent for a club or academy, and a trial is a player assessment organized by a club or academy. These meanings do not confirm an app workflow or promise selection."
+    },
+    {
+      "source_id": "s_5f60641e36efa368038f5f84",
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "chunk_id": "cd40a551db5f50716dc5fe2a235e9dc3cd0347ac1456add07283de29e1a8512a",
+      "chunk_start_byte": 0,
+      "chunk_end_byte": 262,
+      "text": "A 4GOATS player profile is intended to organize sporting information, media and relevant performance content as a digital sports CV. Profile sharing and QR availability require current product confirmation. A profile does not guarantee recruitment or a contract."
+    }
+  ],
+  "generation": {
+    "configured_model": "openai/gpt-oss-20b",
+    "returned_model": "openai/gpt-oss-20b",
+    "request_id": "req_01m8pfvmtcepptqxkvpm328kp7",
+    "system_fingerprint": "fp_feb9b278f1",
+    "prompt_tokens": 1244,
+    "completion_tokens": 175,
+    "total_tokens": 1419,
+    "latency_seconds": 0.7011847080011648,
+    "prompt_version": "4goats/grounded-answer/2",
+    "schema_version": "grounded-claims/1",
+    "prompt": {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  },
+  "resolved_prompts": [
+    {
+      "name": "4goats/grounded-answer",
+      "version": 2,
+      "digest": "b9224d374fede5d77389009381b4e5ed592a51bab085666a2786fe6f8161d4de",
+      "source": "langfuse",
+      "fallback": false
+    }
+  ],
+  "outcome": "answered",
+  "final_answer": "AI player analysis is supplementary feedback and does not constitute an official club, coach, scout, or federation decision, nor does it guarantee recruitment, a trial, or a contract. [1]\n\n[1] general-ai-purpose-en/approved-general-1 [0,327) chunk=4215423feddf5a9fa14afa7e9643cd5ab7a52547a9c33d0136cb4172d9bd2f5b",
+  "clarification": "",
+  "claims": [
+    {
+      "text": "AI player analysis is supplementary feedback and does not constitute an official club, coach, scout, or federation decision, nor does it guarantee recruitment, a trial, or a contract.",
+      "references": [
+        {
+          "document_id": "general-ai-purpose-en",
+          "revision": "approved-general-1",
+          "chunk_id": "4215423feddf5a9fa14afa7e9643cd5ab7a52547a9c33d0136cb4172d9bd2f5b",
+          "quote": "Where AI player analysis is available, its performance observations are supplementary feedback from supported content. They are not an official club, coach, scout or federation decision and do not guarantee recruitment, a trial or a contract.",
+          "quote_start_byte": 0,
+          "quote_end_byte": 242,
+          "chunk_start_byte": 0,
+          "chunk_end_byte": 327
+        }
+      ]
+    }
+  ],
+  "application_exit_code": 0,
+  "elapsed_seconds": 3.912501290000364,
+  "trace_id": "755a7a66a098d2950b8179cc53f68602",
+  "telemetry_status": "ready",
+  "owned_http_closed": true,
+  "http_attempts": 1,
+  "charged_attempts": 1
+}

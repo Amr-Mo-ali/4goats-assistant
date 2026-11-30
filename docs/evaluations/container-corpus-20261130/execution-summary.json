@@ -1,0 +1,21 @@
+{
+  "completed_case_ids": [
+    "wrong-revision-scope",
+    "platform",
+    "discovery-ar",
+    "ai-purpose",
+    "safety-ar",
+    "upload",
+    "troubleshooting-ar",
+    "unsupported-price",
+    "unsupported-support-number",
+    "unsupported-chat",
+    "unsupported-science"
+  ],
+  "skipped_case_ids": [],
+  "reserved_generation_attempts": 10,
+  "actual_http_attempts": 10,
+  "case_reruns": 0,
+  "sdk_and_transport_retries": 0,
+  "minimum_generation_start_interval_seconds": 30
+}
