@@ -1,0 +1,454 @@
+{
+  "schema_version": 1,
+  "raw_sources": {
+    "Backend.md": "3659b72920b795f6d4dd8ebdb1c8dc226e8670ea647cc366b1b93c3f1b6536de",
+    "Flutter.md": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+    "4GOATS_knowledge_base.md": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+    "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200"
+  },
+  "units": [
+    {
+      "source_file": "Backend.md",
+      "source_lines": "1-126",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "not_applicable",
+      "blocker": "Developer commands; no customer troubleshooting; not execution instructions",
+      "publication_approved": false,
+      "id": "backend-developer-playbook"
+    },
+    {
+      "source_file": "Flutter.md",
+      "source_lines": "5-51",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "repository_snapshot_only",
+      "blocker": "Engineering/auth/local-machine history; no store deployment confirmation",
+      "publication_approved": false,
+      "id": "flutter-engineering-report"
+    },
+    {
+      "source_file": "Flutter.md",
+      "source_lines": "80-114",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Needs owner approval and exact platform/release mapping",
+      "publication_approved": false,
+      "id": "flutter-roles"
+    },
+    {
+      "source_file": "Flutter.md",
+      "source_lines": "118-232",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Role gates; required extras; damaged display labels; no action execution",
+      "publication_approved": false,
+      "id": "flutter-navigation"
+    },
+    {
+      "source_file": "Flutter.md",
+      "source_lines": "72-76;139-143;304-308",
+      "proposed_use": "draft_release_scoped_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Conflicts with planned discussion; no current-build verification",
+      "publication_approved": false,
+      "id": "flutter-no-chat"
+    },
+    {
+      "source_file": "Flutter.md",
+      "source_lines": "319-412",
+      "proposed_use": "design_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Proposed contracts are not the current assistant API",
+      "publication_approved": false,
+      "id": "flutter-design-contracts"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "12-54",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Pending vision/name/sport claims; public wording needs approval",
+      "publication_approved": false,
+      "id": "arabic-company-overview"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "58-112",
+      "proposed_use": "hold_conflict",
+      "release_evidence": "unknown",
+      "blocker": "Guardian/coach/role-switching/chat are proposed or conflicting",
+      "publication_approved": false,
+      "id": "arabic-roles-chat"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "116-149;345-363;443-445;463-465",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Planned prices; incomplete entitlements/payment/cancellation/refund approval",
+      "publication_approved": false,
+      "id": "arabic-commercial"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "166-204;255-299",
+      "proposed_use": "draft_review_required",
+      "release_evidence": "unknown",
+      "blocker": "Pending navigation and assumptions repeated without warnings",
+      "publication_approved": false,
+      "id": "arabic-howto-troubleshooting"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "244-251",
+      "proposed_use": "hold_placeholder",
+      "release_evidence": "unknown",
+      "blocker": "No approved support channel or SLA",
+      "publication_approved": false,
+      "id": "arabic-support"
+    },
+    {
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "429-503",
+      "proposed_use": "prompt_and_eval_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Keep instructions/examples outside factual corpus; review contradictions",
+      "publication_approved": false,
+      "id": "arabic-persona-instructions"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "35-177",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Internal draft; owner-discussed context is not live verification",
+      "publication_approved": false,
+      "id": "master-product-vision"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "214-253",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Generic explanation may be usable; metric definitions and support status missing",
+      "publication_approved": false,
+      "id": "master-ai-explanation"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "182-211;276-337",
+      "proposed_use": "hold_planned",
+      "release_evidence": "unknown",
+      "blocker": "Duration/entitlements/challenges/groups/sport coverage not current confirmed facts",
+      "publication_approved": false,
+      "id": "master-planned-features"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "340-391",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Current commercial/privacy/guardian/deletion policy missing",
+      "publication_approved": false,
+      "id": "master-commercial-privacy"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "394-452",
+      "proposed_use": "draft_support_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Review safe general guidance and approved escalation; no destructive first steps",
+      "publication_approved": false,
+      "id": "master-troubleshooting"
+    },
+    {
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "519-758",
+      "proposed_use": "editorial_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Separate policy candidates, taxonomies, internal notes and authoring guidance from factual evidence",
+      "publication_approved": false,
+      "id": "master-instructions-owner-notes"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "company-overview-ar",
+      "title": "نبذة عن 4GOATS",
+      "content": "مسودة للمراجعة، ليست معلومة معتمدة للنشر. تصف المادة الأولية 4GOATS كمنصة سعودية للتواصل الرياضي وعرض المواهب والملفات الرياضية. صياغة الرؤية، الرياضات المدعومة، وروابط التحميل تحتاج اعتماداً والتحقق من الإصدار الحالي.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 3,
+          "last_line": 7
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 12,
+          "last_line": 54
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications.",
+        "Restored intended Arabic derivative in UTF-8 after shell encoding corruption; raw bytes unchanged."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "inherited_pending",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "product-positioning",
+      "title": "4GOATS product positioning",
+      "content": "Internal draft for review: 4GOATS is described as a sports platform for presenting profiles and performance content and supporting talent discovery. The vision includes multiple sports; feature availability varies by release. Visibility does not guarantee a club trial, recruitment, or a contract.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 7,
+          "last_line": 31
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 35,
+          "last_line": 84
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 456,
+          "last_line": 479
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "mobile-roles-snapshot",
+      "title": "Mobile roles in the reported repository snapshot",
+      "content": "Historical repository snapshot only: the report describes user, player, club, scout, and agent roles in 0.0.10+5 at commit 8812e8086b. It reports one role per account and no role-switcher UI. Store/Shorebird deployment was not established. This is not current-release confirmation and cannot enforce role eligibility in the assistant.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 80,
+          "last_line": 114
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "held",
+      "blockers": [
+        "release_mapping_unknown",
+        "role_context_unenforced",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "mobile-packages-navigation",
+      "title": "Packages navigation in the reported repository snapshot",
+      "content": "Historical repository snapshot only: the report describes Profile -> Features -> Packages for player, club, scout, and agent accounts, with a required RoleEnum route extra. It excludes fan/user accounts. Prices are dynamic, not static documentation. The assistant does not execute navigation. Role and deployed platform/release mapping require confirmation before any customer use.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 118,
+          "last_line": 143
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 200,
+          "last_line": 214
+        }
+      ],
+      "transformations": [
+        "English derivative of existing English route descriptions; damaged raw Arabic not repaired or re-encoded."
+      ],
+      "reviewer": null,
+      "review_status": "held",
+      "blockers": [
+        "role_context_unenforced",
+        "release_mapping_unknown",
+        "damaged_labels",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "mobile-chat-snapshot",
+      "title": "Direct chat conflict",
+      "content": "Historical repository snapshot only: the Flutter report for 0.0.10+5 says there is no in-app direct chat UI. Other sources discuss messaging and groups as plans or proposals. Neither establishes current deployed behavior; resolve the conflict and exact platform/release before customer publication.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 72,
+          "last_line": 76
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 139,
+          "last_line": 143
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 304,
+          "last_line": 308
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 290,
+          "last_line": 306
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 100,
+          "last_line": 102
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "held",
+      "blockers": [
+        "cross_source_conflict",
+        "release_mapping_unknown",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "ai-analysis-purpose",
+      "title": "AI analysis purpose and limits",
+      "content": "Internal draft for review: AI performance analysis is described as supplementary feedback from supported content, not an official club, scout, coaching, federation, or medical judgment. It cannot guarantee discovery, contact, trials, or a contract. Current sports support, availability, and metric definitions remain unconfirmed.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 7,
+          "last_line": 31
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 214,
+          "last_line": 253
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "owner_approval",
+        "metric_definitions_unknown",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "ai-score-context",
+      "title": "Context for AI measurements",
+      "content": "Internal draft for review: video quality, lighting, camera angle, visible actions, duration, and model criteria may affect AI observations. Exact metrics and score scales require confirmed definitions. This guidance cannot explain an actual user's score or inspect their video, and promises no score or recruitment outcome.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 214,
+          "last_line": 253
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "inherited_pending",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "safe-troubleshooting",
+      "title": "Safe general troubleshooting",
+      "content": "Internal draft for review: describe the attempted action and observed error; check connectivity, close and reopen the app, and check for an update. A single retry may be suitable only when safe; avoid repeated payments or uploads. Do not clear data, uninstall, or reset an account as a first step where data loss is possible. Persistent problems need a reviewed support route; no contact address or response deadline is approved here.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 394,
+          "last_line": 435
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "support_workflow_unknown",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "notification-troubleshooting",
+      "title": "Notification troubleshooting",
+      "content": "Internal draft for review: identify which notification is missing and the device/app version, then check device notification permissions and connectivity. Exact app settings and notification categories require release confirmation. No account lookup or settings change is performed by this assistant.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 441,
+          "last_line": 452
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications."
+      ],
+      "reviewer": null,
+      "review_status": "pending",
+      "blockers": [
+        "owner_approval",
+        "release_mapping_unknown"
+      ]
+    }
+  ]
+}

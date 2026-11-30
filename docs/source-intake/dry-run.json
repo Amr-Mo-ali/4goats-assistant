@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "raw_verified": [
+    "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+    "4GOATS_knowledge_base.md",
+    "Backend.md",
+    "Flutter.md"
+  ],
+  "duplicate_sources": [],
+  "units": [
+    {
+      "id": "backend-developer-playbook",
+      "source_file": "Backend.md",
+      "source_lines": "1-126",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "not_applicable",
+      "blocker": "Developer commands; no customer troubleshooting; not execution instructions",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-engineering-report",
+      "source_file": "Flutter.md",
+      "source_lines": "5-51",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "repository_snapshot_only",
+      "blocker": "Engineering/auth/local-machine history; no store deployment confirmation",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-roles",
+      "source_file": "Flutter.md",
+      "source_lines": "80-114",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Needs owner approval and exact platform/release mapping",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-navigation",
+      "source_file": "Flutter.md",
+      "source_lines": "118-232",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Role gates; required extras; damaged display labels; no action execution",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-no-chat",
+      "source_file": "Flutter.md",
+      "source_lines": "72-76;139-143;304-308",
+      "proposed_use": "draft_release_scoped_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Conflicts with planned discussion; no current-build verification",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-design-contracts",
+      "source_file": "Flutter.md",
+      "source_lines": "319-412",
+      "proposed_use": "design_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Proposed contracts are not the current assistant API",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-company-overview",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "12-54",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Pending vision/name/sport claims; public wording needs approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-roles-chat",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "58-112",
+      "proposed_use": "hold_conflict",
+      "release_evidence": "unknown",
+      "blocker": "Guardian/coach/role-switching/chat are proposed or conflicting",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-commercial",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "116-149;345-363;443-445;463-465",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Planned prices; incomplete entitlements/payment/cancellation/refund approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-howto-troubleshooting",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "166-204;255-299",
+      "proposed_use": "draft_review_required",
+      "release_evidence": "unknown",
+      "blocker": "Pending navigation and assumptions repeated without warnings",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-support",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "244-251",
+      "proposed_use": "hold_placeholder",
+      "release_evidence": "unknown",
+      "blocker": "No approved support channel or SLA",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-persona-instructions",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "429-503",
+      "proposed_use": "prompt_and_eval_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Keep instructions/examples outside factual corpus; review contradictions",
+      "publication_approved": false
+    },
+    {
+      "id": "master-product-vision",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "35-177",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Internal draft; owner-discussed context is not live verification",
+      "publication_approved": false
+    },
+    {
+      "id": "master-ai-explanation",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "214-253",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Generic explanation may be usable; metric definitions and support status missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-planned-features",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "182-211;276-337",
+      "proposed_use": "hold_planned",
+      "release_evidence": "unknown",
+      "blocker": "Duration/entitlements/challenges/groups/sport coverage not current confirmed facts",
+      "publication_approved": false
+    },
+    {
+      "id": "master-commercial-privacy",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "340-391",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Current commercial/privacy/guardian/deletion policy missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-troubleshooting",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "394-452",
+      "proposed_use": "draft_support_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Review safe general guidance and approved escalation; no destructive first steps",
+      "publication_approved": false
+    },
+    {
+      "id": "master-instructions-owner-notes",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "519-758",
+      "proposed_use": "editorial_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Separate policy candidates, taxonomies, internal notes and authoring guidance from factual evidence",
+      "publication_approved": false
+    }
+  ],
+  "drafts": [
+    {
+      "id": "company-overview-ar",
+      "digest": "a7fc895a5357ff4fe86dc0208c44cc142f8dc2b04a37c617460e69d921a6cab2",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "inherited_pending",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "product-positioning",
+      "digest": "34fd025e17aab14a6b9abfc0c2e1c82fda62de6af9ee84b8c10eddaf445836d5",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "mobile-roles-snapshot",
+      "digest": "fb5b3b995dc276c35342594292cd45ff183ca97fbf1fefbe23122cff0428dc4d",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "release_mapping_unknown",
+        "role_context_unenforced",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "mobile-packages-navigation",
+      "digest": "926b4e55cf95a49919dd13adfa08794d5f9fbfd45219bf9bf36d8d2a2c9ee865",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "role_context_unenforced",
+        "release_mapping_unknown",
+        "damaged_labels",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "mobile-chat-snapshot",
+      "digest": "947eced62cc8531d7e19bd652fce14f0416c8f5f6790039fd898765ced495a4f",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "cross_source_conflict",
+        "release_mapping_unknown",
+        "owner_approval"
+      ]
+    },
+    {
+      "id": "ai-analysis-purpose",
+      "digest": "296db8e922aefb8242456ef81fee500485c1a1f6036b755738ed7827205d6606",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "owner_approval",
+        "metric_definitions_unknown",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "ai-score-context",
+      "digest": "e17464caa6506411703c19e7b57616e2b8c4120f9f0bcd49b83235340a66c900",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "inherited_pending",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "safe-troubleshooting",
+      "digest": "17d34759a42e56638166072bc5a956e7a77f6791a3c6ac7993d3c567bf3fd133",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "support_workflow_unknown",
+        "owner_approval",
+        "applicability_unknown"
+      ]
+    },
+    {
+      "id": "notification-troubleshooting",
+      "digest": "6c5491fcf29c60a0c1fe9ef1890a115c043abdcb710f24491b72f1a169cc9247",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "owner_approval",
+        "release_mapping_unknown"
+      ]
+    }
+  ],
+  "published": 0,
+  "database_access": false
+}

@@ -212,12 +212,7 @@ def evaluate_live(args: argparse.Namespace, key: str, telemetry: Telemetry) -> i
                         }
                         for source in answer.evidence.sources
                     ],
-                    generation=None
-                    if answer.generation is None
-                    else {
-                        name: getattr(answer.generation, name)
-                        for name in answer.generation.__dataclass_fields__
-                    },
+                    generation=None if answer.generation is None else asdict(answer.generation),
                 )
             except (
                 AnswerError,

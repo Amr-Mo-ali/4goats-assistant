@@ -3,6 +3,7 @@
 import hashlib
 import importlib
 import os
+from dataclasses import replace
 from threading import Lock
 from typing import Any
 
@@ -18,6 +19,10 @@ def project_tracing_values(*, project_env: bool = False) -> dict[str, str]:
     """Read only this project's allowlisted configuration, never another project's keys."""
     names = {
         "FOURGOATS_TRACING_ENABLED",
+        "FOURGOATS_PROMPT_SOURCE",
+        "FOURGOATS_PROMPT_NAME",
+        "FOURGOATS_PROMPT_LABEL",
+        "FOURGOATS_PROMPT_VERSION",
         "LANGFUSE_PUBLIC_KEY",
         "LANGFUSE_SECRET_KEY",
         "LANGFUSE_BASE_URL",
@@ -53,6 +58,7 @@ def create_telemetry(
     config: TracingConfig | None = None,
     exporter: Any = None,
     environment: str | None = None,
+    prompt_management: bool = False,
 ) -> Telemetry:
     """Validate tracing settings, with an optional owning application's environment."""
     try:
@@ -74,11 +80,22 @@ def create_telemetry(
         if environment is not None:
             values["FOURGOATS_ENVIRONMENT"] = environment
         config = TracingConfig.from_mapping(values)
-        if not config.enabled:
+        tracing_enabled = config.enabled
+        if prompt_management and not tracing_enabled:
+            # Validate project credentials/server through the existing single validator.
+            config = replace(
+                TracingConfig.from_mapping(values | {"FOURGOATS_TRACING_ENABLED": "true"}),
+                enabled=False,
+            )
+        if not config.enabled and not prompt_management:
             return Telemetry(config)
-        if exporter is None and any(
-            os.environ.get(name)
-            for name in ("OTEL_EXPORTER_OTLP_HEADERS", "OTEL_EXPORTER_OTLP_TRACES_HEADERS")
+        if (
+            config.enabled
+            and exporter is None
+            and any(
+                os.environ.get(name)
+                for name in ("OTEL_EXPORTER_OTLP_HEADERS", "OTEL_EXPORTER_OTLP_TRACES_HEADERS")
+            )
         ):
             # The pinned exporter merges ambient headers even with explicit project headers.
             raise TracingConfigurationError("unsupported_otel_headers")

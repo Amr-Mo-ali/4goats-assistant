@@ -53,3 +53,60 @@ def test_live_cap_counts_every_attempt_without_repair_calls() -> None:
     with pytest.raises(answer_evaluation.LiveCallBudgetExceeded):
         capped.generate(context)
     assert capped.calls == len(provider.calls) == 2
+
+
+def test_evaluation_report_serializes_exact_prompt_provenance(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import argparse
+    from collections.abc import Iterator
+    from contextlib import contextmanager
+    from dataclasses import replace
+    from types import SimpleNamespace
+
+    from fourgoats_assistant.modules.answering.api import (
+        BundledPromptProvider,
+        GroundedAnswerService,
+    )
+    from fourgoats_assistant.observability.contracts import NO_TELEMETRY
+    from scripts import retrieval_evaluation
+    from tests import postgres_support
+
+    request, reader, retriever = setup_answer()
+    answer = GroundedAnswerService(retriever, reader, ProviderDouble()).answer(request)
+    answer = replace(
+        answer,
+        generation=replace(answer.generation, prompt=BundledPromptProvider().resolve().identity),
+    )
+
+    @contextmanager
+    def catalog() -> Iterator[object]:
+        yield SimpleNamespace(compare_exchange=lambda *args: True)
+
+    monkeypatch.setattr(postgres_support, "isolated_catalog", catalog)
+    # This test isolates report serialization; frozen artifact parity is a separate check.
+    monkeypatch.setattr(answer_evaluation, "frozen_inputs", retrieval_evaluation.corpus)
+    monkeypatch.setattr(answer_evaluation, "PostgresChunkSetCatalog", lambda value: object())
+    monkeypatch.setattr(
+        answer_evaluation,
+        "ChunkIngestionService",
+        lambda value: SimpleNamespace(ingest=lambda *args, **kwargs: None),
+    )
+    monkeypatch.setattr(answer_evaluation, "compose_retriever", lambda *args, **kwargs: retriever)
+    monkeypatch.setattr(
+        answer_evaluation,
+        "GroundedAnswerService",
+        lambda *args, **kwargs: SimpleNamespace(answer=lambda req: answer),
+    )
+    output = tmp_path / "synthetic-report.md"
+    assert (
+        answer_evaluation.evaluate_live(
+            argparse.Namespace(backend="bm25", max_calls=4, output=output),
+            "unused-synthetic-key",
+            NO_TELEMETRY,
+        )
+        == 0
+    )
+    report = output.read_text(encoding="utf-8")
+    assert '"source": "bundled"' in report
+    assert answer.generation.prompt.digest in report

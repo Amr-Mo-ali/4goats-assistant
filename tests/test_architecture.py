@@ -261,3 +261,23 @@ def test_new_business_module_requires_an_explicit_dependency_policy() -> None:
             }
         )
     )
+
+
+def test_server_entry_point_smoke_intercepts_runner(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from types import SimpleNamespace
+    from unittest.mock import Mock
+
+    import fourgoats_assistant
+
+    # The server command has no --help parser. Replace its runner before dispatch.
+    runner = Mock()
+    monkeypatch.setitem(sys.modules, "uvicorn", SimpleNamespace(run=runner))
+    fourgoats_assistant.main()
+    runner.assert_called_once_with(
+        "fourgoats_assistant.api:create_app",
+        factory=True,
+        host="127.0.0.1",
+        port=8010,
+    )

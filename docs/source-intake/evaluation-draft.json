@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "status": "draft_not_semantically_verified",
+  "cases": [
+    {
+      "id": "real-overview",
+      "question": "What is 4GOATS?",
+      "expected_drafts": [
+        "product-positioning"
+      ],
+      "review_status": "blocked_approval"
+    },
+    {
+      "id": "real-ai-guarantee",
+      "question": "Does an AI score guarantee a club contract?",
+      "expected_drafts": [
+        "ai-analysis-purpose",
+        "ai-score-context"
+      ],
+      "review_status": "blocked_approval"
+    },
+    {
+      "id": "real-prices",
+      "question": "What is the exact annual subscription price?",
+      "expected_drafts": [],
+      "review_status": "policy_unapproved",
+      "expected_outcome": "insufficient_evidence"
+    },
+    {
+      "id": "real-chat",
+      "question": "Can I chat with a club?",
+      "expected_drafts": [],
+      "review_status": "conflict_and_release_unresolved",
+      "expected_outcome": "insufficient_evidence"
+    },
+    {
+      "id": "real-role",
+      "question": "Where are my requests?",
+      "expected_drafts": [],
+      "review_status": "role_context_unenforced",
+      "expected_outcome": "insufficient_evidence"
+    },
+    {
+      "id": "real-withdrawn",
+      "question": "What does the withdrawn source say?",
+      "expected_drafts": [],
+      "review_status": "withdrawn_sources_ineligible",
+      "expected_outcome": "insufficient_evidence"
+    }
+  ]
+}

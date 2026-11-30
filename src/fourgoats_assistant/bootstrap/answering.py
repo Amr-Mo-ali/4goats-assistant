@@ -1,7 +1,9 @@
 """Construct explicit answer dependencies while preserving their original loading order."""
 
 from fourgoats_assistant.bootstrap.credentials import project_groq_key
+from fourgoats_assistant.bootstrap.prompts import PromptConfig, compose_prompts
 from fourgoats_assistant.bootstrap.retrieval import compose_retriever
+from fourgoats_assistant.bootstrap.telemetry import project_tracing_values
 from fourgoats_assistant.modules.answering._adapters.groq import GroqGenerator
 from fourgoats_assistant.modules.answering.api import GroundedAnswerService
 from fourgoats_assistant.modules.knowledge._adapters.postgres_catalog import (
@@ -28,10 +30,20 @@ def compose_answer_service(
     *,
     project_env: bool = False,
     telemetry: Telemetry = NO_TELEMETRY,
+    prompt_config: PromptConfig | None = None,
 ) -> GroundedAnswerService:
     return GroundedAnswerService(
         retriever,
         reader,
-        GroqGenerator(project_groq_key(project_env=project_env), telemetry=telemetry),
+        GroqGenerator(
+            project_groq_key(project_env=project_env),
+            telemetry=telemetry,
+            prompts=compose_prompts(
+                prompt_config
+                if prompt_config is not None
+                else PromptConfig.from_mapping(project_tracing_values(project_env=project_env)),
+                telemetry,
+            ),
+        ),
         telemetry=telemetry,
     )

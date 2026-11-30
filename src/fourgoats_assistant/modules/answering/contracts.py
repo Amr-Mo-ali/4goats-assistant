@@ -1,5 +1,6 @@
 """Immutable answer boundaries and bounded, provenance-checked structured claims."""
 
+import hashlib
 import json
 import re
 from dataclasses import dataclass, field
@@ -162,6 +163,7 @@ class GenerationMetadata:
     latency_seconds: float
     prompt_version: str = "grounded-answer/1"
     schema_version: str = "grounded-claims/1"
+    prompt: "PromptIdentity | None" = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -281,3 +283,88 @@ class GenerationRefused(AnswerError):
 
 class GenerationProviderFailure(AnswerError):
     message = "Groq provider operation failed"
+
+
+class PromptUnavailable(AnswerError):
+    message = "managed prompt unavailable"
+
+
+@dataclass(frozen=True, slots=True)
+class PromptIdentity:
+    name: str
+    version: int | None
+    digest: str
+    source: Literal["bundled", "langfuse"]
+    fallback: bool = False
+
+    def __post_init__(self) -> None:
+        if (
+            type(self.name) is not str
+            or re.fullmatch(r"[A-Za-z0-9_./-]{1,120}", self.name) is None
+            or type(self.digest) is not str
+            or re.fullmatch(r"[0-9a-f]{64}", self.digest) is None
+            or self.source not in ("bundled", "langfuse")
+            or type(self.fallback) is not bool
+            or (
+                self.source == "langfuse"
+                and (type(self.version) is not int or self.version < 1 or self.fallback)
+            )
+            or (self.source == "bundled" and self.version is not None)
+        ):
+            raise PromptUnavailable()
+
+
+@dataclass(frozen=True, slots=True)
+class PromptMessage:
+    role: Literal["system", "user"]
+    content: str = field(repr=False)
+
+
+@dataclass(frozen=True, slots=True)
+class PromptSnapshot:
+    messages: tuple[PromptMessage, ...] = field(repr=False)
+    identity: PromptIdentity
+
+    def __post_init__(self) -> None:
+        if (
+            not isinstance(self.identity, PromptIdentity)
+            or type(self.messages) is not tuple
+            or len(self.messages) != 2
+            or any(
+                not isinstance(m, PromptMessage)
+                or type(m.content) is not str
+                or not m.content
+                or len(m.content) > 16000
+                for m in self.messages
+            )
+            or tuple(m.role for m in self.messages) != ("system", "user")
+        ):
+            raise PromptUnavailable()
+        system, user = (m.content for m in self.messages)
+        # This contract supports exactly one pre-serialized data variable, no placeholders.
+        remaining = user.replace("{{request_json}}", "", 1)
+        if (
+            user.count("{{request_json}}") != 1
+            or any(marker in system + remaining for marker in ("{{", "}}"))
+            or prompt_digest(self.messages) != self.identity.digest
+        ):
+            raise PromptUnavailable()
+
+    def compile(self, request_json: str) -> list[dict[str, str]]:
+        # Single pass: inserted user/evidence strings are never templated again.
+        return [
+            {"role": m.role, "content": m.content.replace("{{request_json}}", request_json)}
+            for m in self.messages
+        ]
+
+
+def prompt_digest(messages: tuple[PromptMessage, ...]) -> str:
+    payload = json.dumps(
+        [{"role": m.role, "content": m.content} for m in messages],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    )
+    try:
+        return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+    except UnicodeError:
+        raise PromptUnavailable() from None

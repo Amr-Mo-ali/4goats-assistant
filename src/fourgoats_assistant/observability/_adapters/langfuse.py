@@ -150,7 +150,7 @@ class LangfuseBackend:
         )
         httpx = importlib.import_module("httpx")
         self.http = httpx.Client(timeout=5.0, trust_env=False, follow_redirects=False)
-        if exporter is None:
+        if config.enabled and exporter is None:
             otlp = importlib.import_module("opentelemetry.exporter.otlp.proto.http.trace_exporter")
             transport = importlib.import_module("opentelemetry.exporter.otlp.proto.http")
             requests = importlib.import_module("requests")
@@ -174,7 +174,7 @@ class LangfuseBackend:
                 session=session,
                 max_request_size=512_000,
             )
-        self.exporter = ExportGuard(self, exporter)
+        self.exporter = ExportGuard(self, exporter) if config.enabled else None
         try:
             self.client = langfuse.Langfuse(
                 public_key=config.public_key,
@@ -182,7 +182,7 @@ class LangfuseBackend:
                 base_url=config.base_url,
                 environment=config.environment,
                 release=config.release,
-                tracing_enabled=True,
+                tracing_enabled=config.enabled,
                 debug=False,
                 timeout=5,
                 httpx_client=self.http,
@@ -198,6 +198,17 @@ class LangfuseBackend:
         except Exception:
             self.shutdown()
             raise
+
+    def link_prompt(self, span: Any, name: str, version: int) -> None:
+        # The SDK only reads identity from this object. No label lookup or user data.
+        model = importlib.import_module("langfuse.model")
+        api = importlib.import_module("langfuse.api")
+        reference = model.ChatPromptClient(
+            api.Prompt_Chat(
+                name=name, version=version, prompt=[], config={}, labels=[], tags=[], type="chat"
+            )
+        )
+        span.update(prompt=reference)
 
     def exclude_secret(self, secret: str) -> None:
         self.secrets += (secret,)
@@ -226,6 +237,12 @@ class LangfuseBackend:
                 clean[key] = value
             elif key == "langfuse.observation.model.name" and type(value) is str:
                 clean[key] = clean_identifier(value, self.secrets)
+            elif key == "langfuse.observation.prompt.name" and name == "generate-answer":
+                if type(value) is str:
+                    clean[key] = clean_identifier(value, self.secrets)
+            elif key == "langfuse.observation.prompt.version" and name == "generate-answer":
+                if type(value) is int and value > 0:
+                    clean[key] = value
             elif key == "langfuse.observation.usage_details":
                 usage = json.loads(value)
                 if isinstance(usage, dict):

@@ -11,7 +11,8 @@ from fourgoats_assistant.bootstrap.answering import (
     compose_answer_service,
 )
 from fourgoats_assistant.bootstrap.paths import PROJECT_ROOT
-from fourgoats_assistant.bootstrap.telemetry import create_telemetry
+from fourgoats_assistant.bootstrap.prompts import PromptConfig
+from fourgoats_assistant.bootstrap.telemetry import create_telemetry, project_tracing_values
 from fourgoats_assistant.modules.answering.api import render_answer
 from fourgoats_assistant.modules.answering.contracts import (
     AnswerError,
@@ -67,7 +68,12 @@ def main() -> int:
         ):
             raise InvalidAnswerInput()
         scope = RevisionScope(tuple(RevisionIdentity(**item) for item in identities))
-        telemetry = create_telemetry(project_env=args.project_env)
+        prompt_config = PromptConfig.from_mapping(
+            project_tracing_values(project_env=args.project_env)
+        )
+        telemetry = create_telemetry(
+            project_env=args.project_env, prompt_management=prompt_config.source == "langfuse"
+        )
         if telemetry.status not in ("disabled", "ready"):
             print("Tracing disabled: " + telemetry.status, file=sys.stderr)
         retriever, reader = compose_answer_dependencies(
@@ -84,7 +90,11 @@ def main() -> int:
             args.language,
         )
         answer = compose_answer_service(
-            retriever, reader, project_env=args.project_env, telemetry=telemetry
+            retriever,
+            reader,
+            project_env=args.project_env,
+            telemetry=telemetry,
+            prompt_config=prompt_config,
         ).answer(request)
         print(render_answer(answer))
         return 0

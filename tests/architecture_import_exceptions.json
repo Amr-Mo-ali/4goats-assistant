@@ -111,5 +111,9 @@
   "tests/postgres/test_storage.py": [
     "fourgoats_assistant.modules.knowledge._adapters.postgres_catalog",
     "fourgoats_assistant.modules.knowledge._adapters.schema"
+  ],
+  "tests/observability/test_managed_prompts.py": [
+    "fourgoats_assistant.modules.answering._adapters.langfuse_prompts",
+    "fourgoats_assistant.modules.answering._adapters.groq"
   ]
 }

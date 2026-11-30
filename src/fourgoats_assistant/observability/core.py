@@ -55,6 +55,22 @@ class Observation:
             except Exception:
                 self.owner.status = "telemetry_failure"
 
+    def prompt(
+        self, *, name: str, version: int | None, digest: str, source: str, fallback: bool
+    ) -> None:
+        self.annotate(
+            prompt_name=name,
+            prompt_numeric_version=version,
+            prompt_hash=digest,
+            prompt_source=source,
+            prompt_fallback=fallback,
+        )
+        if self.span is not None and source == "langfuse" and version is not None:
+            try:
+                self.owner.backend.link_prompt(self.span, name, version)
+            except Exception:
+                self.owner.status = "telemetry_failure"
+
     def generation(self, metadata: "GenerationMetadataView") -> None:
         self.annotate(
             provider="groq",
@@ -172,7 +188,7 @@ class Telemetry:
         self, name: str, kind: Kind = "span", *, root: bool = False, **metadata: Scalar | None
     ) -> Observation:
         operation = Observation(self)
-        if self.backend is None or name not in OPERATIONS:
+        if self.backend is None or not self.config.enabled or name not in OPERATIONS:
             return operation
         try:
             initial = {

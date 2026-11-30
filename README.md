@@ -244,3 +244,11 @@ RAG من الوثائق يشرح معنى الخطأ والحلول الموثق
 - [uv: project workflow and lockfile](https://docs.astral.sh/uv/guides/projects/)
 - [FastAPI testing](https://fastapi.tiangolo.com/tutorial/testing/)
 - [Python dataclasses](https://docs.python.org/3.12/library/dataclasses.html)
+
+
+## Optional managed prompts and reviewed source drafts
+
+The answer CLI can resolve an explicit Langfuse chat label or numeric version while
+tracing remains independently disabled. The default stays the exact bundled baseline.
+See [configuration, fallback, lifecycle and source approval rules](docs/managed-prompts-and-intake.md).
+Prepared customer sources are blocked drafts, not published retrieval knowledge.

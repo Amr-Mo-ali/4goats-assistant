@@ -50,6 +50,11 @@ METADATA = frozenset(
         "system_fingerprint",
         "provider_latency_ms",
         "prompt_version",
+        "prompt_name",
+        "prompt_numeric_version",
+        "prompt_hash",
+        "prompt_source",
+        "prompt_fallback",
         "schema_version",
         "cost_status",
     }
@@ -59,6 +64,7 @@ METADATA = frozenset(
 ERRORS = frozenset(
     {
         "InvalidAnswerInput",
+        "PromptUnavailable",
         "ContextBudgetExceeded",
         "InvalidGeneration",
         "EvidenceChanged",
