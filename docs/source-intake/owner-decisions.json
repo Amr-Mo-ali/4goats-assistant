@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "content_owner_and_approver": "Amr Mohamed",
+  "authorization_ref": "user-authorization-2026-11-30-general-material",
+  "authorization_scope": "Curate and ingest clear supported customer-facing general knowledge; Android/iOS/web version-independent where genuinely general.",
+  "review_field_meaning": "Approving owner under the supplied delegation; not a claim of separate manual translation certification.",
+  "publisher_authority": "Existing trusted PublicationAuthorization and configured actor; ownership metadata grants no permission.",
+  "raw_sources": "Original filenames/digests/line mappings remain in curated-corpus.json; raw originals unchanged.",
+  "source_attribution": {
+    "Backend.md": "User-supplied backend-team developer playbook; internal only.",
+    "Flutter.md": "User-supplied Flutter-team reported repository snapshot.",
+    "4GOATS_knowledge_base.md": "User-supplied product knowledge; original individual author not independently established.",
+    "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md": "User-supplied product/CEO discussion knowledge; original individual author not independently established."
+  },
+  "original_nine_draft_disposition": {
+    "company-overview-ar": "Ready general platform description and objective derivatives; launch/download/name-number/pending vision claims held separately.",
+    "product-positioning": "Ready general platform/sports/audience/profile/CV/discovery topics; current release or entitlement claims excluded.",
+    "mobile-roles-snapshot": "Owner recorded; held for exact platform/release mapping and role-context enforcement. General intended audiences are separately ready.",
+    "mobile-packages-navigation": "Owner recorded; held for platform/release, role context and damaged/current labels.",
+    "mobile-chat-snapshot": "Owner recorded; held for cross-source chat conflict and exact release applicability.",
+    "ai-analysis-purpose": "Ready conditional general AI purpose/limits; metric definitions and current sport/release availability held.",
+    "ai-score-context": "Ready general recording/input-quality caveats; score scales, individual explanations and release-specific behavior held.",
+    "safe-troubleshooting": "Ready separate safe troubleshooting, crash, missing feature, profile save, upload, analysis, QR, sign-in and report topics; support contacts/policies held.",
+    "notification-troubleshooting": "Ready generic permission/connectivity guidance; exact menus/categories/release settings unconfirmed."
+  },
+  "remaining_section_decisions": [
+    {
+      "source": "Backend.md:1-126",
+      "decision": "internal_only",
+      "reason": "Developer commands and repository instructions, no customer support facts."
+    },
+    {
+      "source": "Flutter.md:5-51",
+      "decision": "internal_only",
+      "reason": "Engineering, authentication and local-machine history."
+    },
+    {
+      "source": "Flutter.md:63-232",
+      "decision": "blocked_missing_release_applicability",
+      "reason": "Historical mobile feature/route snapshot; exact platform/client-version mapping and enforceable role context absent. Never web navigation."
+    },
+    {
+      "source": "Flutter.md:239-318",
+      "decision": "editorial_evaluation_reference_only",
+      "reason": "Example scenarios, damaged labels, proposed outputs; no automatic factual publication."
+    },
+    {
+      "source": "Flutter.md:319-412",
+      "decision": "internal_editorial",
+      "reason": "Proposed schemas/rules are not the current assistant contract."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:12-76,303-340",
+      "decision": "split",
+      "reason": "Clear general description/GOAT terminology/market/objective separated from pending current availability, sports coverage, roles, links, age and pricing."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:80-204",
+      "decision": "blocked_facts_or_applicability",
+      "reason": "Pending specific features/commercial promises/navigation. FAQ repeats inherit the same limits."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:208-251,365-425",
+      "decision": "split",
+      "reason": "General anti-fraud/security/community and content advice ready; age/privacy/contacts/reporting paths and promises held."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:255-299",
+      "decision": "split",
+      "reason": "Only qualified safe troubleshooting survives; destructive reinstall/data-safety promises, refund guarantees and unclear recovery/menu assumptions excluded."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:429-503",
+      "decision": "internal_editorial",
+      "reason": "Conversation examples and system policy are not factual retrieval evidence."
+    },
+    {
+      "source": "4GOATS_knowledge_base.md:507-518",
+      "decision": "split",
+      "reason": "GOAT/profile/scout/trial definitions ready; verification-badge promises and age-policy inference excluded."
+    },
+    {
+      "source": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md:35-177,214-275,394-518",
+      "decision": "split",
+      "reason": "Clear general/conditional context and advice ready; specific fields, QR guarantees, metrics and release promises held."
+    },
+    {
+      "source": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md:182-211,276-391",
+      "decision": "blocked_specific_unconfirmed_facts",
+      "reason": "Entitlements/durations, challenges/prizes, groups, sports feature availability and current commercial/privacy/minor/deletion policies unconfirmed."
+    },
+    {
+      "source": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md:519-758",
+      "decision": "internal_editorial",
+      "reason": "Persona/policy instructions, taxonomy/schema, owner notes and authoring advice excluded."
+    }
+  ],
+  "persistent_target_decision": {
+    "configured_category": "not_explicitly_designated",
+    "persistent_writes_permitted": false,
+    "verification_target": "task-owned disposable loopback native PostgreSQL only"
+  },
+  "approval_record": "publication-plan.json",
+  "effective_time_policy": "Each approved artifact's initial effective_from is recorded once. Retry must reuse exact metadata/content. Later changes require a new immutable revision and fresh trusted owner decision."
+}

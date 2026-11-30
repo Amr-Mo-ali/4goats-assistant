@@ -1,0 +1,98 @@
+{
+  "disposable": {
+    "passed": true,
+    "project": "fourgoats-setup-test-d17aed44970d",
+    "run_id": "d17aed44970d44d6b0b4ba42c21cc6fd",
+    "target_category": "disposable_container_verification",
+    "stages": [
+      "Compose validation",
+      "Build test image",
+      "Build integration image",
+      "Offline integration imports",
+      "Linux pure suite",
+      "Start owned PostgreSQL",
+      "Core non-root and SDK-free imports",
+      "Help fourgoats-answer",
+      "Help fourgoats-catalog-schema",
+      "Help fourgoats-intake",
+      "Optional liveness HTTP",
+      "Stop HTTP gracefully",
+      "No implicit application schema",
+      "Source-verified dry run",
+      "Explicit schema initialization",
+      "Schema initialization retry",
+      "Publish approved 38",
+      "Retry exact publication",
+      "Verify persisted bindings",
+      "Persisted BM25 evaluation",
+      "PostgreSQL contract suite",
+      "Recreate database container",
+      "Verify persistence after recreation",
+      "Evaluate after recreation"
+    ],
+    "resources_cleaned": true,
+    "error_type": null,
+    "provider_export_requests": 0
+  },
+  "development": {
+    "passed": true,
+    "target_category": "local_development_intake",
+    "project": "fourgoats-setup-dev",
+    "database": "fourgoats_intake",
+    "schema": "fourgoats_publications",
+    "volume": "fourgoats-setup-dev_pgdata",
+    "published_and_ingested": 38,
+    "revision": "approved-general-1",
+    "owner": "Amr Mohamed",
+    "actor": "local-intake-publisher",
+    "idempotent_retry_metadata_and_audit": true,
+    "recreation_preserved_all_identities_and_audit": true,
+    "evaluation_cases": 47,
+    "supported_mean_recall_at_3": 1.0,
+    "unsupported_false_matches": 4,
+    "database_host_ports": [],
+    "running_services": [
+      "db"
+    ],
+    "stages": [
+      "Validate explicit development configuration",
+      "Start designated development database",
+      "Source-verified development dry run",
+      "Explicit development schema initialization",
+      "Idempotent development schema initialization",
+      "Publish approved development corpus",
+      "Verify original development bindings",
+      "Retry frozen development publication",
+      "Verify exact retry metadata and audit",
+      "Development BM25 evaluation",
+      "Recreate persistent development container",
+      "Verify development persistence",
+      "Evaluate recreated development database"
+    ],
+    "provider_export_requests": 0
+  },
+  "images": {
+    "core": {
+      "python": "3.12.13",
+      "uid": 10001,
+      "image_id": "sha256:b75317bb52896e5b32d6a4c72cd1e8ad05126c6921a9079da17e093ee26bd418",
+      "all_installed_versions_match_lock": true,
+      "distribution_count": 16,
+      "source_files_match_candidate": true,
+      "source_file_count": 121,
+      "platform": "linux/amd64"
+    },
+    "integrations": {
+      "python": "3.12.13",
+      "uid": 10001,
+      "image_id": "sha256:4e279510a523b820c674df5f44f0d42ed03e635c9abe7fe1662412358f988642",
+      "all_installed_versions_match_lock": true,
+      "distribution_count": 39,
+      "source_files_match_candidate": true,
+      "source_file_count": 121,
+      "platform": "linux/amd64"
+    }
+  },
+  "pure_test_result": "693 passed in 16.14s",
+  "postgres_test_result": "128 passed in 58.93s"
+}

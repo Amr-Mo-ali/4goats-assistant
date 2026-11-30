@@ -257,3 +257,14 @@ usage, trace URLs, configuration sources and limits. Earlier blocked entries abo
 are historical; they are not the current live status. Normal defaults still remain
 bundled/tracing-off unless explicitly configured; audit overrides did not edit .env.
 Real customer sources remain unapproved and unpublished.
+
+## Subsequent owner-approved corpus curation
+
+The user subsequently confirmed Amr Mohamed as content owner/approver and authorized
+clear general material across Android/iOS/web. The historical nine-draft snapshot
+remains; it was split into a broader topic corpus with frozen general approvals and
+specific remaining holds. See [current curation and publication workflow](source-intake/curation-and-publication.md).
+Owner metadata does not grant publishing permission. The later container slice
+configured a separate trusted local development target and persisted the 38 approved
+general documents. See [container verification](container-verification.md). The earlier
+native-only blocker is historical; no production/customer answering activation occurred.

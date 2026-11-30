@@ -1,4 +1,4 @@
-"""Verify the supplied bundle and report blocked draft IDs without printing document bodies."""
+"""Verify raw sources and report approved-plan readiness without publishing or printing bodies."""
 
 import argparse
 import json
@@ -15,9 +15,15 @@ def main() -> int:
         type=Path,
         default=Path(__file__).resolve().parents[1] / "docs/source-intake/corpus.json",
     )
+    parser.add_argument("--approval-plan", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    report = json.dumps(dry_run(args.bundle, args.sidecar), ensure_ascii=False, indent=2) + "\n"
+    report = (
+        json.dumps(
+            dry_run(args.bundle, args.sidecar, args.approval_plan), ensure_ascii=False, indent=2
+        )
+        + "\n"
+    )
     if args.output:
         args.output.write_text(report, encoding="utf-8")
     else:

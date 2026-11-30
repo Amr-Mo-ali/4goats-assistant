@@ -1,0 +1,641 @@
+{
+  "question_count": 47,
+  "supported_mean_recall_at_3": 1.0,
+  "unsupported_or_scope_false_matches": 4,
+  "cases": [
+    {
+      "id": "platform",
+      "expected_sources": [
+        "general-platform-en"
+      ],
+      "retrieved_sources": [
+        "general-digital-cv-en",
+        "general-platform-en",
+        "general-troubleshooting-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "sports",
+      "expected_sources": [
+        "general-sports-vision-en"
+      ],
+      "retrieved_sources": [
+        "general-sports-vision-en",
+        "general-national-vision-en",
+        "general-digital-cv-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "audiences",
+      "expected_sources": [
+        "general-audiences-en"
+      ],
+      "retrieved_sources": [
+        "general-audiences-en",
+        "general-digital-cv-en",
+        "general-discovery-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "profile",
+      "expected_sources": [
+        "general-player-profile-en"
+      ],
+      "retrieved_sources": [
+        "general-player-profile-en",
+        "general-digital-cv-en",
+        "general-profile-save-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "cv",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "retrieved_sources": [
+        "general-digital-cv-en",
+        "general-platform-en",
+        "general-sports-vocabulary-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "discovery",
+      "expected_sources": [
+        "general-discovery-en"
+      ],
+      "retrieved_sources": [
+        "general-discovery-en",
+        "general-digital-cv-en",
+        "general-ai-purpose-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "content",
+      "expected_sources": [
+        "general-content-tips-en"
+      ],
+      "retrieved_sources": [
+        "general-content-tips-en",
+        "general-ai-recording-en",
+        "general-support-report-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "vocabulary",
+      "expected_sources": [
+        "general-sports-vocabulary-en"
+      ],
+      "retrieved_sources": [
+        "general-sports-vocabulary-en",
+        "general-ai-purpose-en",
+        "general-ai-recording-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "safety",
+      "expected_sources": [
+        "general-account-safety-en"
+      ],
+      "retrieved_sources": [
+        "general-account-safety-en",
+        "general-signin-en",
+        "general-payment-report-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "community",
+      "expected_sources": [
+        "general-community-safety-en"
+      ],
+      "retrieved_sources": [
+        "general-community-safety-en",
+        "general-audiences-en",
+        "general-ai-recording-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "ai-purpose",
+      "expected_sources": [
+        "general-ai-purpose-en"
+      ],
+      "retrieved_sources": [
+        "general-ai-purpose-en",
+        "general-sports-vocabulary-en",
+        "general-digital-cv-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "ai-recording",
+      "expected_sources": [
+        "general-ai-recording-en"
+      ],
+      "retrieved_sources": [
+        "general-ai-recording-en",
+        "general-ai-purpose-en",
+        "general-content-tips-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "troubleshooting",
+      "expected_sources": [
+        "general-troubleshooting-en"
+      ],
+      "retrieved_sources": [
+        "general-troubleshooting-en",
+        "general-crash-en",
+        "general-profile-save-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "crash",
+      "expected_sources": [
+        "general-crash-en"
+      ],
+      "retrieved_sources": [
+        "general-crash-en",
+        "general-troubleshooting-en",
+        "general-upload-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "missing",
+      "expected_sources": [
+        "general-missing-feature-en"
+      ],
+      "retrieved_sources": [
+        "general-missing-feature-en",
+        "general-troubleshooting-en",
+        "general-upload-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "save",
+      "expected_sources": [
+        "general-profile-save-en"
+      ],
+      "retrieved_sources": [
+        "general-troubleshooting-en",
+        "general-profile-save-en",
+        "general-upload-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "upload",
+      "expected_sources": [
+        "general-upload-en"
+      ],
+      "retrieved_sources": [
+        "general-upload-en",
+        "general-analysis-failure-en",
+        "general-ai-recording-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "analysis-failure",
+      "expected_sources": [
+        "general-analysis-failure-en"
+      ],
+      "retrieved_sources": [
+        "general-analysis-failure-en",
+        "general-troubleshooting-en",
+        "general-crash-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "qr",
+      "expected_sources": [
+        "general-qr-help-en"
+      ],
+      "retrieved_sources": [
+        "general-qr-help-en",
+        "general-troubleshooting-en",
+        "general-upload-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "notifications",
+      "expected_sources": [
+        "general-notifications-en"
+      ],
+      "retrieved_sources": [
+        "general-notifications-en",
+        "general-audiences-en",
+        "general-missing-feature-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "signin",
+      "expected_sources": [
+        "general-signin-en"
+      ],
+      "retrieved_sources": [
+        "general-signin-en",
+        "general-troubleshooting-en",
+        "general-ai-recording-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "report",
+      "expected_sources": [
+        "general-support-report-en"
+      ],
+      "retrieved_sources": [
+        "general-support-report-en",
+        "general-troubleshooting-en",
+        "general-crash-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "payment",
+      "expected_sources": [
+        "general-payment-report-en"
+      ],
+      "retrieved_sources": [
+        "general-payment-report-en",
+        "general-troubleshooting-en",
+        "general-missing-feature-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "platform-ar",
+      "expected_sources": [
+        "general-platform-ar"
+      ],
+      "retrieved_sources": [
+        "general-platform-ar",
+        "general-ai-recording-ar",
+        "general-account-safety-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "profile-ar",
+      "expected_sources": [
+        "general-player-profile-ar"
+      ],
+      "retrieved_sources": [
+        "general-player-profile-ar",
+        "general-discovery-ar",
+        "general-sports-vocabulary-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "discovery-ar",
+      "expected_sources": [
+        "general-discovery-ar"
+      ],
+      "retrieved_sources": [
+        "general-discovery-ar",
+        "general-ai-purpose-ar",
+        "general-sports-vocabulary-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "content-ar",
+      "expected_sources": [
+        "general-content-tips-ar"
+      ],
+      "retrieved_sources": [
+        "general-content-tips-ar",
+        "general-ai-recording-ar",
+        "general-troubleshooting-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "vocabulary-ar",
+      "expected_sources": [
+        "general-sports-vocabulary-ar"
+      ],
+      "retrieved_sources": [
+        "general-sports-vocabulary-ar",
+        "general-ai-recording-ar",
+        "general-troubleshooting-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "safety-ar",
+      "expected_sources": [
+        "general-account-safety-ar"
+      ],
+      "retrieved_sources": [
+        "general-account-safety-ar",
+        "general-payment-report-ar",
+        "general-support-report-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "ai-purpose-ar",
+      "expected_sources": [
+        "general-ai-purpose-ar"
+      ],
+      "retrieved_sources": [
+        "general-ai-purpose-ar",
+        "general-discovery-ar",
+        "general-sports-vocabulary-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "ai-recording-ar",
+      "expected_sources": [
+        "general-ai-recording-ar"
+      ],
+      "retrieved_sources": [
+        "general-ai-recording-ar",
+        "general-discovery-ar",
+        "general-player-profile-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "troubleshooting-ar",
+      "expected_sources": [
+        "general-troubleshooting-ar"
+      ],
+      "retrieved_sources": [
+        "general-troubleshooting-ar",
+        "general-support-report-ar",
+        "general-upload-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "upload-ar",
+      "expected_sources": [
+        "general-upload-ar"
+      ],
+      "retrieved_sources": [
+        "general-troubleshooting-ar",
+        "general-upload-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "notifications-ar",
+      "expected_sources": [
+        "general-notifications-ar"
+      ],
+      "retrieved_sources": [
+        "general-notifications-ar",
+        "general-support-report-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "report-ar",
+      "expected_sources": [
+        "general-support-report-ar"
+      ],
+      "retrieved_sources": [
+        "general-support-report-ar",
+        "general-upload-ar",
+        "general-content-tips-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "payment-ar",
+      "expected_sources": [
+        "general-payment-report-ar"
+      ],
+      "retrieved_sources": [
+        "general-payment-report-ar",
+        "general-content-tips-ar",
+        "general-ai-purpose-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "unsupported-price",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "general-platform-en",
+        "general-notifications-en",
+        "general-troubleshooting-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": true
+    },
+    {
+      "id": "unsupported-support-number",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "general-support-report-en",
+        "general-ai-recording-en",
+        "general-troubleshooting-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": true
+    },
+    {
+      "id": "unsupported-chat",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "general-payment-report-en",
+        "general-missing-feature-en",
+        "general-sports-vocabulary-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": true
+    },
+    {
+      "id": "unsupported-science",
+      "expected_sources": [],
+      "retrieved_sources": [
+        "general-crash-en",
+        "general-sports-vision-en",
+        "general-sports-vocabulary-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": true
+    },
+    {
+      "id": "held-mobile-web",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieval_status": "no_eligible_corpus",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "held-mobile-version-mismatch",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieval_status": "no_eligible_corpus",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "wrong-revision-scope",
+      "expected_sources": [],
+      "retrieved_sources": [],
+      "retrieval_status": "no_eligible_corpus",
+      "recall_at_3": null,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "general-future-ios",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "retrieved_sources": [
+        "general-digital-cv-en",
+        "general-sports-vocabulary-en",
+        "general-platform-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "general-web",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "retrieved_sources": [
+        "general-digital-cv-en",
+        "general-sports-vocabulary-en",
+        "general-platform-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "national-vision-en",
+      "expected_sources": [
+        "general-national-vision-en"
+      ],
+      "retrieved_sources": [
+        "general-national-vision-en",
+        "general-sports-vision-en",
+        "general-content-tips-en"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    },
+    {
+      "id": "national-vision-ar",
+      "expected_sources": [
+        "general-national-vision-ar"
+      ],
+      "retrieved_sources": [
+        "general-national-vision-ar",
+        "general-platform-ar",
+        "general-account-safety-ar"
+      ],
+      "retrieval_status": "matches",
+      "recall_at_3": 1.0,
+      "unexpected_match_for_unsupported": false
+    }
+  ],
+  "semantic_answer_quality": "not_assessed",
+  "reader": "postgres",
+  "publication_performed": false,
+  "runtime": "BM25 / actual PostgreSQL guarded reads; no model or generation"
+}

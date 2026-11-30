@@ -86,3 +86,19 @@ class IntakeManifest(EditorialValue):
     raw_sources: dict[str, Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")]]
     units: Annotated[tuple[ReviewUnit, ...], Field(min_length=1)]
     drafts: Annotated[tuple[ReviewedDraft, ...], Field(min_length=1)]
+
+
+class IntakePublicationPlan(EditorialValue):
+    """Trusted owner decisions; never a grant of publisher authorization."""
+
+    schema_version: Literal[1]
+    owner: Annotated[str, Field(min_length=1, max_length=200)]
+    decision_ref: Annotated[str, Field(min_length=1, max_length=200)]
+    approvals: tuple[IntakeApproval, ...]
+
+
+class IntakeImportResult(EditorialValue):
+    document_id: str
+    revision: str
+    publication_state: Literal["published", "withdrawn"]
+    ingestion_id: str | None = None

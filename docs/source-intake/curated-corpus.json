@@ -1,0 +1,1428 @@
+{
+  "schema_version": 1,
+  "raw_sources": {
+    "Backend.md": "3659b72920b795f6d4dd8ebdb1c8dc226e8670ea647cc366b1b93c3f1b6536de",
+    "Flutter.md": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+    "4GOATS_knowledge_base.md": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+    "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200"
+  },
+  "units": [
+    {
+      "id": "backend-developer-playbook",
+      "source_file": "Backend.md",
+      "source_lines": "1-126",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "not_applicable",
+      "blocker": "Developer commands; no customer troubleshooting; not execution instructions",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-engineering-report",
+      "source_file": "Flutter.md",
+      "source_lines": "5-51",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "repository_snapshot_only",
+      "blocker": "Engineering/auth/local-machine history; no store deployment confirmation",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-roles",
+      "source_file": "Flutter.md",
+      "source_lines": "80-114",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Needs owner approval and exact platform/release mapping",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-navigation",
+      "source_file": "Flutter.md",
+      "source_lines": "118-232",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Role gates; required extras; damaged display labels; no action execution",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-no-chat",
+      "source_file": "Flutter.md",
+      "source_lines": "72-76;139-143;304-308",
+      "proposed_use": "draft_release_scoped_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Conflicts with planned discussion; no current-build verification",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-design-contracts",
+      "source_file": "Flutter.md",
+      "source_lines": "319-412",
+      "proposed_use": "design_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Proposed contracts are not the current assistant API",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-company-overview",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "12-54",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Pending vision/name/sport claims; public wording needs approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-roles-chat",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "58-112",
+      "proposed_use": "hold_conflict",
+      "release_evidence": "unknown",
+      "blocker": "Guardian/coach/role-switching/chat are proposed or conflicting",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-commercial",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "116-149;345-363;443-445;463-465",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Planned prices; incomplete entitlements/payment/cancellation/refund approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-howto-troubleshooting",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "166-204;255-299",
+      "proposed_use": "draft_review_required",
+      "release_evidence": "unknown",
+      "blocker": "Pending navigation and assumptions repeated without warnings",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-support",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "244-251",
+      "proposed_use": "hold_placeholder",
+      "release_evidence": "unknown",
+      "blocker": "No approved support channel or SLA",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-persona-instructions",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "429-503",
+      "proposed_use": "prompt_and_eval_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Keep instructions/examples outside factual corpus; review contradictions",
+      "publication_approved": false
+    },
+    {
+      "id": "master-product-vision",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "35-177",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Internal draft; owner-discussed context is not live verification",
+      "publication_approved": false
+    },
+    {
+      "id": "master-ai-explanation",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "214-253",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Generic explanation may be usable; metric definitions and support status missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-planned-features",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "182-211;276-337",
+      "proposed_use": "hold_planned",
+      "release_evidence": "unknown",
+      "blocker": "Duration/entitlements/challenges/groups/sport coverage not current confirmed facts",
+      "publication_approved": false
+    },
+    {
+      "id": "master-commercial-privacy",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "340-391",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Current commercial/privacy/guardian/deletion policy missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-troubleshooting",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "394-452",
+      "proposed_use": "draft_support_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Review safe general guidance and approved escalation; no destructive first steps",
+      "publication_approved": false
+    },
+    {
+      "id": "master-instructions-owner-notes",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "519-758",
+      "proposed_use": "editorial_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Separate policy candidates, taxonomies, internal notes and authoring guidance from factual evidence",
+      "publication_approved": false
+    }
+  ],
+  "drafts": [
+    {
+      "id": "general-platform-en",
+      "title": "What 4GOATS is",
+      "content": "4GOATS is a sports-focused digital platform for presenting athletes' profiles and performance content and supporting talent discovery. This general description does not confirm a particular screen, subscription entitlement or current release feature.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 35,
+          "last_line": 52
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 458,
+          "last_line": 465
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-platform-ar",
+      "title": "ما هي 4GOATS؟",
+      "content": "4GOATS منصة سعودية للتواصل الرياضي وعرض المواهب والملفات والمحتوى الرياضي، وتجمع اللاعبين والمهتمين بالرياضة حول اكتشاف المواهب. هذا وصف عام للمنصة، وليس تأكيداً لتوفر شاشة أو ميزة أو اشتراك معين في الإصدار الحالي.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 14,
+          "last_line": 15
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 307,
+          "last_line": 308
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-sports-vision-en",
+      "title": "Sports coverage and product vision",
+      "content": "The 4GOATS product vision includes sports beyond football. Availability of an individual tool or analysis feature may vary by sport and app release. General multi-sport positioning does not establish that every sport has every feature.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 43,
+          "last_line": 52
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 461,
+          "last_line": 462
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-audiences-en",
+      "title": "Players and sports stakeholders",
+      "content": "Players, clubs, scouts, agents and fans are part of the intended 4GOATS sports community. Players present sporting information and content; sports professionals explore talent according to available product functions. This describes intended audiences, not confirmed registration roles, permissions or dashboards.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 80,
+          "last_line": 123
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-player-profile-en",
+      "title": "Keeping a player profile useful",
+      "content": "Keep sports-profile information accurate and up to date and add relevant sporting content where the app permits it. Mandatory fields, editing controls, visibility and verification rules depend on the current version and are not established by this general advice.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 137,
+          "last_line": 149
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 474,
+          "last_line": 475
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-player-profile-ar",
+      "title": "تنظيم الملف الرياضي",
+      "content": "حافظ على دقة معلومات ملفك الرياضي وتحديثها، وأضف محتوى رياضياً مناسباً عندما يتيح التطبيق ذلك. الحقول الإلزامية وخيارات التعديل والخصوصية والتوثيق تحتاج معلومات الإصدار الحالي؛ هذه النصيحة لا تثبت وجود خيار محدد.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 137,
+          "last_line": 149
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 474,
+          "last_line": 475
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-digital-cv-en",
+      "title": "A sports profile as a digital CV",
+      "content": "A 4GOATS player profile is intended to organize sporting information, media and relevant performance content as a digital sports CV. Profile sharing and QR availability require current product confirmation. A profile does not guarantee recruitment or a contract.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 160,
+          "last_line": 177
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-discovery-en",
+      "title": "Talent visibility does not guarantee recruitment",
+      "content": "4GOATS aims to help players present their profiles and performance content and make talent more visible. Actual discovery or contact depends on people and their interests. A profile or uploaded video does not guarantee a club trial, selection, recruitment or a professional contract.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 256,
+          "last_line": 264
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 471,
+          "last_line": 472
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 495,
+          "last_line": 496
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-discovery-ar",
+      "title": "هل تضمن المنصة القبول في نادٍ؟",
+      "content": "عرض ملفك ومحتواك الرياضي يساعد المهتمين على التعرف عليك، لكن وجود الملف أو الفيديو لا يضمن تواصل نادٍ أو اختيارك أو الحصول على تجربة أو عقد. قرار الاختيار يرجع للأكاديميات والأندية والكشافين المعنيين.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 367,
+          "last_line": 368
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-content-tips-en",
+      "title": "Preparing clear performance content",
+      "content": "For sports content you are permitted to share, use clear clips showing matches, individual skills, training or achievements. Good lighting helps viewers see the action. Add context such as the skill, competition and date. These suggestions do not set upload limits, guarantee visibility or establish subscription access.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 370,
+          "last_line": 378
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-content-tips-ar",
+      "title": "نصائح لعرض المحتوى الرياضي",
+      "content": "في المحتوى المسموح لك بنشره، اختر لقطات واضحة من المباريات أو المهارات أو التمارين والإنجازات، وبإضاءة تساعد على رؤية الأداء. أضف وصفاً يوضح المهارة أو البطولة والتاريخ. هذه نصائح للعرض وليست تحديداً لحجم الفيديو أو مدته أو وعداً بالظهور أو إثباتاً لحق الرفع.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 370,
+          "last_line": 378
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-sports-vocabulary-en",
+      "title": "Sports vocabulary",
+      "content": "GOAT means Greatest Of All Time. A sports profile presents a player's information, skills and achievements. A scout looks for talent for a club or academy, and a trial is a player assessment organized by a club or academy. These meanings do not confirm an app workflow or promise selection.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 511,
+          "last_line": 515
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-sports-vocabulary-ar",
+      "title": "مصطلحات رياضية",
+      "content": "GOAT اختصار لعبارة Greatest Of All Time، أي الأفضل على مر التاريخ. الملف الرياضي يعرض بيانات اللاعب ومهاراته وإنجازاته. الكشاف يبحث عن المواهب لصالح نادٍ أو أكاديمية، والتجربة اختبار لتقييم لاعبين جدد. هذه معاني مصطلحات وليست تأكيداً لخطوات داخل التطبيق أو وعداً بالاختيار.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 511,
+          "last_line": 515
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-account-safety-en",
+      "title": "Protecting passwords and verification codes",
+      "content": "Do not share your password, one-time verification code or payment-card details in messages. The supplied 4GOATS safety guidance says it does not request these through messages. Be cautious of anyone demanding money for guaranteed club acceptance or a contract. Reporting routes must be verified before use.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 229,
+          "last_line": 230
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 383,
+          "last_line": 384
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 421,
+          "last_line": 422
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-account-safety-ar",
+      "title": "حماية كلمة المرور ورمز التحقق",
+      "content": "لا ترسل كلمة المرور أو رمز التحقق أو بيانات بطاقتك في الرسائل. توضح إرشادات الأمان المقدمة أن 4GOATS لا تطلب هذه البيانات عبر الرسائل. احذر أي جهة تطلب مالاً مقابل ضمان القبول في نادٍ أو الحصول على عقد، وتحقق من وسيلة الإبلاغ قبل استخدامها.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 229,
+          "last_line": 230
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 383,
+          "last_line": 384
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 421,
+          "last_line": 422
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-community-safety-en",
+      "title": "Respectful and safe community content",
+      "content": "The supplied community guidance rejects abusive or racist content, impersonation, fraud such as selling guaranteed club acceptance, unauthorized advertising and disclosure of other people's personal information. This guidance does not specify moderation outcomes, response times or a current reporting screen.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 222,
+          "last_line": 227
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-ai-purpose-en",
+      "title": "What AI player analysis means",
+      "content": "Where AI player analysis is available, its performance observations are supplementary feedback from supported content. They are not an official club, coach, scout or federation decision and do not guarantee recruitment, a trial or a contract. Current sport coverage and individual metric definitions need separate confirmation.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 214,
+          "last_line": 217
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 239,
+          "last_line": 250
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 481,
+          "last_line": 485
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-ai-purpose-ar",
+      "title": "معنى تحليل أداء اللاعب بالذكاء الاصطناعي",
+      "content": "عندما تكون ميزة تحليل اللاعب متاحة، تكون ملاحظاتها عن الأداء تغذية راجعة مساندة من المحتوى المدعوم، وليست قراراً رسمياً من نادٍ أو مدرب أو كشاف أو اتحاد. لا تضمن تجربة أو اختياراً أو عقداً، وتحتاج الرياضات المدعومة وتعريفات المقاييس إلى تأكيد منفصل.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 214,
+          "last_line": 217
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 239,
+          "last_line": 250
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 481,
+          "last_line": 485
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-ai-recording-en",
+      "title": "Why recording conditions can affect AI feedback",
+      "content": "For available AI performance analysis, video quality, camera angle, lighting, visible actions and recording duration may affect what the model can evaluate. Treat results as context rather than the only basis for decisions. This does not explain a specific user's score or establish a score scale or processing deadline.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 231,
+          "last_line": 244
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 484,
+          "last_line": 485
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-ai-recording-ar",
+      "title": "تأثير التصوير على ملاحظات التحليل",
+      "content": "في تحليل الأداء المتاح، قد تؤثر جودة الفيديو وزاوية الكاميرا والإضاءة والأفعال الظاهرة ومدة التصوير على ما يستطيع النموذج تقييمه. استخدم النتيجة كسياق مساعد، وليس أساس القرار الوحيد. لا يفسر ذلك درجة مستخدم بعينه، ولا يحدد مقياس الدرجات أو موعد انتهاء المعالجة.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 231,
+          "last_line": 244
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 484,
+          "last_line": 485
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-troubleshooting-en",
+      "title": "Safe first steps for an app problem",
+      "content": "Describe what you were trying to do and the error observed. Check connectivity, close and reopen the app, and check for an available update. Retry once only when safe; avoid repeated payments or uploads. Do not clear app data, uninstall or reset the account as a first step where data loss is possible.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 394,
+          "last_line": 405
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-troubleshooting-ar",
+      "title": "خطوات آمنة عند حدوث مشكلة",
+      "content": "حدد ما كنت تحاول فعله ورسالة الخطأ إن ظهرت. تحقق من الاتصال، وأغلق التطبيق وافتحه، وابحث عن تحديث متاح. أعد المحاولة مرة واحدة فقط عندما يكون ذلك آمناً، وتجنب تكرار الدفع أو رفع الملف. لا تبدأ بمسح البيانات أو حذف التطبيق أو إعادة ضبط الحساب إذا كان ذلك قد يؤدي إلى فقدان بيانات.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 394,
+          "last_line": 405
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-crash-en",
+      "title": "When the app freezes or will not open",
+      "content": "If the app freezes or closes unexpectedly, note whether it closes immediately or shows an error. Record the device type, operating-system version and app version, restart the device and check for an available update. Preserve reproduction steps if it continues. This does not promise that account data is backed up.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 407,
+          "last_line": 412
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-missing-feature-en",
+      "title": "When a feature or button is missing",
+      "content": "Note which feature you expected and where you looked. Access can depend on account type, plan or release, so do not infer a particular requirement from a missing button alone. Keep the app version and a screenshot with personal information hidden for a verified support route. No route or role permission is established here.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 413,
+          "last_line": 418
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 509,
+          "last_line": 510
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-profile-save-en",
+      "title": "When profile edits do not save",
+      "content": "Check connectivity, note which profile field was changed and whether an error appears, then reopen the profile to see whether the change persisted. If it continues, keep the app version and reproduction steps for a verified support route. Exact editable fields are release-specific.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 151,
+          "last_line": 157
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 419,
+          "last_line": 423
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-upload-en",
+      "title": "When an available video upload fails",
+      "content": "For an upload option already available to your account, check connectivity and whether the error affects one file or every video. Record the error, device and app version. Retry once only when safe; avoid repeatedly uploading a file that may already have been accepted. Size, format, duration and entitlement limits require current product information.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 199,
+          "last_line": 211
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 425,
+          "last_line": 430
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-upload-ar",
+      "title": "تعذر رفع فيديو متاح لحسابك",
+      "content": "إذا كان خيار رفع الفيديو متاحاً لحسابك بالفعل، فتحقق من الاتصال، وهل المشكلة في ملف واحد أم كل الفيديوهات، وسجل رسالة الخطأ ونوع الجهاز وإصدار التطبيق. يمكن إجراء محاولة واحدة آمنة، مع تجنب تكرار رفع ملف ربما قُبل بالفعل. الحجم والصيغ والمدة وصلاحية الرفع تحتاج معلومات المنتج الحالية.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 199,
+          "last_line": 211
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 425,
+          "last_line": 430
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-analysis-failure-en",
+      "title": "When available analysis is missing or fails",
+      "content": "If an analysis feature available to your account has not produced a result, check whether its video upload completed and note the displayed status or error. Availability for the sport/account must be confirmed. Keep those details for a verified support route; this guidance gives no processing-time guarantee.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 432,
+          "last_line": 436
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-qr-help-en",
+      "title": "When an existing profile QR or share link will not open",
+      "content": "For a QR image or share link you already have, note the scanning device/app and whether the image or link is readable. If a direct link is available, try opening it and record the page or error. This does not establish that every profile has a QR code or that scanning exposes only public data.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 176,
+          "last_line": 180
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 438,
+          "last_line": 442
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-notifications-en",
+      "title": "Troubleshooting missing notifications",
+      "content": "Identify the missing notification and affected device. Check notification permissions and connectivity using settings actually available on that platform. Exact categories and app settings depend on the current release; no menu path or account change is implied.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 444,
+          "last_line": 447
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-notifications-ar",
+      "title": "عدم وصول الإشعارات",
+      "content": "حدد الإشعار الذي لا يصل والجهاز المتأثر، وتحقق من أذونات الإشعارات والاتصال باستخدام الإعدادات المتاحة فعلياً على منصتك. تحتاج أنواع الإشعارات وخيارات التطبيق الدقيقة إلى معلومات الإصدار الحالي؛ لا تحدد هذه النصيحة مسار قائمة أو تغييراً في الحساب.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 292,
+          "last_line": 293
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-signin-en",
+      "title": "Describing a sign-in or recovery problem",
+      "content": "Note the exact sign-in error and whether you can access the registered email or phone. Use an official recovery option only if available in the current app. Never send a password or one-time code in chat. Exact recovery screens and whether login uses a password or OTP are not established here.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 449,
+          "last_line": 452
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-support-report-en",
+      "title": "Preparing a useful problem report",
+      "content": "For a support route you have independently verified, prepare a concise problem description, reproduction steps, app version, device and operating system. A screenshot may help after personal information is hidden. This does not establish a contact address, working hours, response deadline or completed escalation.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 394,
+          "last_line": 405
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 509,
+          "last_line": 513
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-support-report-ar",
+      "title": "إعداد وصف مفيد للمشكلة",
+      "content": "عند استخدام وسيلة دعم تحققت منها، جهز وصفاً مختصراً للمشكلة وخطوات تكرارها وإصدار التطبيق ونوع الجهاز ونظام التشغيل. قد تفيد لقطة شاشة بعد إخفاء المعلومات الشخصية. لا تحدد هذه الإرشادات عنوان تواصل أو ساعات عمل أو مهلة للرد، ولا تعني أن بلاغاً أُرسل بالفعل.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 394,
+          "last_line": 405
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 509,
+          "last_line": 513
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-payment-report-en",
+      "title": "Describing a payment problem safely",
+      "content": "Describe whether the issue is a failed payment, a charge without activated access or a duplicate charge. Do not send card details, passwords or verification codes in chat. A current verified support route is needed for account-specific investigation; this does not establish prices, refund eligibility, cancellation steps or a refund promise.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 512,
+          "last_line": 513
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "English derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-payment-report-ar",
+      "title": "وصف مشكلة دفع بأمان",
+      "content": "وضح إن كانت المشكلة فشل دفع أو خصماً دون تفعيل الوصول أو خصماً مكرراً. لا ترسل بيانات البطاقة أو كلمة المرور أو رموز التحقق في المحادثة. التحقيق في حالة الحساب يحتاج وسيلة دعم حالية موثوقة؛ لا يحدد هذا الوصف أسعاراً أو استحقاق استرجاع أو خطوات إلغاء، ولا يعد برد المال.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 512,
+          "last_line": 513
+        }
+      ],
+      "transformations": [
+        "Assistant-curated general guidance under Amr Mohamed's supplied scope authorization.",
+        "General scope only; planned/unconfirmed features, current release claims, placeholders and promises excluded.",
+        "Arabic derivative/translation; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "mobile-roles-snapshot",
+      "title": "Mobile roles in the reported repository snapshot",
+      "content": "Historical repository snapshot only: the report describes user, player, club, scout, and agent roles in 0.0.10+5 at commit 8812e8086b. It reports one role per account and no role-switcher UI. Store/Shorebird deployment was not established. This is not current-release confirmation and cannot enforce role eligibility in the assistant.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 80,
+          "last_line": 114
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications.",
+        "Owner is Amr Mohamed; no factual/release/role approval inferred."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "release_mapping_unknown",
+        "role_context_unenforced"
+      ]
+    },
+    {
+      "id": "mobile-packages-navigation",
+      "title": "Packages navigation in the reported repository snapshot",
+      "content": "Historical repository snapshot only: the report describes Profile -> Features -> Packages for player, club, scout, and agent accounts, with a required RoleEnum route extra. It excludes fan/user accounts. Prices are dynamic, not static documentation. The assistant does not execute navigation. Role and deployed platform/release mapping require confirmation before any customer use.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 118,
+          "last_line": 143
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 200,
+          "last_line": 214
+        }
+      ],
+      "transformations": [
+        "English derivative of existing English route descriptions; damaged raw Arabic not repaired or re-encoded.",
+        "Owner is Amr Mohamed; no factual/release/role approval inferred."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "role_context_unenforced",
+        "release_mapping_unknown",
+        "damaged_labels"
+      ]
+    },
+    {
+      "id": "mobile-chat-snapshot",
+      "title": "Direct chat conflict",
+      "content": "Historical repository snapshot only: the Flutter report for 0.0.10+5 says there is no in-app direct chat UI. Other sources discuss messaging and groups as plans or proposals. Neither establishes current deployed behavior; resolve the conflict and exact platform/release before customer publication.",
+      "sources": [
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 22,
+          "last_line": 37
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 72,
+          "last_line": 76
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 139,
+          "last_line": 143
+        },
+        {
+          "file": "Flutter.md",
+          "sha256": "ec5c8fb67a9c180b9206d1a751ef99f9ffc65b24023c81f0466dd8b7f1f956ea",
+          "first_line": 304,
+          "last_line": 308
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 290,
+          "last_line": 306
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 100,
+          "last_line": 102
+        }
+      ],
+      "transformations": [
+        "Summarized selected topic; retained draft and applicability qualifications.",
+        "Owner is Amr Mohamed; no factual/release/role approval inferred."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "cross_source_conflict",
+        "release_mapping_unknown"
+      ]
+    },
+    {
+      "id": "held-commercial",
+      "title": "Commercial terms and subscription policies",
+      "content": "Planned prices/entitlements and payment, tax, renewal, cancellation/refund terms require confirmed effective policy.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 116,
+          "last_line": 149
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 345,
+          "last_line": 363
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Planned prices/entitlements and payment, tax, renewal, cancellation/refund terms require confirmed effective policy."
+      ]
+    },
+    {
+      "id": "held-minors-privacy",
+      "title": "Age, guardian and privacy policies",
+      "content": "Minimum age/guardian role, privacy and deletion rules and official policy links are pending or placeholders.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 208,
+          "last_line": 220
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 232,
+          "last_line": 234
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 402,
+          "last_line": 406
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Minimum age/guardian role, privacy and deletion rules and official policy links are pending or placeholders."
+      ]
+    },
+    {
+      "id": "held-support-channel",
+      "title": "Support contacts and service levels",
+      "content": "Approved contact addresses, working hours and response/service deadlines are placeholders.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 244,
+          "last_line": 251
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Approved contact addresses, working hours and response/service deadlines are placeholders."
+      ]
+    },
+    {
+      "id": "held-app-navigation",
+      "title": "Current account and settings navigation",
+      "content": "Pending workflows repeat in FAQs; exact platform/release and screen labels are missing.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 166,
+          "last_line": 204
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 333,
+          "last_line": 343
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Pending workflows repeat in FAQs; exact platform/release and screen labels are missing."
+      ]
+    },
+    {
+      "id": "held-ai-metrics",
+      "title": "AI metric definitions and release availability",
+      "content": "Metric definitions/scales, sport coverage, detailed-view availability and release mapping remain unconfirmed.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 219,
+          "last_line": 229
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 249,
+          "last_line": 253
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Metric definitions/scales, sport coverage, detailed-view availability and release mapping remain unconfirmed."
+      ]
+    },
+    {
+      "id": "held-planned-features",
+      "title": "Planned challenges, groups and video entitlements",
+      "content": "Video durations/entitlements, challenges/prizes, groups and feature coverage are discussed plans, not current verified behavior.",
+      "sources": [
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 182,
+          "last_line": 211
+        },
+        {
+          "file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+          "sha256": "830cb0dabd939bd52f922dc0ee1ca15e66aec9f258607ae1d35febdb13699200",
+          "first_line": 276,
+          "last_line": 337
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Video durations/entitlements, challenges/prizes, groups and feature coverage are discussed plans, not current verified behavior."
+      ]
+    },
+    {
+      "id": "held-public-claims",
+      "title": "Unconfirmed launch, download and public-policy claims",
+      "content": "Number-4 interpretation, release/store links, proposed vision wording, affiliation/eligibility and verification promises remain pending.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 17,
+          "last_line": 54
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 319,
+          "last_line": 340
+        },
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 383,
+          "last_line": 398
+        }
+      ],
+      "transformations": [
+        "Separated unsupported claims from usable general topics."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "held",
+      "blockers": [
+        "Number-4 interpretation, release/store links, proposed vision wording, affiliation/eligibility and verification promises remain pending."
+      ]
+    },
+    {
+      "id": "general-national-vision-en",
+      "title": "Sports objectives and Saudi Vision 2030",
+      "content": "The supplied 4GOATS positioning aligns its sports participation and talent-discovery goals with the sporting direction of Saudi Vision 2030. This describes general objectives; it does not establish a government affiliation, partnership or official endorsement.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 50,
+          "last_line": 51
+        }
+      ],
+      "transformations": [
+        "Separated the clear general objective from adjacent proposed vision wording; no official affiliation inferred.",
+        "Derivative under Amr Mohamed's supplied general-material authorization; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    },
+    {
+      "id": "general-national-vision-ar",
+      "title": "الأهداف الرياضية ورؤية المملكة 2030",
+      "content": "تدعم الأهداف العامة لـ4GOATS توجه رؤية المملكة 2030 في تطوير القطاع الرياضي وزيادة المشاركة الرياضية واكتشاف المواهب. هذا وصف للتوجه العام، ولا يثبت تبعية حكومية أو شراكة أو اعتماداً رسمياً معيناً.",
+      "sources": [
+        {
+          "file": "4GOATS_knowledge_base.md",
+          "sha256": "dbc9bc0bf88105ec5eca6cbf97ecc88fcaf440919107c35da8ddc708900780ea",
+          "first_line": 50,
+          "last_line": 51
+        }
+      ],
+      "transformations": [
+        "Separated the clear general objective from adjacent proposed vision wording; no official affiliation inferred.",
+        "Derivative under Amr Mohamed's supplied general-material authorization; raw bytes preserved."
+      ],
+      "reviewer": "Amr Mohamed",
+      "review_status": "reviewed",
+      "blockers": []
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+  "schema_version": 1,
+  "raw_verified": [
+    "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+    "4GOATS_knowledge_base.md",
+    "Backend.md",
+    "Flutter.md"
+  ],
+  "duplicate_sources": [],
+  "units": [
+    {
+      "id": "backend-developer-playbook",
+      "source_file": "Backend.md",
+      "source_lines": "1-126",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "not_applicable",
+      "blocker": "Developer commands; no customer troubleshooting; not execution instructions",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-engineering-report",
+      "source_file": "Flutter.md",
+      "source_lines": "5-51",
+      "proposed_use": "exclude_internal",
+      "release_evidence": "repository_snapshot_only",
+      "blocker": "Engineering/auth/local-machine history; no store deployment confirmation",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-roles",
+      "source_file": "Flutter.md",
+      "source_lines": "80-114",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Needs owner approval and exact platform/release mapping",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-navigation",
+      "source_file": "Flutter.md",
+      "source_lines": "118-232",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Role gates; required extras; damaged display labels; no action execution",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-no-chat",
+      "source_file": "Flutter.md",
+      "source_lines": "72-76;139-143;304-308",
+      "proposed_use": "draft_release_scoped_candidate",
+      "release_evidence": "0.0.10+5_repository_snapshot",
+      "blocker": "Conflicts with planned discussion; no current-build verification",
+      "publication_approved": false
+    },
+    {
+      "id": "flutter-design-contracts",
+      "source_file": "Flutter.md",
+      "source_lines": "319-412",
+      "proposed_use": "design_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Proposed contracts are not the current assistant API",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-company-overview",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "12-54",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Pending vision/name/sport claims; public wording needs approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-roles-chat",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "58-112",
+      "proposed_use": "hold_conflict",
+      "release_evidence": "unknown",
+      "blocker": "Guardian/coach/role-switching/chat are proposed or conflicting",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-commercial",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "116-149;345-363;443-445;463-465",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Planned prices; incomplete entitlements/payment/cancellation/refund approval",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-howto-troubleshooting",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "166-204;255-299",
+      "proposed_use": "draft_review_required",
+      "release_evidence": "unknown",
+      "blocker": "Pending navigation and assumptions repeated without warnings",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-support",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "244-251",
+      "proposed_use": "hold_placeholder",
+      "release_evidence": "unknown",
+      "blocker": "No approved support channel or SLA",
+      "publication_approved": false
+    },
+    {
+      "id": "arabic-persona-instructions",
+      "source_file": "4GOATS_knowledge_base.md",
+      "source_lines": "429-503",
+      "proposed_use": "prompt_and_eval_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Keep instructions/examples outside factual corpus; review contradictions",
+      "publication_approved": false
+    },
+    {
+      "id": "master-product-vision",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "35-177",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Internal draft; owner-discussed context is not live verification",
+      "publication_approved": false
+    },
+    {
+      "id": "master-ai-explanation",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "214-253",
+      "proposed_use": "draft_customer_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Generic explanation may be usable; metric definitions and support status missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-planned-features",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "182-211;276-337",
+      "proposed_use": "hold_planned",
+      "release_evidence": "unknown",
+      "blocker": "Duration/entitlements/challenges/groups/sport coverage not current confirmed facts",
+      "publication_approved": false
+    },
+    {
+      "id": "master-commercial-privacy",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "340-391",
+      "proposed_use": "hold_policy",
+      "release_evidence": "unknown",
+      "blocker": "Current commercial/privacy/guardian/deletion policy missing",
+      "publication_approved": false
+    },
+    {
+      "id": "master-troubleshooting",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "394-452",
+      "proposed_use": "draft_support_candidate",
+      "release_evidence": "unknown",
+      "blocker": "Review safe general guidance and approved escalation; no destructive first steps",
+      "publication_approved": false
+    },
+    {
+      "id": "master-instructions-owner-notes",
+      "source_file": "4GOATS_AI_CUSTOMER_SUPPORT_MASTER.md",
+      "source_lines": "519-758",
+      "proposed_use": "editorial_reference_only",
+      "release_evidence": "not_applicable",
+      "blocker": "Separate policy candidates, taxonomies, internal notes and authoring guidance from factual evidence",
+      "publication_approved": false
+    }
+  ],
+  "drafts": [
+    {
+      "id": "general-platform-en",
+      "digest": "f82ed60e6894bed04e2f2101e257dd45905868c8a764f69359c74302eca5e323",
+      "status": "ready",
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "content_sha256": "8e4eaedce008c4f6c9082337a244bb0d9841496e3793f839f250fe29704fe8a2",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-platform-ar",
+      "digest": "7acefce33f29eea0468864fc38c4318bafa1109973f28bddcbee8ee9d2b1e61a",
+      "status": "ready",
+      "document_id": "general-platform-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "79e5f87706b65e2a0f1f2d38dcf4a4ae58279c16b21490cf3a9b1c0ee8e44d66",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-sports-vision-en",
+      "digest": "440e3038f3a6e711d1f3c54da255ae9232677e9c1a384b4d1f0ad15273b4880d",
+      "status": "ready",
+      "document_id": "general-sports-vision-en",
+      "revision": "approved-general-1",
+      "content_sha256": "9fd66e161dec1eb2140a290f13ae7aec97592c822aec81eed9ea9d6609bc6886",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-audiences-en",
+      "digest": "06f7be35a701b0d8ba7763ea99ac77315ddda40e178b0e9a1c6135f56a3c83b9",
+      "status": "ready",
+      "document_id": "general-audiences-en",
+      "revision": "approved-general-1",
+      "content_sha256": "04db761969df590025f3943ab98f7e1457b82fe46eafa2690803b94d733a680c",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-player-profile-en",
+      "digest": "44e27dc165680edd1ee6538f33eee47c0f2a1c53ef54e4a271a47dba59d777f5",
+      "status": "ready",
+      "document_id": "general-player-profile-en",
+      "revision": "approved-general-1",
+      "content_sha256": "77623dbcbc44e2d54e6610c76f25c2f5fc3865b807930f61bbec6da9c3fa1bad",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-player-profile-ar",
+      "digest": "0a59680b56c41f57ea375610ef2fea267f992c343b5a4b938f90a59b2e8f24a3",
+      "status": "ready",
+      "document_id": "general-player-profile-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "d1105add17068149a967a604218e654bef59e26b601e2489d86f45fb727ae963",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-digital-cv-en",
+      "digest": "3aa7003c82de45afb25b90887fdadf42d11a20367aea26d9588489bca8487afd",
+      "status": "ready",
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "content_sha256": "e7893a357aeb659a54839b1d65c702b0204e43664465fe3a88353caa631c0260",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-discovery-en",
+      "digest": "94b69657df238ad67a3d5895ad4fff701c0306355320df41fcabad9e5887acb2",
+      "status": "ready",
+      "document_id": "general-discovery-en",
+      "revision": "approved-general-1",
+      "content_sha256": "4b8898e400e8195faa7267cf36dfb489a49617915d79f7b6c3c4d61ae8cd1823",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-discovery-ar",
+      "digest": "4d7a44d685b83737ef3c05b4a6805cc5fc9d54074fd9a6464e1615912ac8eaee",
+      "status": "ready",
+      "document_id": "general-discovery-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c17ce5cec71861eb7f2177e5ac96c9f8c74cc46fe40071fe7f18122e4229d37a",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-content-tips-en",
+      "digest": "d8dc11a9e9633a6303799b7d8dbb5d860b36e64a058d4bfedb65ba6926ccf284",
+      "status": "ready",
+      "document_id": "general-content-tips-en",
+      "revision": "approved-general-1",
+      "content_sha256": "503957917c4f4fcc9bf52d98cf3ced20d2922f5b90843477cc45cf1c6270fe8b",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-content-tips-ar",
+      "digest": "310cd8b3ba5f022608ec7eacc87928e293bc02cbc0e5ecf37b2325f2a216bb81",
+      "status": "ready",
+      "document_id": "general-content-tips-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "1dd27df3912fe3f2fdbc478d0d2ffacc0ec60c4233e43744c039425160e168e2",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-sports-vocabulary-en",
+      "digest": "7dc09a58a87f3f07452401c7f1970298835cd59e41759b5ff9f59f2c3eb30ba0",
+      "status": "ready",
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d9587fe3e06278986bbf40643bea9aa53294fc13f032dc148a7ceb32353fdcb5",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-sports-vocabulary-ar",
+      "digest": "1a4c01d4849ea011c44a8694c3cad043af3e5f325aed5303e445191f3a0195a5",
+      "status": "ready",
+      "document_id": "general-sports-vocabulary-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "55756a1a2765d221852207eb74d6b498f9a82e6406a40051717310f11753abf1",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-account-safety-en",
+      "digest": "570f356e311d974936f668c359620e6944aa9500bbd178de612bb4cee71f69f2",
+      "status": "ready",
+      "document_id": "general-account-safety-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6d1c068a350e3295aedf476cf984b759aea6e27fca713e94903195c3630e5e9d",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-account-safety-ar",
+      "digest": "be57866686f8f812af958446bf4a96acb6a5c4825d2f54e0fc5bc20cfaeacf13",
+      "status": "ready",
+      "document_id": "general-account-safety-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c8ee030c2cb1f75ca9ca78effeb50ce10936d14f8d7dce793eb56891536ea2d2",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-community-safety-en",
+      "digest": "7eff445beae551fdbe8b645f57d90ba3a9316fe7b17d946acd9ea11342729bb3",
+      "status": "ready",
+      "document_id": "general-community-safety-en",
+      "revision": "approved-general-1",
+      "content_sha256": "8651bd1257e071cd67cebc203bbc6aae50bef20715a48fffa34209f8da941bb6",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-ai-purpose-en",
+      "digest": "7eb4002089230634fa71d578b66cf6a358ee77cadc1effc933078d68765a933e",
+      "status": "ready",
+      "document_id": "general-ai-purpose-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6495ae9dbcff697b6ab25ebcce825259c482ad72599efcafd9ea094aaf0a48b1",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-ai-purpose-ar",
+      "digest": "7a04a62d0f84c59518f769b8dc737e0f083a82322bd42dcaacb6fd0ad80fb692",
+      "status": "ready",
+      "document_id": "general-ai-purpose-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "1b9f9543c4d900136947e599cac3d32e0b3945f97bd9760d4acc67d11124cf38",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-ai-recording-en",
+      "digest": "2fa52cd5531cb53bd98694d7a5c505640f50e2e7f5d05c4d875822f783e9f44a",
+      "status": "ready",
+      "document_id": "general-ai-recording-en",
+      "revision": "approved-general-1",
+      "content_sha256": "1d3737c1f5e73deec548d6f91c03a7dac064a157b5533108245063e80a8a0e33",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-ai-recording-ar",
+      "digest": "7658f8c0892e4bba94c85e5d42c6cf7fa1ba6ed191449e8dc1301b82c8978428",
+      "status": "ready",
+      "document_id": "general-ai-recording-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "7eb9fc6c5a29a54b90e0f9e9836b4448f18025693e2e3dde2af23e011173dfdb",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-troubleshooting-en",
+      "digest": "8377fee4ccc73204578e6f69d3faa35ebfdcfe23e309b263108ce8ec02fc8fb8",
+      "status": "ready",
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "content_sha256": "1d48d3e24d8769ec597941b7579858f7f8a1238272c6eb51217223f241255644",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-troubleshooting-ar",
+      "digest": "72a5bd932d196db430ffa4ec3ddc5a4dfeb2c4cddf0299251956f2160e497e82",
+      "status": "ready",
+      "document_id": "general-troubleshooting-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "2da184dd82bab8ce65ed16c06ecb3439f92998df94d84f93d3cb42e20fdf084c",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-crash-en",
+      "digest": "c8090aaed872f0de7a1c5e770a3d44068e0d74ec7326269d43b630e3aa330c4f",
+      "status": "ready",
+      "document_id": "general-crash-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d510a0018dcf3e9bfd69ff462d807b798b1f8a3e62a6c56e83cd72f0bd8dc013",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-missing-feature-en",
+      "digest": "a30571b8d5ff51a39c9d62cabb98ea261b1fb26ed06575d5f7470b9f99d1862e",
+      "status": "ready",
+      "document_id": "general-missing-feature-en",
+      "revision": "approved-general-1",
+      "content_sha256": "bc459e991b9490c8d03f30e7d68dacd5c3c1a4a35690dbab85201d6f6cd362f7",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-profile-save-en",
+      "digest": "8a6f341e2574b70df871d847b7a7b217389acac8bab5a6c591f885e382a2ba72",
+      "status": "ready",
+      "document_id": "general-profile-save-en",
+      "revision": "approved-general-1",
+      "content_sha256": "6bfad4ddc220b18b7769869e3983fe1204fcb9c4275a62da767e93997fbc441e",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-upload-en",
+      "digest": "dcbbf97e00a43b4c978bda4cf7c3c60612d7ae208cac33410ac5af8f9c2c9032",
+      "status": "ready",
+      "document_id": "general-upload-en",
+      "revision": "approved-general-1",
+      "content_sha256": "cf967a11b0b7d9d9612c393a8424988a414dc68c13e38602964f3e4b2f774d26",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-upload-ar",
+      "digest": "e3faf0246af2c7e06f3ca02c2355167999395cfdd231aea9231988f8a3f278cb",
+      "status": "ready",
+      "document_id": "general-upload-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "f739486a8e81411d69c3b3d8575d3fd252928e93d401cf7ec182821eca130940",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-analysis-failure-en",
+      "digest": "719e057b047d4893750d5499590d13b09b3000ea878f75b6185357d580ad0e00",
+      "status": "ready",
+      "document_id": "general-analysis-failure-en",
+      "revision": "approved-general-1",
+      "content_sha256": "d739a9c4bd55d151655037613632488a0362e812d51cc89248830a1df1b089c6",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-qr-help-en",
+      "digest": "fa6fa5f15a54712cb1d1fe35a184803043475bebd02540e9588dda3ca2e3b5ea",
+      "status": "ready",
+      "document_id": "general-qr-help-en",
+      "revision": "approved-general-1",
+      "content_sha256": "9424e5a2f0b3ad394332beffd231276694c0ea535525a4e32fea17ada22baed4",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-notifications-en",
+      "digest": "a1a3492135fa96c16af032843aa240536153b8bdb77e33022cfc5f420b9efcaf",
+      "status": "ready",
+      "document_id": "general-notifications-en",
+      "revision": "approved-general-1",
+      "content_sha256": "90a1f956a2890e3de03db9701d1081072b35dd2f9ee019774b7ea29974a56bcb",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-notifications-ar",
+      "digest": "3afc91a3ed3f775221792bd16e926f2e1f221994b11918a3a1f8b395a37868c3",
+      "status": "ready",
+      "document_id": "general-notifications-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "9451422baa112b19018cbf8eadaabac57bb178cd65881840988ca4c5c47093f9",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-signin-en",
+      "digest": "b5141ebb3a39d752240274fff7c18aae71c1c017cc0415a62f30860ec11cdbde",
+      "status": "ready",
+      "document_id": "general-signin-en",
+      "revision": "approved-general-1",
+      "content_sha256": "ef060811111e786d89431122b515624537434aaf6711212bc97b71cbf745d5b6",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-support-report-en",
+      "digest": "4a45810393450e357a3f67670d095550d6a02d39af208556f349f6bd827dbf2a",
+      "status": "ready",
+      "document_id": "general-support-report-en",
+      "revision": "approved-general-1",
+      "content_sha256": "61a73d53030ea8f32e905762e0eba250bccc0481e5130ca5abc6e12e78b30247",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-support-report-ar",
+      "digest": "6e29f5fac5c0973eb4a84615c80fedef2ee757527896b0da79b45ca5fba1255e",
+      "status": "ready",
+      "document_id": "general-support-report-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "3ea03400d2a0229e94433313db8e32aa15a0a00bd8c3636680649591bf775cc2",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-payment-report-en",
+      "digest": "1140df077dc34b581c7b1f522a743b5e013bb962c82f2440fcf709aaf69f254c",
+      "status": "ready",
+      "document_id": "general-payment-report-en",
+      "revision": "approved-general-1",
+      "content_sha256": "83bb974d3eaacc73d3f2c501a9d9dd1fbf9a0fbfc4bb74737c745f2e897fe05e",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-payment-report-ar",
+      "digest": "659a91dfbb3c6e2bb6f62ef9b9cdf88acefd62482d29d3060c136a484312fdd7",
+      "status": "ready",
+      "document_id": "general-payment-report-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "63b50e46de53a0f03f7f9b407ecde858c52eb7b0455dc9667e374a052674d78c",
+      "effective_from": "2026-11-30T11:39:02.200380+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "mobile-roles-snapshot",
+      "digest": "6ef6784dc168f732d518a88ae19586feced9d850e3854473bd8672053f36e397",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "release_mapping_unknown",
+        "role_context_unenforced"
+      ]
+    },
+    {
+      "id": "mobile-packages-navigation",
+      "digest": "7456716c5b2ba1a7be14d0f80f9ac5f2f66795ccdb3e91938237d5b7b478d5ac",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "role_context_unenforced",
+        "release_mapping_unknown",
+        "damaged_labels"
+      ]
+    },
+    {
+      "id": "mobile-chat-snapshot",
+      "digest": "6e6757e392663191f01352f614066d7708adb021a3810888deff1d34445c0678",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "cross_source_conflict",
+        "release_mapping_unknown"
+      ]
+    },
+    {
+      "id": "held-commercial",
+      "digest": "964f1f60f4b508945e465c29178ba606954943127c59e08e7fa74e9c1fbdf5b7",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Planned prices/entitlements and payment, tax, renewal, cancellation/refund terms require confirmed effective policy."
+      ]
+    },
+    {
+      "id": "held-minors-privacy",
+      "digest": "65942c09bde944b21696d6d35fee1aa34694c6f862a735584c6fe6dbd1199080",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Minimum age/guardian role, privacy and deletion rules and official policy links are pending or placeholders."
+      ]
+    },
+    {
+      "id": "held-support-channel",
+      "digest": "a88ca4498fb8f004409465f0a9415431cb050e01d998095a3c35ed77d3681924",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Approved contact addresses, working hours and response/service deadlines are placeholders."
+      ]
+    },
+    {
+      "id": "held-app-navigation",
+      "digest": "3aad9ef500767b19ffef30df8cba8d866cc5a467c3692bfb2a319d120646efe1",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Pending workflows repeat in FAQs; exact platform/release and screen labels are missing."
+      ]
+    },
+    {
+      "id": "held-ai-metrics",
+      "digest": "ab51cc6726bc4eb83a60e53a2a5529fdfdbbd7170f6eaf8bac788c3614f963f4",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Metric definitions/scales, sport coverage, detailed-view availability and release mapping remain unconfirmed."
+      ]
+    },
+    {
+      "id": "held-planned-features",
+      "digest": "42b938dd956c2b5ba9c993a5e3496c1365b9074013b64bdf86919b69bb41480d",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Video durations/entitlements, challenges/prizes, groups and feature coverage are discussed plans, not current verified behavior."
+      ]
+    },
+    {
+      "id": "held-public-claims",
+      "digest": "1c4837a7291688d482d605baa19ec61d86d5a0c4be5ec478c655939e1b5ed723",
+      "status": "blocked",
+      "category": "editorial_approval_required",
+      "blockers": [
+        "Number-4 interpretation, release/store links, proposed vision wording, affiliation/eligibility and verification promises remain pending."
+      ]
+    },
+    {
+      "id": "general-national-vision-en",
+      "digest": "76932c08ba048262106044b860898617a5e60d31f6fff2d97dcd85613bf11e1b",
+      "status": "ready",
+      "document_id": "general-national-vision-en",
+      "revision": "approved-general-1",
+      "content_sha256": "b9695b6d2707840ddb00a4b8b48ff83ccfaf29db7b8e529d0861ac949066df50",
+      "effective_from": "2026-11-30T11:43:41.996407+00:00",
+      "owner": "Amr Mohamed"
+    },
+    {
+      "id": "general-national-vision-ar",
+      "digest": "e395b808ce95f6cbe8cee97cfdcd21cad1dae926a5fcc466e2b17e91b03a8c38",
+      "status": "ready",
+      "document_id": "general-national-vision-ar",
+      "revision": "approved-general-1",
+      "content_sha256": "c31d429b9b1c7057132a84a0f89f564bfca6c8ef8ffa35b4de32c5a1e6fcacce",
+      "effective_from": "2026-11-30T11:43:41.996407+00:00",
+      "owner": "Amr Mohamed"
+    }
+  ],
+  "published": 0,
+  "database_access": false
+}

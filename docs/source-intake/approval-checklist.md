@@ -1,3 +1,9 @@
+Current status: this is the historical nine-draft checkpoint checklist.
+The user's later owner/general-scope authorization and current per-topic decisions
+are recorded in [curation-and-publication.md](curation-and-publication.md) and
+owner-decisions.json. Useful approved derivatives have new frozen publication IDs;
+specific factual/release holds remain. The old nine drafts were not approved wholesale.
+
 # Nine-draft approval checklist
 
 All nine items remain blocked, unapproved and unpublished. These are editorial draft

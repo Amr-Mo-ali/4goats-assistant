@@ -1,0 +1,38 @@
+# Used only by the ownership-checked disposable test driver and a unique -p value.
+services:
+  db:
+    command: [postgres, -c, "fourgoats.test_run=${FOURGOATS_PG_TEST_RUN:?A disposable run ID is required}"]
+    restart: "no"
+  test:
+    image: fourgoats-assistant:setup-test
+    build:
+      context: .
+      target: test
+    profiles: [test]
+    init: true
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+      - /opt/project/.cache:uid=10001,gid=10001,mode=0700,size=64m
+      - /run/fourgoats:uid=10001,gid=10001,mode=0700,size=1m
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGDATABASE: ${FOURGOATS_DB_NAME}
+      PGUSER: ${FOURGOATS_DB_USER}
+      PGPASSFILE: /run/fourgoats/pgpass
+      PGSSLMODE: disable
+      FOURGOATS_PG_TEST_RUN: ${FOURGOATS_PG_TEST_RUN}
+      FOURGOATS_TRACING_ENABLED: "false"
+    secrets: [pgpass]
+    command: [python, -m, pytest, tests/test_publication.py, tests/postgres, --postgres, -q, -p, "no:cacheprovider", --basetemp, /tmp/pg-tests, --tb=short]
+    restart: "no"
+    depends_on:
+      db: {condition: service_healthy}
+    labels:
+      fourgoats.owner: setup
+      fourgoats.run_id: ${FOURGOATS_RESOURCE_OWNER:-local-development}
+      fourgoats.category: disposable

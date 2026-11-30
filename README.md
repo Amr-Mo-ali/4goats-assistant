@@ -251,4 +251,11 @@ RAG من الوثائق يشرح معنى الخطأ والحلول الموثق
 The answer CLI can resolve an explicit Langfuse chat label or numeric version while
 tracing remains independently disabled. The default stays the exact bundled baseline.
 See [configuration, fallback, lifecycle and source approval rules](docs/managed-prompts-and-intake.md).
-Prepared customer sources are blocked drafts, not published retrieval knowledge.
+The 38 owner-approved general documents have frozen content/metadata and are now
+persisted in a task-owned local Docker development database. Specific factual and
+release claims remain held. This does not activate a customer answering service.
+See [current corpus and update workflow](docs/source-intake/curation-and-publication.md).
+
+See [local container operations](docs/container-development.md) and
+[fresh container verification](docs/container-verification.md) for the database-only
+default, explicit administration, persistence and cleanup boundaries.

@@ -31,6 +31,7 @@ semantic = ["sentence-transformers==5.1.1", "transformers==4.57.3", "torch==2.9.
 fourgoats-assistant = "fourgoats_assistant:main"
 fourgoats-catalog-schema = "fourgoats_assistant.postgres_schema:main"
 fourgoats-answer = "fourgoats_assistant.answer_cli:main"
+fourgoats-intake = "fourgoats_assistant.entrypoints.intake_cli:main"
 
 [build-system]
 requires = ["hatchling==1.31.0"]

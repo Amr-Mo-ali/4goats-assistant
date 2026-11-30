@@ -1,0 +1,13 @@
+{
+  "target_category": "local_development_intake",
+  "host": "db",
+  "port": 5432,
+  "database": "fourgoats_intake",
+  "user": "fourgoats_intake_admin",
+  "schema_name": "fourgoats_publications",
+  "actor": "local-intake-publisher",
+  "publishers": [
+    "local-intake-publisher"
+  ],
+  "withdrawers": []
+}

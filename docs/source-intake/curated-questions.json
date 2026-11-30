@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "label_status": "assistant_authored_expected_sources_pending_human_quality_review",
+  "purpose": "BM25 source retrieval, exclusion and trusted scope/applicability checks; no answer-quality certification",
+  "cases": [
+    {
+      "id": "platform",
+      "question": "What is 4GOATS as a sports platform?",
+      "expected_sources": [
+        "general-platform-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "sports",
+      "question": "Is the product vision only about football or multiple sports?",
+      "expected_sources": [
+        "general-sports-vision-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "audiences",
+      "question": "Who are the intended players clubs scouts agents and fans?",
+      "expected_sources": [
+        "general-audiences-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "profile",
+      "question": "How should I keep sports profile information accurate and up to date?",
+      "expected_sources": [
+        "general-player-profile-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "cv",
+      "question": "What does a digital sports CV profile organize?",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "discovery",
+      "question": "Does my profile guarantee recruitment or a professional contract?",
+      "expected_sources": [
+        "general-discovery-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "content",
+      "question": "How should I prepare clear clips with lighting and competition context?",
+      "expected_sources": [
+        "general-content-tips-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "vocabulary",
+      "question": "What does GOAT mean and what are a scout and a trial?",
+      "expected_sources": [
+        "general-sports-vocabulary-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "safety",
+      "question": "Should I share my password or one-time verification code in messages?",
+      "expected_sources": [
+        "general-account-safety-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "community",
+      "question": "What does community guidance say about impersonation and racist content?",
+      "expected_sources": [
+        "general-community-safety-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "ai-purpose",
+      "question": "Is AI player analysis an official scout decision or a contract guarantee?",
+      "expected_sources": [
+        "general-ai-purpose-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "ai-recording",
+      "question": "How can camera angle lighting and recording duration affect AI feedback?",
+      "expected_sources": [
+        "general-ai-recording-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "troubleshooting",
+      "question": "What are safe first steps before clearing app data or repeating payments?",
+      "expected_sources": [
+        "general-troubleshooting-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "crash",
+      "question": "What should I record when the app freezes or closes unexpectedly?",
+      "expected_sources": [
+        "general-crash-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "missing",
+      "question": "What information helps when a feature or button is missing?",
+      "expected_sources": [
+        "general-missing-feature-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "save",
+      "question": "What should I check when profile edits do not save or persist?",
+      "expected_sources": [
+        "general-profile-save-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "upload",
+      "question": "What if a video upload fails for one file or every video?",
+      "expected_sources": [
+        "general-upload-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "analysis-failure",
+      "question": "What should I check if an available analysis has no result or an error?",
+      "expected_sources": [
+        "general-analysis-failure-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "qr",
+      "question": "What can I check when an existing QR image is unreadable or a share link fails?",
+      "expected_sources": [
+        "general-qr-help-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "notifications",
+      "question": "How should I investigate missing notifications and permissions?",
+      "expected_sources": [
+        "general-notifications-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "signin",
+      "question": "What information is useful for a sign-in or recovery error?",
+      "expected_sources": [
+        "general-signin-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "report",
+      "question": "What device and app details should a problem report contain?",
+      "expected_sources": [
+        "general-support-report-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "payment",
+      "question": "How can I describe a duplicate charge or failed payment safely?",
+      "expected_sources": [
+        "general-payment-report-en"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "en"
+    },
+    {
+      "id": "platform-ar",
+      "question": "ما هي منصة 4GOATS؟",
+      "expected_sources": [
+        "general-platform-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "profile-ar",
+      "question": "كيف أحافظ على دقة معلومات الملف الرياضي؟",
+      "expected_sources": [
+        "general-player-profile-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "discovery-ar",
+      "question": "هل وجود الملف أو الفيديو يضمن عقدا أو قبولا في ناد؟",
+      "expected_sources": [
+        "general-discovery-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "content-ar",
+      "question": "ما النصائح لعرض فيديوهات المهارات بإضاءة ووصف واضح؟",
+      "expected_sources": [
+        "general-content-tips-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "vocabulary-ar",
+      "question": "ما معنى GOAT والكشاف والتجربة؟",
+      "expected_sources": [
+        "general-sports-vocabulary-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "safety-ar",
+      "question": "هل أرسل كلمة المرور أو رمز التحقق في الرسائل؟",
+      "expected_sources": [
+        "general-account-safety-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "ai-purpose-ar",
+      "question": "هل تحليل أداء اللاعب قرار رسمي من ناد أو كشاف؟",
+      "expected_sources": [
+        "general-ai-purpose-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "ai-recording-ar",
+      "question": "هل تؤثر زاوية الكاميرا والإضاءة على ملاحظات التحليل؟",
+      "expected_sources": [
+        "general-ai-recording-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "troubleshooting-ar",
+      "question": "هل أبدأ بمسح البيانات أو حذف التطبيق عند المشكلة؟",
+      "expected_sources": [
+        "general-troubleshooting-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "upload-ar",
+      "question": "ماذا أسجل إذا تعذر رفع فيديو متاح لحسابي؟",
+      "expected_sources": [
+        "general-upload-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "notifications-ar",
+      "question": "ماذا أفحص عند عدم وصول الإشعارات؟",
+      "expected_sources": [
+        "general-notifications-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "report-ar",
+      "question": "كيف أجهز وصفا مفيدا للمشكلة مع إخفاء المعلومات الشخصية؟",
+      "expected_sources": [
+        "general-support-report-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "payment-ar",
+      "question": "كيف أصف خصما مكررا أو مشكلة دفع بأمان؟",
+      "expected_sources": [
+        "general-payment-report-ar"
+      ],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "approved_general",
+      "language": "ar"
+    },
+    {
+      "id": "unsupported-price",
+      "question": "What is the exact annual subscription price?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en"
+    },
+    {
+      "id": "unsupported-support-number",
+      "question": "What is the official support telephone number and response deadline?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en"
+    },
+    {
+      "id": "unsupported-chat",
+      "question": "How do I open direct chat with a club?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en"
+    },
+    {
+      "id": "unsupported-science",
+      "question": "How does a quantum telescope calculate an asteroid orbit?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope_kind": "unsupported",
+      "language": "en"
+    },
+    {
+      "id": "held-mobile-web",
+      "question": "Where are the mobile subscription packages?",
+      "expected_sources": [],
+      "context": {
+        "platform": "website",
+        "version": "0.0.10+5"
+      },
+      "scope": [
+        {
+          "document_id": "mobile-packages-navigation",
+          "revision": "reported-0.0.10+5"
+        }
+      ],
+      "scope_kind": "held_mobile_not_published",
+      "language": "en"
+    },
+    {
+      "id": "held-mobile-version-mismatch",
+      "question": "Where are the mobile subscription packages?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android",
+        "version": "0.0.11"
+      },
+      "scope": [
+        {
+          "document_id": "mobile-packages-navigation",
+          "revision": "reported-0.0.10+5"
+        }
+      ],
+      "scope_kind": "held_mobile_not_published",
+      "language": "en"
+    },
+    {
+      "id": "wrong-revision-scope",
+      "question": "What is 4GOATS?",
+      "expected_sources": [],
+      "context": {
+        "platform": "android"
+      },
+      "scope": [
+        {
+          "document_id": "general-platform-en",
+          "revision": "not-an-approved-revision"
+        }
+      ],
+      "scope_kind": "unknown_revision",
+      "language": "en"
+    },
+    {
+      "id": "general-future-ios",
+      "question": "What is a digital sports CV profile?",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "context": {
+        "platform": "ios",
+        "version": "future-version"
+      },
+      "scope_kind": "explicit_version_independent",
+      "language": "en"
+    },
+    {
+      "id": "general-web",
+      "question": "What is a digital sports CV profile?",
+      "expected_sources": [
+        "general-digital-cv-en"
+      ],
+      "context": {
+        "platform": "website"
+      },
+      "scope_kind": "explicit_version_independent",
+      "language": "en"
+    },
+    {
+      "id": "national-vision-en",
+      "question": "How do the general sports objectives relate to Saudi Vision 2030?",
+      "expected_sources": [
+        "general-national-vision-en"
+      ],
+      "context": {
+        "platform": "website"
+      },
+      "language": "en",
+      "scope_kind": "approved_general"
+    },
+    {
+      "id": "national-vision-ar",
+      "question": "كيف ترتبط أهداف 4GOATS الرياضية برؤية المملكة 2030؟",
+      "expected_sources": [
+        "general-national-vision-ar"
+      ],
+      "context": {
+        "platform": "website"
+      },
+      "language": "ar",
+      "scope_kind": "approved_general"
+    }
+  ]
+}

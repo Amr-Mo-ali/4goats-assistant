@@ -5,10 +5,11 @@ import hashlib
 from pathlib import Path
 from typing import Any
 
-from fourgoats_assistant.modules.knowledge.api import prepare_reviewed_artifact
+from fourgoats_assistant.modules.knowledge.api import prepare_intake_plan, prepare_reviewed_artifact
 from fourgoats_assistant.modules.knowledge.intake_contracts import (
     IntakeBlocked,
     IntakeManifest,
+    IntakePublicationPlan,
     ReviewedDraft,
 )
 
@@ -32,7 +33,7 @@ def duplicate_inputs(inputs: dict[str, bytes]) -> list[list[str]]:
     return [sorted(names) for names in groups.values() if len(names) > 1]
 
 
-def dry_run(bundle: Path, sidecar: Path) -> dict[str, Any]:
+def load_verified_intake(bundle: Path, sidecar: Path) -> IntakeManifest:
     # The reviewed sidecar is local editorial input; raw content never selects paths.
     manifest = IntakeManifest.model_validate_json(
         bounded_read(sidecar.parent, sidecar.name, 200_000)
@@ -75,7 +76,6 @@ def dry_run(bundle: Path, sidecar: Path) -> dict[str, Any]:
             or unit["publication_approved"] is not False
         ):
             raise IntakeBlocked("worksheet_requires_new_review")
-    result = []
     seen: set[str] = set()
     for value in data["drafts"]:
         draft = ReviewedDraft.model_validate(value)
@@ -90,25 +90,57 @@ def dry_run(bundle: Path, sidecar: Path) -> dict[str, Any]:
                 or span.last_line > len(raw[span.file].splitlines())
             ):
                 raise IntakeBlocked("invalid_source_mapping")
-        try:
-            prepare_reviewed_artifact(draft, None)
-        except IntakeBlocked as error:
+    return manifest
+
+
+def dry_run(bundle: Path, sidecar: Path, approval_plan: Path | None = None) -> dict[str, Any]:
+    manifest = load_verified_intake(bundle, sidecar)
+    plan = (
+        IntakePublicationPlan.model_validate_json(
+            bounded_read(approval_plan.parent, approval_plan.name, 250_000)
+        )
+        if approval_plan is not None
+        else None
+    )
+    artifacts = prepare_intake_plan(manifest, plan) if plan is not None else ()
+    prepared = {artifact.metadata.document_id: artifact for artifact in artifacts}
+    result: list[dict[str, Any]] = []
+    for draft in manifest.drafts:
+        artifact = prepared.get(draft.id)
+        if artifact is not None:
             result.append(
                 {
                     "id": draft.id,
                     "digest": draft.digest,
-                    "status": "blocked",
-                    "category": error.category,
-                    "blockers": list(draft.blockers),
+                    "status": "ready",
+                    "document_id": artifact.metadata.document_id,
+                    "revision": artifact.metadata.revision,
+                    "content_sha256": artifact.content_sha256,
+                    "effective_from": artifact.metadata.effective_from.isoformat(),
+                    "owner": artifact.metadata.owner,
                 }
             )
         else:
-            raise IntakeBlocked("unexpected_publication_approval")
+            try:
+                prepare_reviewed_artifact(draft, None)
+            except IntakeBlocked as error:
+                result.append(
+                    {
+                        "id": draft.id,
+                        "digest": draft.digest,
+                        "status": "blocked",
+                        "category": error.category,
+                        "blockers": list(draft.blockers),
+                    }
+                )
+            else:
+                raise IntakeBlocked("unexpected_publication_approval")
+    raw = {name: bounded_read(bundle, "raw/" + name) for name in manifest.raw_sources}
     return {
         "schema_version": 1,
         "raw_verified": sorted(raw),
         "duplicate_sources": duplicate_inputs(raw),
-        "units": data["units"],
+        "units": manifest.model_dump(mode="json")["units"],
         "drafts": result,
         "published": 0,
         "database_access": False,

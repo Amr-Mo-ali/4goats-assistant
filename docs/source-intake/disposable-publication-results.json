@@ -1,0 +1,243 @@
+{
+  "target_category": "disposable_loopback_intake_verification",
+  "schema": "fg03c_6e92fe9c13094069b0457a056b6cdc13",
+  "documents": [
+    {
+      "document_id": "general-platform-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "9aa910da8f08e4cddb8e65de3940b32a08715a8464366fb5adbb2deabc9521c9"
+    },
+    {
+      "document_id": "general-platform-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "1a479880be996738f0cf04fb27420b05a46509be68bf23455d7ceea1aaea1e83"
+    },
+    {
+      "document_id": "general-sports-vision-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "3457435fcb46375fe5d82cefac81033ec644e882e221822cf289b3518469c6fe"
+    },
+    {
+      "document_id": "general-audiences-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "02d3c67052b8d3fad9d328c23d79d8dc923e2d911e917a30ef5d36ecf65b9f99"
+    },
+    {
+      "document_id": "general-player-profile-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "98f9236677b3e2d44ff3ffbf9bde6cb9deef8f47c90c38a492624ced75de9f28"
+    },
+    {
+      "document_id": "general-player-profile-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "015e7de173a6004d1d935a57213d531ec0f8991346f28862b12d31cdfbe84381"
+    },
+    {
+      "document_id": "general-digital-cv-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "858f72aa43649f1c6b19ab1af3e5f43cffc9e36e251960c0b81cb4f64e39bf1b"
+    },
+    {
+      "document_id": "general-discovery-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "aa7f9990a8e570c709130d56a577d4d64c54552c3109af4b6d42e4dd84764682"
+    },
+    {
+      "document_id": "general-discovery-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "80a5bf80327aa0fabda7e82bf03ff20c1cc6697111590cbb7f5c60b1dc1cf632"
+    },
+    {
+      "document_id": "general-content-tips-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "165652eb3a1cc561ea946353d36582c0d37bf7750da09bc3e03efdb647327175"
+    },
+    {
+      "document_id": "general-content-tips-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "7135252913943a6e40142bf42348b600cdcf84b70306415d0c35fd0472049962"
+    },
+    {
+      "document_id": "general-sports-vocabulary-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "29f7c7f9a95018e535deb7d47f32e66339c82d1cb5e82e6af20852954e5af967"
+    },
+    {
+      "document_id": "general-sports-vocabulary-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "150c94bf6d18748447077501e0a59d41ce3f6a9579a084399f2781146f494a1c"
+    },
+    {
+      "document_id": "general-account-safety-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "73b05a74bd0085d8b7668290eee6606813dc43d1f9b198207d7ca8fbb57524bb"
+    },
+    {
+      "document_id": "general-account-safety-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "c46a08ae48e07bf34ad117baf7db6f576ca8c0e1c7c867026bae006d8c1df4ce"
+    },
+    {
+      "document_id": "general-community-safety-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "70018973924b36dfe8431ce84f113191ebe95d9a750a517e50f501dd0d14532a"
+    },
+    {
+      "document_id": "general-ai-purpose-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "586a80dba7d00e9faf9d9f9602ee78b5f565c42e27b78e8e66197a5d17b9f9ac"
+    },
+    {
+      "document_id": "general-ai-purpose-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "42f2638a4912d80fd0caa16590d2813b67e9e8d592189fecd59836775a9420fc"
+    },
+    {
+      "document_id": "general-ai-recording-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "363c801bb6d8bfd56608897ed081d5e19eb1780bd8b9f05abbf95d3daf8a119a"
+    },
+    {
+      "document_id": "general-ai-recording-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "829cc3de8254fbb306a75f25d9b3c60df77496c09a97deb8eb46d69ee0dca506"
+    },
+    {
+      "document_id": "general-troubleshooting-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "d233df67e2325ae3b26c34d5a38932e9798ea92e69ce9cdb6ee6b3a3fed39783"
+    },
+    {
+      "document_id": "general-troubleshooting-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "d14c65a3662b582b3dccd705345c657e5b55a6adc61dab0d77c37ac9e8f9b699"
+    },
+    {
+      "document_id": "general-crash-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "deca709e86d8606f24ee08ef9a1c9b05a2ec9bac1d68b847e9b6f98911742a9e"
+    },
+    {
+      "document_id": "general-missing-feature-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "77924fa7cd34f1dc3014892103fe21e5125aa3cd9d511abcfa1c9ce370c0e453"
+    },
+    {
+      "document_id": "general-profile-save-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "713fcee993cb5e317e8171ec4a672b0ca7fbc2bc857a94fc2eee1d401738f57e"
+    },
+    {
+      "document_id": "general-upload-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "0aac15a75ae2aea70a451559e836e304a4eea19b3e6d1caca7044efda1b0b62e"
+    },
+    {
+      "document_id": "general-upload-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "c39c8ee265d60e9576784e422e5a421a218d4b412252ee3114625c6078f24ab2"
+    },
+    {
+      "document_id": "general-analysis-failure-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "d21284c51d13932601493ae4c748b4082360e3feb81428e8b8307174fcd6a912"
+    },
+    {
+      "document_id": "general-qr-help-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "3149cf2cda5a537dabf94fcf8237c9875792498a1f6568dd0bd3e3c217bbeae0"
+    },
+    {
+      "document_id": "general-notifications-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "c0c03b46bde531d09e39cfb4bca28d3c6a95bdd3dc81d8d534e3a93239ad81f2"
+    },
+    {
+      "document_id": "general-notifications-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "f77a0a34d3e048421bd576943358e2ee95b74fa6fd3b9779c9b8f8c68dec9e8e"
+    },
+    {
+      "document_id": "general-signin-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "e1e6103cd6d659f24623af329551380f3743cbca2f8dcd76df9f33f6bc366811"
+    },
+    {
+      "document_id": "general-support-report-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "876ea6c3e7953ec3b64c29da4f87b4bce26f40caf6da57769cbdbd0814dbcaf2"
+    },
+    {
+      "document_id": "general-support-report-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "d3b30d50920d9a940e27c406cdea625352b397cd8caa4def9b70c5be9338c00d"
+    },
+    {
+      "document_id": "general-payment-report-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "3c1fcd6b4f88231135f20fe196923fb07d7f9d44462b5a1408c4220862a810d4"
+    },
+    {
+      "document_id": "general-payment-report-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "39dbaa6e7b45e36e3ee906d396b688318186dbb5aee9042ca6b503cd6afb6c28"
+    },
+    {
+      "document_id": "general-national-vision-en",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "e7f41374ea40e7912346a7211cce8993ca84ca27a94c5ae947e2844dcf00ad8b"
+    },
+    {
+      "document_id": "general-national-vision-ar",
+      "revision": "approved-general-1",
+      "publication_state": "published",
+      "ingestion_id": "46bd7a51e776a5293114bd0811e52c17e447cc5b7fa38bf693f7a0ce6662ac29"
+    }
+  ],
+  "owner": "Amr Mohamed",
+  "publishing_actor": "publisher",
+  "idempotent_retry": true,
+  "all_three_platforms": true,
+  "frozen_metadata_and_audit_preserved": true,
+  "resources_cleaned": true,
+  "persistently_available": false,
+  "verification": "passed_disposable_native_postgresql",
+  "application_target": "not_configured"
+}
